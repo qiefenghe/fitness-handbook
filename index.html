@@ -152,6 +152,19 @@ main{padding:16px 16px 0;}
 .data-actions button:active{transform:scale(.98);}
 .data-actions button.primary{background:linear-gradient(150deg,var(--pine-2),var(--pine));color:#fff;border-color:var(--pine-2);box-shadow:0 5px 14px rgba(30,70,56,.2);}
 .data-note{font-size:11px;color:var(--ink-faint);line-height:1.65;margin-top:10px;}
+.sync-panel p{margin:0 0 9px;font-size:14px;line-height:1.6;color:var(--ink-soft);}
+.sync-panel #sync-status{color:var(--pine);font-weight:700;}
+.sync-panel [hidden]{display:none!important;}
+.sync-actions{display:flex;flex-wrap:wrap;gap:7px;}
+.sync-actions button{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--pine);font-size:14px;font-weight:700;}
+.sync-actions button:disabled{opacity:.58;}
+.sync-conflict .sync-actions{margin-top:6px;}
+.sync-conflict button{flex:1 1 100%;text-align:left;overflow-wrap:anywhere;line-height:1.55;}
+.sync-actions button.primary{background:var(--pine);color:white;}
+.sync-actions button:focus-visible,.sync-url:focus-visible{outline:2px solid var(--pine-2);outline-offset:2px;}
+.sync-url{display:block;width:100%;padding:8px;margin:8px 0;border:1px solid var(--line);border-radius:8px;font-size:16px;}
+.sync-conflict{border-top:1px solid var(--line);padding:8px 0;}
+.sync-conflict strong{display:block;color:var(--ink);font-size:13px;}
 .guide-mask{position:fixed;inset:0;background:rgba(30,70,56,.5);z-index:90;display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .3s;}
 .guide-mask.show{opacity:1;pointer-events:auto;}
 .guide-pop{background:var(--card);border-radius:18px;padding:22px;max-width:350px;width:100%;}
@@ -709,6 +722,7 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
         <nav class="progress-jumps" aria-label="进步页快捷入口">
           <button type="button" data-progress-jump="progress-history">训练记录 <span aria-hidden="true">↓</span></button>
           <button type="button" data-progress-jump="progress-backup">备份与安装 <span aria-hidden="true">↓</span></button>
+          <button type="button" data-progress-jump="progress-sync">自动同步 <span aria-hidden="true">↓</span></button>
         </nav>
         <div class="training-body-figures">
           <div class="body-fig">
@@ -748,6 +762,20 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
       <div id="history-admin"></div>
       <a class="milestone-link" href="#/achievements">查看打卡里程碑 <span aria-hidden="true">›</span></a>
 
+      <div class="section-title"><h2 id="progress-sync" class="progress-destination" tabindex="-1">自动同步</h2></div>
+      <section class="card sync-panel" aria-labelledby="progress-sync">
+        <p id="sync-status" role="status" aria-live="polite">正在检查同步状态</p>
+        <p>只在一台设备上开启，再复制专用链接，用另一台设备的常用浏览器打开一次。之后打开原网址即可同步。</p>
+        <p>训练记录会加密保存到云端。持有专用链接的人能查看和修改记录，请自己保管。</p>
+        <div class="sync-actions">
+          <button id="sync-start" type="button" class="primary" hidden>开启同步</button>
+          <button id="sync-copy" type="button" class="primary" hidden>复制专用链接</button>
+          <button id="sync-now" type="button" hidden>立即同步</button>
+        </div>
+        <input id="sync-url" class="sync-url" aria-label="专用同步链接" type="text" readonly hidden>
+        <div id="sync-conflicts" hidden></div>
+      </section>
+
       <div class="section-title"><h2 id="progress-backup" class="progress-destination" tabindex="-1">数据备份与安装</h2></div>
       <div class="card">
         <div class="data-actions">
@@ -755,7 +783,7 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
           <button id="btn-import">导入备份并恢复记录</button>
           <button id="btn-install">添加到手机桌面</button>
         </div>
-        <div class="data-note" id="backup-note">记录保存在这台设备的浏览器里。换设备或清除网站数据前，可以先导出备份，再用备份恢复。</div>
+        <div class="data-note" id="backup-note">每次打卡先保存到浏览器。开启同步后，训练记录也会自动同步到你的其他设备。</div>
       </div>
 
       <div class="section-title"><h2>你的进步原则</h2></div>
@@ -1077,7 +1105,7 @@ function loadDB(){
   db={sessions:[]};
   needsOfflineRecovery=true;
 }
-function saveDB(){
+function saveDB(notifySync=true){
   dbRevision++;
   const str=JSON.stringify(db);
   let saved=false;
@@ -1086,6 +1114,7 @@ function saveDB(){
   }
   rotateSnapshots(db,str);
   writeIDB(db);
+  if(notifySync)window.FitnessLinkSync?.changed();
   return saved;
 }
 function loadStorageChanges(){
@@ -1102,15 +1131,20 @@ function loadStorageChanges(){
   }catch(e){return false;}
 }
 /* 只有本地副本都缺失时，才从 IndexedDB 恢复。 */
-function restoreFromIDB(){
-  if(!needsOfflineRecovery)return;
+function restoreFromIDB(ready){
+  if(!needsOfflineRecovery){ready();return;}
   const revision=dbRevision;
+  let finished=false;
+  const finish=()=>{if(!finished){finished=true;ready();}};
+  const timeout=setTimeout(finish,3500);
   readIDB(data=>{
-    if(revision!==dbRevision)return;
+    clearTimeout(timeout);
+    if(finished||revision!==dbRevision){finish();return;}
     const recovered=validDB(data);
     if(recovered)db=data;
-    saveDB();
+    saveDB(false);
     if(recovered){draft=restoreTrainingDraft(draft);rerenderCurrent();showToast('已从浏览器离线库恢复记录');}
+    finish();
   });
 }
 function rerenderCurrent(){
@@ -2725,8 +2759,9 @@ function showToast(msg,dur){const t=document.getElementById('toast');t.textConte
 let dailySaveFailed=false;
 function renderAutosaveStatus(kind,hasRecord){
   const badge=document.querySelector(`[data-autosave="${kind}"]`);
-  badge.dataset.state=dailySaveFailed?'failed':hasRecord?'saved':'ready';
-  badge.textContent=dailySaveFailed?'保存失败':hasRecord?'已自动保存':'自动保存';
+  const syncLabel=window.FitnessLinkSync?.badge?.()||'';
+  badge.dataset.state=dailySaveFailed||syncLabel==='待选择'?'failed':hasRecord||syncLabel==='已同步'?'saved':'ready';
+  badge.textContent=dailySaveFailed?'保存失败':syncLabel||(hasRecord?'已自动保存':'自动保存');
 }
 function writeDailyTraining(kind,index,session){
   const hasRecord=Object.keys(session.ex).length>0;
@@ -2950,7 +2985,8 @@ function importData(file){
     try{
       const o=JSON.parse(reader.result);const data=o?.db||o;
       if(!validDB(data))throw new Error('bad');
-      if(confirm('导入会用备份替换当前全部记录（当前 '+db.sessions.length+' 条 → 备份 '+data.sessions.length+' 条），确定继续？')){
+      const synced=window.FitnessLinkSync?.isActive()?'。同步开启时，替换也会同步到其他设备':'';
+      if(confirm('导入会用备份替换当前全部记录（当前 '+db.sessions.length+' 条 → 备份 '+data.sessions.length+' 条）'+synced+'，确定继续？')){
         const source=o.draft||{};
         db=data;
         refreshTodayDate();
@@ -3046,7 +3082,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('pick-a').addEventListener('click',()=>switchType('A'));
   document.getElementById('pick-b').addEventListener('click',()=>switchType('B'));
   document.getElementById('ach-back').addEventListener('click',()=>{location.hash='#/progress';});
-  setupPWA();restoreFromIDB();
+  setupPWA();
   // 健身房开放状态每 30 秒自动刷新（全局，状态在顶部）
   renderGym();
   setInterval(()=>{
@@ -3079,7 +3115,418 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.training-footer').forEach(footer=>ro.observe(footer));
   ro.observe(document.getElementById('line-chart'));ro.observe(document.getElementById('bar-chart'));
   route();
+  restoreFromIDB(()=>window.FitnessLinkSync?.start({
+    valid:validDB,resetBaseline:needsOfflineRecovery,name:exDisplayName,notify:msg=>showToast(msg,4500),
+    badge:()=>{renderAutosaveStatus('gym',draft.gymRecorded);renderAutosaveStatus('dorm',draft.dormRecorded);},
+    read:()=>{if(loadStorageChanges())rerenderCurrent();return db;},
+    apply:changes=>{
+      const oldGym=db.sessions[dailyTrainingIndex('gym')],oldCore=db.sessions[dailyTrainingIndex('dorm')];
+      db=changes;
+      const newGym=db.sessions[dailyTrainingIndex('gym')],newCore=db.sessions[dailyTrainingIndex('dorm')];
+      if(newGym&&JSON.stringify(oldGym)!==JSON.stringify(newGym)){
+        for(const row of gymRows(newGym.type,draft.extras)){
+          if(draft.ex[row.eid]&&newGym.ex[row.eid]?.length)draft.ex[row.eid].weightEdited=false;
+        }
+      }
+      if(newCore&&JSON.stringify(oldCore)!==JSON.stringify(newCore)&&isDormRoutine(newCore.dormRoutine)){
+        draft.dormPlan={date:TODAY,index:newCore.dormRoutine};
+      }
+      dailySaveFailed=!saveDB(false);rerenderAll();return !dailySaveFailed;
+    }
+  }));
 });
+</script>
+<script>
+window.FITNESS_SYNC_CONFIG=Object.freeze({url:'https://fitness-sync-qfh-27d6.pastel-trout-6342.chatgpt.site'});
+
+</script>
+<script>
+(function installFitnessSyncMerge(root) {
+  'use strict';
+
+  function fingerprint(value) {
+    return JSON.stringify(value, (_, item) => {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) return item;
+      return Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]]));
+    }) ?? '';
+  }
+
+  function sessionGroups(document) {
+    const groups = new Map();
+    for (const session of document?.sessions ?? []) {
+      const category = session.type === 'core' ? 'dorm' : session.type === 'misc' ? 'misc' : 'gym';
+      const key = `${session.date}|${category}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(session);
+    }
+    return groups;
+  }
+
+  function merge(base, local, cloud, decisions = {}) {
+    const conflicts = [];
+    const hasBase = base != null;
+
+    function choose(key, context, previous, here, there) {
+      const localVersion = fingerprint(here);
+      const cloudVersion = fingerprint(there);
+      if (localVersion === cloudVersion) return here;
+
+      if (hasBase) {
+        const previousVersion = fingerprint(previous);
+        if (localVersion === previousVersion) return there;
+        if (cloudVersion === previousVersion) return here;
+      } else {
+        if (here === undefined) return there;
+        if (there === undefined) return here;
+      }
+
+      const decision = Object.hasOwn(decisions, key) ? decisions[key] : null;
+      const choice = typeof decision === 'string' ? decision :
+        decision?.localVersion === localVersion && decision?.cloudVersion === cloudVersion ? decision.choice : null;
+      if (choice === 'local') return here;
+      if (choice === 'cloud') return there;
+
+      conflicts.push({key, ...context, local: here, cloud: there, localVersion, cloudVersion});
+      return here;
+    }
+
+    const baseGroups = sessionGroups(base);
+    const localGroups = sessionGroups(local);
+    const cloudGroups = sessionGroups(cloud);
+    const sessionKeys = new Set([...cloudGroups.keys(), ...localGroups.keys(), ...baseGroups.keys()]);
+    const sessions = [];
+    for (const key of sessionKeys) {
+      const [date, category] = key.split('|');
+      const group = choose(key, {date, category}, baseGroups.get(key), localGroups.get(key), cloudGroups.get(key));
+      if (group) sessions.push(...group);
+    }
+
+    const metadataKeys = new Set([base, local, cloud].flatMap(document => Object.keys(document ?? {})));
+    metadataKeys.delete('sessions');
+    const metadata = [];
+    for (const field of metadataKeys) {
+      const read = document => document && Object.hasOwn(document, field) ? document[field] : undefined;
+      const value = choose(`meta|${field}`, {category: 'metadata', field}, read(base), read(local), read(cloud));
+      if (value !== undefined) metadata.push([field, value]);
+    }
+
+    // An unresolved bucket uses the local value only as a preview. Publish after conflicts are resolved.
+    return structuredClone({document: {...Object.fromEntries(metadata), sessions}, conflicts});
+  }
+
+  root.FitnessSyncMerge = Object.freeze({merge, fingerprint});
+})(globalThis);
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const secretKey='fitness-sync-link-v1';
+  const basePrefix='fitness-sync-base-v1:';
+  const emptyDocument=()=>({sessions:[]});
+  const encoder=new TextEncoder();
+  const decoder=new TextDecoder();
+  const secretPattern=/^[A-Za-z0-9_-]{43}$/;
+  let workbook, fields, config, identity, setupPending=false;
+  let timer, syncing=false, requested=false, nextSecret=null, badgeText='';
+  const choices=Object.create(null);
+
+  function encode(bytes){
+    let binary='';
+    for(let i=0;i<bytes.length;i+=8192){
+      binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    }
+    return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function decode(text){
+    return Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')),letter=>letter.charCodeAt(0));
+  }
+
+  function validSecret(secret){
+    if(!secretPattern.test(secret??''))return false;
+    try{return encode(decode(secret))===secret;}catch{return false;}
+  }
+
+  async function deriveIdentity(secret){
+    const digest=purpose=>crypto.subtle.digest('SHA-256',encoder.encode('fitness-handbook:v1:'+purpose+':'+secret));
+    const [channelBytes,keyBytes]=await Promise.all([digest('channel'),digest('encryption')]);
+    const channel=Array.from(new Uint8Array(channelBytes),byte=>byte.toString(16).padStart(2,'0')).join('');
+    const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['encrypt','decrypt']);
+    return {secret,channel,key,additionalData:encoder.encode('fitness-handbook:v1:'+channel)};
+  }
+
+  async function encrypt(document){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const body=encoder.encode(JSON.stringify(document));
+    const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:identity.additionalData},identity.key,body);
+    return {ciphertext:encode(new Uint8Array(encrypted)),nonce:encode(iv)};
+  }
+
+  async function rpc(name,parameters){
+    const controller=new AbortController();
+    const deadline=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(config.url+'/v1/'+name,{
+        method:'POST', cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal,
+        headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',
+        body:JSON.stringify({channel_key:identity.channel,...parameters})
+      });
+      if(!response.ok)throw new Error('Sync service unavailable');
+      const rows=await response.json();
+      if(!Array.isArray(rows)||rows.length>1)throw new Error('Unexpected response');
+      return rows[0];
+    }finally{
+      clearTimeout(deadline);
+    }
+  }
+
+  async function readRemote(){
+    const row=await rpc('fitness_link_read');
+    if(!row)return {revision:0,document:emptyDocument()};
+    if(!Number.isSafeInteger(row.revision)||row.revision<1||typeof row.ciphertext!=='string'||!/^[A-Za-z0-9_-]{16}$/.test(row.nonce)){
+      throw new Error('Unexpected cloud data');
+    }
+    const parameters={name:'AES-GCM',iv:decode(row.nonce),additionalData:identity.additionalData};
+    const decrypted=await crypto.subtle.decrypt(parameters,identity.key,decode(row.ciphertext));
+    const document=JSON.parse(decoder.decode(decrypted));
+    if(!workbook.valid(document))throw new Error('Unexpected workout document');
+    return {revision:row.revision,document};
+  }
+
+  function readBase(){
+    try{
+      const record=JSON.parse(localStorage.getItem(basePrefix+identity.channel));
+      if(Number.isSafeInteger(record?.revision)&&record.revision>=0&&workbook.valid(record.document))return record;
+    }catch{}
+    return null;
+  }
+
+  function rememberBase(record){
+    const existing=readBase();
+    if(!existing||existing.revision<record.revision){
+      localStorage.setItem(basePrefix+identity.channel,JSON.stringify(record));
+    }
+  }
+
+  function status(message,badge=''){
+    if(fields.status.textContent!==message)fields.status.textContent=message;
+    if(badgeText!==badge){
+      badgeText=badge;
+      workbook.badge?.(badge);
+    }
+  }
+
+  function schedule(delay=600){
+    if(!identity)return;
+    if(syncing){requested=true;return;}
+    clearTimeout(timer);
+    timer=setTimeout(sync,delay);
+  }
+
+  function describe(bucket){
+    if(bucket===undefined)return '已删除';
+    if(!Array.isArray(bucket))return JSON.stringify(bucket).slice(0,60);
+    return bucket.flatMap(session=>Object.entries(session.ex||{}).map(([id,sets])=>{
+      const weights=[...new Set(sets.map(set=>set.w).filter(w=>w>0))];
+      return (workbook.name?.(id)||id)+' '+sets.length+'组'+(weights.length?' · '+weights.join('/')+'kg':'');
+    })).join('，')||'无动作';
+  }
+
+  function renderConflicts(conflicts){
+    const list=fields.conflicts;
+    list.hidden=conflicts.length===0;
+    list.replaceChildren();
+    for(const conflict of conflicts){
+      const row=document.createElement('div');
+      row.className='sync-conflict';
+      const title=document.createElement('strong');
+      const category={gym:'健身房',dorm:'宿舍',misc:'补练'}[conflict.category]??'训练';
+      title.textContent=conflict.date?`${conflict.date} · ${category}`:'其他记录 · '+conflict.field;
+      const actions=document.createElement('div');
+      actions.className='sync-actions';
+      for(const [choice,label] of [['local','用本机记录'],['cloud','用云端记录']]){
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=`${label}（${describe(conflict[choice])}）`;
+        button.onclick=()=>{
+          choices[conflict.key]={choice,localVersion:conflict.localVersion,cloudVersion:conflict.cloudVersion};
+          schedule(0);
+        };
+        actions.append(button);
+      }
+      row.append(title,actions);
+      list.append(row);
+    }
+  }
+
+  async function sync(){
+    if(!identity)return;
+    if(syncing){requested=true;return;}
+    syncing=true;
+    requested=false;
+    fields.now.disabled=true;
+    try{
+      if(localStorage.getItem(secretKey)!==identity.secret)return;
+      for(let attempt=0;attempt<3;attempt++){
+        const cloud=await readRemote();
+        if(nextSecret||localStorage.getItem(secretKey)!==identity.secret)return;
+        const base=readBase();
+        if(base&&base.revision>cloud.revision)continue;
+        const local=workbook.read();
+        const {document,conflicts}=window.FitnessSyncMerge.merge(base?.document??null,local,cloud.document,choices);
+        renderConflicts(conflicts);
+        if(conflicts.length){
+          if(badgeText!=='待选择')workbook.notify?.('两台设备的记录有差异，请到「进步 → 自动同步」选择要保留的版本。');
+          status('两台设备的记录有差异，请选择要保留的版本。','待选择');
+          return;
+        }
+        for(const key of Object.keys(choices))delete choices[key];
+        const fingerprint=window.FitnessSyncMerge.fingerprint;
+        const merged=fingerprint(document);
+        if(merged!==fingerprint(local)&&workbook.apply(structuredClone(document))===false){
+          status('浏览器暂时无法保存，请保留此页，稍后再试。','待保存');
+          return;
+        }
+        rememberBase(cloud);
+        if(merged!==fingerprint(cloud.document)){
+          const payload=await encrypt(document);
+          if(nextSecret||localStorage.getItem(secretKey)!==identity.secret)return;
+          const written=await rpc('fitness_link_write',{expected_revision:cloud.revision,...payload});
+          if(!written)continue;
+          if(written.revision!==cloud.revision+1)throw new Error('Unexpected cloud revision');
+          rememberBase({revision:written.revision,document});
+        }
+        if(!requested)status('已同步','已同步');
+        return;
+      }
+      status('云端记录刚有更新，稍后自动重试。','待同步');
+    }catch{
+      status('同步暂时不可用，已保留本机记录。联网后会自动重试。','待同步');
+    }finally{
+      syncing=false;
+      fields.now.disabled=false;
+      if(nextSecret){
+        const pending=nextSecret;nextSecret=null;
+        activate(pending,true);
+      }else if(requested)schedule();
+    }
+  }
+
+  function syncLink(){
+    const url=new URL(location.href);
+    url.search='';
+    url.hash='/sync/'+identity.secret;
+    return url.href;
+  }
+
+  async function activate(secret,fresh=false){
+    if(identity?.secret===secret){schedule(0);return;}
+    if(syncing||setupPending){nextSecret=secret;return;}
+    clearTimeout(timer);
+    setupPending=true;
+    fields.enable.disabled=true;
+    try{
+      const nextIdentity=await deriveIdentity(secret);
+      if(fresh||workbook.resetBaseline)localStorage.removeItem(basePrefix+nextIdentity.channel);
+      if(identity&&identity.channel!==nextIdentity.channel)localStorage.removeItem(basePrefix+identity.channel);
+      localStorage.setItem(secretKey,secret);
+      identity=nextIdentity;
+      for(const key of Object.keys(choices))delete choices[key];
+      renderConflicts([]);
+      fields.url.hidden=true;fields.url.value='';
+      fields.enable.hidden=true;
+      fields.copy.hidden=false;
+      fields.now.hidden=false;
+      status('正在连接同步','同步中');
+      schedule(0);
+    }catch{
+      status('无法启用同步。请确认浏览器允许保存网站数据。');
+    }finally{
+      setupPending=false;
+      fields.enable.disabled=false;
+      if(nextSecret){
+        const pending=nextSecret;nextSecret=null;
+        activate(pending,true);
+      }
+    }
+  }
+
+  function start(adapter){
+    workbook=adapter;
+    const byId=id=>document.getElementById(id);
+    fields={status:byId('sync-status'),enable:byId('sync-start'),copy:byId('sync-copy'),now:byId('sync-now'),url:byId('sync-url'),conflicts:byId('sync-conflicts')};
+    const settings=window.FITNESS_SYNC_CONFIG;
+    function takeLink(){
+      if(!location.hash.startsWith('#/sync/'))return null;
+      const incoming=location.hash.slice(7);
+      history.replaceState(history.state,'',location.pathname+location.search+'#/today');
+      return incoming;
+    }
+    const incoming=takeLink();
+    if(!/^https:\/\/[a-z0-9.-]+$/.test(settings?.url??'')){
+      status('同步服务尚未连接');
+      return;
+    }
+    if(!window.isSecureContext||!window.crypto?.subtle){
+      status('请通过网站的 HTTPS 网址开启同步。');
+      return;
+    }
+    config=settings;
+    let current;
+    try{current=localStorage.getItem(secretKey);}catch{}
+    fields.enable.hidden=false;
+    fields.enable.onclick=()=>activate(encode(crypto.getRandomValues(new Uint8Array(32))),true);
+    fields.copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(syncLink());
+        fields.copy.textContent='已复制链接';
+        setTimeout(()=>{fields.copy.textContent='复制专用链接';},2000);
+      }catch{
+        fields.url.value=syncLink();
+        fields.url.hidden=false;
+        fields.url.focus();
+        fields.url.select();
+      }
+    };
+    fields.now.onclick=()=>schedule(0);
+    function join(secret){
+      if(secret===null)return false;
+      if(!validSecret(secret)){workbook.notify?.('链接不完整，请重新复制专用链接。');return false;}
+      const previous=identity?.secret||current;
+      if(secret!==previous){
+        const prompt=validSecret(previous)?'要改用这条同步链接吗？本机记录将与新链接里的记录合并。':'要把这台设备加入同步吗？本机记录会加密后与链接中的记录合并。';
+        if(!window.confirm(prompt+'\n请只使用从自己另一台设备复制的链接，持有链接的人可以查看和修改记录。'))return false;
+      }
+      activate(secret,secret!==previous);
+      return true;
+    }
+    window.addEventListener('hashchange',()=>join(takeLink()));
+    window.addEventListener('online',()=>schedule(0));
+    window.addEventListener('focus',()=>schedule(0));
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden)schedule(0);
+      else if(badgeText==='待同步'){clearTimeout(timer);sync();}
+    });
+    window.addEventListener('pageshow',event=>{if(event.persisted)schedule(0);});
+    window.addEventListener('storage',event=>{
+      if(event.key===secretKey&&validSecret(event.newValue)&&identity?.secret!==event.newValue)activate(event.newValue);
+    });
+    setInterval(()=>{if(!document.hidden)schedule(0);},15000);
+    if(join(incoming))return;
+    if(validSecret(current))activate(current);
+    else status('这台设备尚未开启同步');
+  }
+
+  function changed(){
+    if(!identity)return;
+    status('已保存到本机，正在同步','待同步');
+    schedule(100);
+  }
+  window.FitnessLinkSync=Object.freeze({start,changed,isActive:()=>!!identity,badge:()=>badgeText});
+})();
+
 </script>
 </body>
 </html>
