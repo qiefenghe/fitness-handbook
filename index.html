@@ -200,27 +200,49 @@ main{padding:16px 16px 0;}
 .tm-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:12px;}
 .tm-head h2{color:var(--pine);font-size:20px;line-height:1.35;}
 .tm-head p{margin:0;font-size:12px;color:var(--ink-soft);}
-.training-body-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.body-fig{display:grid;justify-items:center;align-items:end;min-width:0;padding:6px 4px 9px;border:1px solid #e3e0d3;border-radius:12px;background:linear-gradient(160deg,#f5f3e9 12%,#edeee4 100%);}
-.body-fig .fig-label{padding:2px 9px;color:var(--pine);font-size:12px;font-weight:700;}
-.body-fig .body-svg{display:block;width:100%;max-width:170px;}
+.training-body-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #dce2d6;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#f9faf2,#edf1e6 87%);}
+.body-fig{display:grid;justify-items:center;align-items:end;min-width:0;padding:5px 0 8px;position:relative;}
+.body-fig+.body-fig:before{position:absolute;content:'';top:8%;bottom:9%;left:0;width:1px;background:linear-gradient(transparent,#ced8c8 14% 86%,transparent);}
+.body-fig .fig-label{padding:2px 12px;color:#476855;font-size:12px;font-weight:700;letter-spacing:.16em;}
+.body-fig .body-svg{display:block;width:100%;max-width:184px;overflow:visible;}
+.map-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 9px;}
+.map-filter{display:flex;gap:2px;padding:3px;border:1px solid #d9e1d5;border-radius:11px;background:#edf1e8;}
+.map-filter button,.map-locate{font-size:12px;line-height:1.25;font-weight:700;border:0;border-radius:8px;color:var(--ink-soft);min-height:34px;padding:5px 10px;}
+.map-filter button[aria-pressed="true"]{background:var(--pine);color:#fff;box-shadow:0 1px 3px #12332229;}
+.map-locate{position:relative;display:flex;align-items:center;gap:5px;color:var(--pine);padding:6px 4px;min-height:40px;max-width:100%;}
+.map-locate svg{width:16px;height:16px;flex:none;}
+.map-locate select{position:absolute;inset:0;width:100%;height:100%;font-size:16px;opacity:0;cursor:pointer;}
+.map-locate:focus-within,.map-filter button:focus-visible{outline:2px solid var(--pine);outline-offset:2px;}
+.map-note{margin:7px 0 0;color:var(--ink-soft);font-size:11px;line-height:1.6;text-align:center;}
+.map-legacy{margin:8px 0 0;padding:6px 9px;background:#f7efdd;border-radius:7px;color:#775331;font-size:12px;line-height:1.55;}
+.map-legacy[hidden]{display:none;}
 .body-base,.body-decoration{pointer-events:none;}
-.body-region{cursor:pointer;outline:none;touch-action:manipulation;}
-.body-region .muscle-path{pointer-events:all;stroke:#f6f2e8;stroke-width:1.9;stroke-linejoin:round;paint-order:fill stroke;}
-.body-region[aria-pressed="true"] .muscle-path{stroke:#ae592b;stroke-width:3.5;}
+.body-region{cursor:pointer;outline:none;touch-action:manipulation;transition:fill .35s ease;}
+.body-region .muscle-path{pointer-events:all;stroke:#f8f9f1;stroke-width:1.55;stroke-linejoin:round;paint-order:fill stroke;}
+.body-region[aria-pressed="true"] .muscle-path{stroke:#ca632f;stroke-width:3;}
+@media(prefers-reduced-motion:reduce){.body-region{transition:none;}}
 .body-region:focus-visible:not([aria-pressed="true"]) .muscle-path{stroke:var(--pine);stroke-width:3;stroke-dasharray:4 2;}
 @media(hover:hover){.body-region:hover:not([aria-pressed="true"]) .muscle-path{stroke:#8b9582;}}
-.mini-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:12px 0 0;padding:0;list-style:none;font-size:11px;color:var(--ink-soft);}
-.mini-legend li{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
-.mini-legend i{width:13px;height:10px;border-radius:3px;border:1px solid #2838262b;display:inline-block;}
-.training-body-detail{margin-top:12px;padding:10px 12px 11px;border:1px solid #d8e0d5;border-radius:11px;background:#f0f2e9;}
+.mini-legend{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:11px;color:var(--ink-soft);font-weight:600;}
+.map-ramp{flex:1;min-width:50px;height:9px;box-shadow:inset 0 0 0 1px #1b38201a;border-radius:9px;}
+.map-empty-chip{height:11px;width:11px;border-radius:3px;box-shadow:inset 0 0 0 1px #1b382018;margin-right:-4px;}
+.map-summary{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0 7px;}
+.map-summary span{display:inline-block;padding:4px 8px;border:1px solid #d8e1d4;border-radius:7px;font-size:12px;color:var(--pine);background:var(--card);}
+.map-summary span:first-child{background:var(--pine);border-color:var(--pine);color:white;}
+.map-summary b{font-variant-numeric:tabular-nums;font-size:14px;}
+.body-records em{font-style:normal;font-size:11px;white-space:nowrap;color:var(--pine-2);}
+.body-records time{white-space:nowrap;}
+.ha-hip-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin:4px 0 8px;}
+.ha-hip-label select{padding:6px;border-radius:7px;border:1px solid var(--line);color:var(--pine);background:var(--card);font:inherit;min-height:38px;}
+@media(max-width:360px){.map-filter button{padding:5px 7px;}.map-locate{gap:3px;font-size:11px;}.map-tools{gap:3px;}}
+.training-body-detail{margin-top:12px;scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 12px 11px;border:1px solid #d8e0d5;border-radius:11px;background:#f0f2e9;}
 .training-body-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .training-body-detail-head h3{font-size:15px;}
 .training-body-detail-close{min-height:44px;padding:3px 9px;color:var(--pine);font-size:12px;border-radius:7px;}
 .training-body-detail-close:focus-visible,.milestone-link:focus-visible{outline:2px solid var(--pine-2);outline-offset:2px;}
 .body-summary,.body-empty{margin:4px 0 0;color:var(--ink-soft);font-size:12px;}
 .body-records{list-style:none;margin:7px 0 0;padding:0;}
-.body-records li{display:grid;grid-template-columns:minmax(75px,auto) 1fr;gap:8px;padding:5px 0;font-size:12px;border-top:1px solid #d8e0d5;}
+.body-records li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 0;font-size:13px;border-top:1px solid #d8e0d5;line-height:1.65;}
 .body-records time{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;}
 
 /* 热身 */
@@ -682,7 +704,7 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
             <p id="gym-knee-advice">浅蹲时和次日早晨膝盖连续两三次都舒服，再给 A 课加 1 组，或做 B 课的可选浅蹲。</p>
             <details class="recommendation-logic">
               <summary>推荐依据</summary>
-              <p>参考今天的课表和这周已记的拉练组数，优先补较少练的方向。髋外展可补臀侧。腿部推蹬引起膝痛时，先跳过。</p>
+              <p>参考本周拉练组数和今天的课表，优先补较少练的方向。髋外展练臀侧，髋内收练大腿内侧。两项分开记重量，先选一种试练。腿蹬引起膝痛时先跳过。</p>
               <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/" target="_blank" rel="noopener noreferrer">ACSM 力量训练指南</a> ·
               <a href="https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems" target="_blank" rel="noopener noreferrer">NHS 膝部运动指导</a></p>
             </details>
@@ -719,26 +741,39 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
     <section class="view hidden" data-route="progress">
       <section class="card training-body-map" id="today-map" aria-labelledby="training-body-title">
         <div class="tm-head">
-          <h2 id="training-body-title">人体训练图</h2>
-          <p>近 7 天累计 · 点部位看记录</p>
+          <h2 id="training-body-title">肌肉训练图</h2>
+          <p>近 7 天 · 点肌肉看记录</p>
         </div>
         <nav class="progress-jumps" aria-label="进步页快捷入口">
           <button type="button" data-progress-jump="progress-history">训练记录 <span aria-hidden="true">↓</span></button>
           <button type="button" data-progress-jump="progress-backup">备份与安装 <span aria-hidden="true">↓</span></button>
           <button type="button" data-progress-jump="progress-sync">自动同步 <span aria-hidden="true">↓</span></button>
         </nav>
+        <div class="map-tools">
+          <div class="map-filter" role="group" aria-label="肌肉图着色范围">
+            <button type="button" data-map-mode="all" aria-pressed="true">全部参与</button>
+            <button type="button" data-map-mode="main" aria-pressed="false">只看主练</button>
+          </div>
+          <label class="map-locate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
+            找肌群
+            <select id="map-locate-select" aria-label="按名称选择肌群"></select>
+          </label>
+        </div>
         <div class="training-body-figures">
           <div class="body-fig">
-            <svg viewBox="26 0 188 441" class="body-svg" id="today-svg-front" role="group" aria-label="正面身体部位"></svg>
+            <svg viewBox="5 0 230 500" class="body-svg" id="today-svg-front" role="group" aria-label="正面身体部位"></svg>
             <div class="fig-label" aria-hidden="true">正面</div>
           </div>
           <div class="body-fig">
-            <svg viewBox="26 0 188 441" class="body-svg" id="today-svg-back" role="group" aria-label="背面身体部位"></svg>
+            <svg viewBox="5 0 230 500" class="body-svg" id="today-svg-back" role="group" aria-label="背面身体部位"></svg>
             <div class="fig-label" aria-hidden="true">背面</div>
           </div>
         </div>
-        <ul class="mini-legend" id="training-body-legend" aria-label="近 7 天已保存组数"></ul>
+        <div class="mini-legend" id="training-body-legend" role="img" aria-label="近七天参与组数越多，颜色越深"></div>
+        <p class="map-note" id="map-note"></p>
         <div class="training-body-detail" id="training-body-detail" aria-live="polite" hidden></div>
+        <p id="map-legacy" class="map-legacy" hidden></p>
       </section>
 
       <div class="section-title"><h2>训练记录总览</h2></div>
@@ -836,31 +871,41 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
 const EX={
   legpress:      {name:'腿部推蹬训练器', muscles:['quads','glutes'], main:true},
   squat:         {name:'扶支撑自重浅蹲', muscles:['quads','glutes'], bodyweight:true},
-  chestpress:    {name:'胸部推举训练器', muscles:['chest','triceps','delts'], main:true},
-  wallpushup:    {name:'靠墙俯卧撑', muscles:['chest','triceps','delts'], bodyweight:true},
-  latpulldown:   {name:'高拉背训练器',   muscles:['lats','biceps'], main:true},
-  row:           {name:'坐姿划船训练器', muscles:['traps','biceps'], main:true},
-  shoulderpress: {name:'肩部推起训练器', muscles:['delts','triceps'], main:true},
-  legcurl:       {name:'坐姿曲腿训练器', muscles:['hamstrings']},
+  chestpress:    {name:'胸部推举训练器', muscles:['chest'], assist:['triceps','delts'], main:true},
+  pushup:        {name:'平地俯卧撑', muscles:['chest'], assist:['triceps','delts','serratus','abs'],bodyweight:true,range:[6,12]},
+  wallpushup:    {name:'靠墙俯卧撑', muscles:['chest'], assist:['triceps','delts','serratus'],bodyweight:true,range:[10,15]},
+  latpulldown:   {name:'高拉背训练器', muscles:['lats'],assist:['biceps','forearms','traps'],main:true},
+  row:           {name:'坐姿划船训练器', muscles:['traps','lats'],assist:['biceps','reardelt','forearms'],main:true},
+  shoulderpress: {name:'肩部推起训练器', muscles:['delts','sidedelt'],assist:['triceps','serratus','uppertraps'],main:true},
+  legcurl:       {name:'坐姿曲腿训练器', muscles:['hamstrings'],assist:['calves']},
   abmachine:     {name:'腹肌训练器',     muscles:['abs']},
   floorcrunch:   {name:'仰卧卷腹', muscles:['abs'], bodyweight:true},
-  bicep:         {name:'肱二头肌训练器', muscles:['biceps'], optional:true},
-  chestfly:      {name:'坐式夹胸扩胸训练器', muscles:['chest'], optional:true},
-  rearfly:       {name:'反向飞鸟（夹胸机反坐）', muscles:['reardelt']},
+  bicep:         {name:'肱二头肌训练器', muscles:['biceps'],assist:['forearms'],optional:true},
+  chestfly:      {name:'坐式夹胸扩胸训练器', muscles:['chest'],assist:['delts'],optional:true},
+  rearfly:       {name:'反向飞鸟（夹胸机反坐）', muscles:['reardelt'],assist:['traps']},
   lowback:       {name:'背肌训练器（下背伸展）', muscles:['lowerback']},
-  kneeraise:     {name:'曲臂提膝训练器', muscles:['abs'], bodyweight:true},
-  hipabdadd:     {name:'髋外展 / 内收训练器', muscles:['abductor','adductor']},
-  seatedpulldown:{name:'坐姿下拉训练器', muscles:['lats','biceps'], demo:'latpulldown'}
+  kneeraise:     {name:'曲臂提膝训练器', muscles:['hipflexors','abs'],assist:['obliques'],bodyweight:true,range:[6,10]},
+  hipabduction:  {name:'髋外展训练器',muscles:['abductor'],extraSets:1},
+  hipadduction:  {name:'髋内收训练器',muscles:['adductor'],extraSets:1},
+  hipabdadd:     {name:'髋部训练（旧记录·方向未分）',muscles:[]},
+  seatedpulldown:{name:'坐姿下拉训练器', muscles:['lats'],assist:['biceps','forearms','traps'],demo:'latpulldown'}
 };
 const GYM_EXTRA_IDS=['chestpress','chestfly','rearfly','latpulldown','seatedpulldown','row','shoulderpress',
-  'bicep','legcurl','hipabdadd','legpress','abmachine','kneeraise','lowback'];
+  'bicep','legcurl','hipabduction','hipadduction','legpress','abmachine','kneeraise','lowback'];
 const GYM_EXTRA_GOAL=2;
 const SWAP_BUSY={
-  chestpress:['wallpushup'],
+  chestpress:['pushup','wallpushup'],
   row:['latpulldown'],
-  latpulldown:['row'],
-  abmachine:['floorcrunch']
+  latpulldown:['seatedpulldown','row'],
+  abmachine:['kneeraise','floorcrunch']
 };
+const SWAP_GUIDE={
+  chestpress:'能稳定做平地版就优先选它。做不到身体成一直线时，改用靠墙版。',
+  latpulldown:'先选同方向的坐姿下拉。两台都有人时，可改练水平划船。',
+  row:'高拉背属于竖直拉。想保留今天的水平拉，可以先做其他动作再回来。',
+  abmachine:'能稳住上身、髋部舒服时可选提膝。想专注卷腹时选地面版。'
+};
+const SWAP_TAG={pushup:'优先',wallpushup:'轻松',kneeraise:'进阶',seatedpulldown:'同方向'};
 const SWAP_REASON_LABELS={busy:'器械被占用',discomfort:'身体不适'};
 
 function busySwapOptions(plannedEid){
@@ -883,7 +928,7 @@ function swapActionsHTML(plannedEid,state,locked=false){
     const selected=choice?.reason===reason&&choice.to===to;
     return `<button type="button" class="swap-choice" data-swap-choice="${reason}"${to?` data-swap-to="${to}"`:''} aria-pressed="${selected}">${optionLabel}</button>`;
   };
-  const busyHint=options.length?'可先练其他项，或用下面的动作替换。替换后从轻档或自重试做。':'可先练其他项，器械空了再回来，也可跳过本项。';
+  const busyHint=SWAP_GUIDE[plannedEid]||'可先练其他项，器械空了再回来，也可跳过本项。';
   return `<div class="swap-actions" data-swap-eid="${plannedEid}">
     ${status?`<p class="swap-status">${status}</p>`:''}
     <details class="swap-details"${locked?' hidden':''}>
@@ -893,7 +938,7 @@ function swapActionsHTML(plannedEid,state,locked=false){
           <legend>器械被占用</legend>
           <p class="swap-hint">${busyHint}</p>
           <div class="swap-options">
-            ${options.map(to=>action('busy','换成'+EX[to].name,to)).join('')}
+            ${options.map(to=>action('busy',EX[to].name+(SWAP_TAG[to]?' · '+SWAP_TAG[to]:''),to)).join('')}
             ${action('busy','本次先跳过')}
           </div>
         </fieldset>
@@ -995,6 +1040,7 @@ const NOTES={
   squat:['双脚踩实，轻扶固定栏杆或立柱，慢慢屈膝再站起。','先从浅幅开始。如果出现膝痛，就结束这一项。'],
   legpress:['腰背和尾骨全程贴紧靠背不离开；双脚与肩同宽或略宽、脚尖外展约 15–30°，全脚掌尤其脚跟踩实','屈膝到约 90° 即可，臀部不离垫、不弓腰；髋膝不适就减小幅度，只做无痛范围','2–3 秒控制下放、底部不弹；蹬起时呼气，腿接近伸直就停，绝不锁死膝盖','膝盖对准第二、三脚趾不内扣；脚可略踩高一点，膝压力更小、更练臀'],
   chestpress:['调好一体式器械的座椅，让两侧推柄约在胸口高度。上背贴靠垫，双脚踩实。','双手握稳，保持手腕和前臂成一直线，向前推起，肘接近伸直后缓慢回放。'],
+  pushup:['双手略宽于肩，脚尖撑地，收紧腹臀，让肩、髋、踝保持一条直线。','屈肘慢慢下放，肘朝斜后方，胸和髋一起推起。每组留约 2 次余力。','两组都能稳做 12 次后，可试着用 3 秒下放。腰下沉或肩腕痛就停。'],
   wallpushup:['双手扶在稳固的墙面上，身体保持直线。','缓慢弯肘靠近墙面，再稳稳推回。'],
   latpulldown:['大腿压垫调紧固定，先沉肩，握距约 1.5 倍肩宽','躯干后倾不超过 30°，杆拉到锁骨或上胸即可，不拉到胸口以下','想象手肘往腰侧夹、背阔发力，回放 2 秒；不靠体重下坠、不大幅后仰'],
   row:['胸口挺起、脊柱中立，先沉肩收肩胛，再让肘贴身体两侧向后拉','把手拉到下腹位置，顶峰夹背停 1 秒；回放 2 秒，躯干不前后摆动、不耸肩'],
@@ -1007,7 +1053,8 @@ const NOTES={
   rearfly:['人反过来坐、胸口贴住靠背，双手握住手柄，肘微屈并保持角度固定','先沉肩，用肩后侧把手臂向两侧打开，顶峰停 1 秒再 2 秒回放','重量宁轻勿借背甩动；肩后有挤压感即对，脖子放松不耸肩'],
   lowback:['轻重量辅助动作，臀腿和后链一起发力，抬到上半身与地面平行即可，不过度后仰','慢上慢下；腰部出现不适或麻木立刻停止，改做臀桥'],
   kneeraise:['前臂撑稳、沉肩、背贴垫；先微卷骨盆，用下腹把膝盖抬向腹部','不借惯性甩腿、慢放不晃，下腹发力感优先于抬得高'],
-  hipabdadd:['坐稳、靠背贴实，从轻重量开始','在髋和膝都舒服的范围内控制打开和合拢'],
+  hipabduction:['外展练臀侧。把挡垫调到大腿外侧，脚踩稳、背贴靠垫。','双腿向外推开，骨盆保持不动，再慢慢合回。髋膝不舒服就停。'],
+  hipadduction:['内收练大腿内侧。把挡垫调到大腿内侧，从舒适的小开度开始。','双腿向中间夹拢，再缓慢打开。不弹震、不强行拉开，腹股沟或膝盖痛就停。'],
   seatedpulldown:['调好大腿压垫，坐稳后握住上方把手。','肘朝下带动把手向上胸靠近，回程时慢慢放回。']
 };
 
@@ -1015,20 +1062,28 @@ const NOTES={
    2. 肌肉定义
    ============================================================ */
 const MUSCLES={
-  delts:    {name:'三角肌前中束（肩前）',  side:'front', exs:['chestpress','shoulderpress']},
-  chest:    {name:'胸大肌',        side:'front', exs:['chestpress','chestfly']},
-  abs:      {name:'腹直肌（腹）',  side:'front', exs:['abmachine','kneeraise']},
-  biceps:   {name:'肱二头肌',      side:'front', exs:['latpulldown','row','bicep']},
-  quads:    {name:'股四头肌（大腿前侧）', side:'front', exs:['legpress','squat']},
-  adductor: {name:'大腿内收肌（腿内侧）', side:'front', exs:['hipabdadd']},
-  traps:    {name:'斜方肌 / 中背', side:'back',  exs:['row']},
-  lats:     {name:'背阔肌',        side:'back',  exs:['latpulldown']},
-  lowerback:{name:'下背竖脊肌',    side:'back',  exs:['lowback']},
-  triceps:  {name:'肱三头肌',      side:'back',  exs:['chestpress','shoulderpress']},
-  reardelt: {name:'三角肌后束（肩后）', side:'back', exs:['rearfly']},
-  glutes:   {name:'臀大肌',        side:'back',  exs:['legpress','squat','bridge']},
-  abductor: {name:'臀中肌（髋外侧）', side:'back', exs:['hipabdadd']},
-  hamstrings:{name:'腘绳肌（大腿后侧）', side:'back', exs:['legcurl']}
+  chest:{name:'胸大肌',side:'front',zone:'胸肩'},
+  delts:{name:'三角肌前束',side:'front',zone:'胸肩'},
+  sidedelt:{name:'三角肌中束',side:'front',zone:'胸肩'},
+  reardelt:{name:'三角肌后束',side:'back',zone:'胸肩'},
+  serratus:{name:'前锯肌',side:'front',zone:'胸肩'},
+  uppertraps:{name:'斜方肌上束',side:'back',zone:'背部'},
+  traps:{name:'中下斜方肌与菱形肌',side:'back',zone:'背部'},
+  lats:{name:'背阔肌',side:'back',zone:'背部'},
+  lowerback:{name:'竖脊肌（下背）',side:'back',zone:'背部'},
+  biceps:{name:'肱二头肌',side:'front',zone:'手臂'},
+  triceps:{name:'肱三头肌',side:'back',zone:'手臂'},
+  forearms:{name:'前臂肌群',side:'front',zone:'手臂'},
+  abs:{name:'腹直肌',side:'front',zone:'核心'},
+  obliques:{name:'腹斜肌',side:'front',zone:'核心'},
+  pelvicFloor:{name:'盆底肌群',side:'deep',zone:'核心'},
+  hipflexors:{name:'屈髋肌群',side:'front',zone:'臀髋与腿'},
+  abductor:{name:'髋外展肌群（臀侧）',side:'back',zone:'臀髋与腿'},
+  glutes:{name:'臀大肌',side:'back',zone:'臀髋与腿'},
+  adductor:{name:'髋内收肌群（大腿内侧）',side:'front',zone:'臀髋与腿'},
+  quads:{name:'股四头肌',side:'front',zone:'臀髋与腿'},
+  hamstrings:{name:'腘绳肌',side:'back',zone:'臀髋与腿'},
+  calves:{name:'腓肠肌（小腿后侧）',side:'back',zone:'臀髋与腿'}
 };
 
 /* ============================================================
@@ -1224,15 +1279,56 @@ const GYM_DEMOS={
       {head:[73,27],trunk:[[71,42],[72,81]],arms:[[[73,45],[75,66],[102,61]]],legs:[[[72,81],[107,76],[103,97],[114,99]]],grips:[[[103,58],[110,58]]]}
     ]
   },
-  hipabdadd:{
-    labels:['外展示范 · 双腿靠拢','向外打开，缓慢合回'],
-    description:'正视，示范髋外展。坐稳并贴住靠背，两腿缓慢向外打开，再控制合回。',
-    equipment:[[[28,118],[142,118]],[[55,118],[55,43],[115,43],[115,118]],[[70,92],[70,115]],[[100,92],[100,115]]],
-    pads:[[[85,44],[85,81]],[[70,92],[100,92]]],
-    arrow:[[69,99],[49,98]],
+  hipabduction:{
+    labels:['垫在大腿外侧','向外推开，慢慢合回'],
+    description:'正面示意。背贴靠垫，双脚踩稳，软垫抵住大腿外侧。双腿向两侧推开，保持骨盆不动，再缓慢合回。',
+    equipment:[[[29,118],[141,118]],[[85,76],[85,117]],[[68,72],[68,32],[102,32],[102,72]],[[55,61],[55,72],[115,72],[115,61]]],
+    pads:[[[72,35],[72,65]],[[98,35],[98,65]],[[66,75],[104,75]]],
+    arrow:[[74,96],[55,96]],secondArrow:[[96,96],[115,96]],
     poses:[
-      {head:[85,37],trunk:[[85,53],[85,86]],front:true,arms:[[[73,56],[61,72],[65,91]],[[97,56],[109,72],[105,91]]],legs:[[[77,86],[77,94],[75,112],[69,114]],[[93,86],[93,94],[95,112],[101,114]]],gear:[[[55,107],[68,92]],[[115,107],[102,92]]],rollers:[[70,92],[100,92]]},
-      {head:[85,37],trunk:[[85,53],[85,86]],front:true,arms:[[[73,56],[61,72],[65,91]],[[97,56],[109,72],[105,91]]],legs:[[[77,86],[59,88],[54,108],[45,110]],[[93,86],[111,88],[116,108],[125,110]]],gear:[[[55,107],[52,88]],[[115,107],[118,88]]],rollers:[[52,88],[118,88]]}
+      {head:[85,20],trunk:[[85,36],[85,66]],front:true,
+       arms:[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],
+       legs:[[[77,66],[70,87],[70,110],[62,113]],[[93,66],[100,87],[100,110],[108,113]]],
+       gear:[[[85,107],[63,91],[63,82]],[[85,107],[107,91],[107,82]],[[59,116],[72,116]],[[98,116],[111,116]]],
+       thighPads:[[[66,76],[63,85]],[[104,76],[107,85]]],rollers:[[63,84],[107,84]]},
+      {head:[85,20],trunk:[[85,36],[85,66]],front:true,
+       arms:[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],
+       legs:[[[77,66],[49,80],[46,108],[37,111]],[[93,66],[121,80],[124,108],[133,111]]],
+       gear:[[[85,107],[40,88],[45,74]],[[85,107],[130,88],[125,74]],[[34,114],[49,114]],[[121,114],[136,114]]],
+       thighPads:[[[52,70],[43,75]],[[118,70],[127,75]]],rollers:[[44,74],[126,74]]}
+    ]
+  },
+  hipadduction:{
+    labels:['垫在大腿内侧','向内夹拢，慢慢打开'],
+    description:'正面示意。坐稳，从舒适的开腿角度开始，软垫抵住大腿内侧。双腿向中间夹拢，再控制双腿慢慢打开。',
+    equipment:[[[29,118],[141,118]],[[85,76],[85,117]],[[68,72],[68,32],[102,32],[102,72]],[[55,61],[55,72],[115,72],[115,61]]],
+    pads:[[[72,35],[72,65]],[[98,35],[98,65]],[[66,75],[104,75]]],
+    arrow:[[43,96],[62,96]],secondArrow:[[127,96],[108,96]],
+    poses:[
+      {head:[85,20],trunk:[[85,36],[85,66]],front:true,
+       arms:[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],
+       legs:[[[77,66],[49,80],[46,108],[37,111]],[[93,66],[121,80],[124,108],[133,111]]],
+       gear:[[[85,107],[56,90],[56,85]],[[85,107],[114,90],[114,85]],[[34,114],[49,114]],[[121,114],[136,114]]],
+       thighPads:[[[64,81],[55,86]],[[106,81],[115,86]]],rollers:[[56,85],[114,85]]},
+      {head:[85,20],trunk:[[85,36],[85,66]],front:true,
+       arms:[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],
+       legs:[[[77,66],[70,87],[70,110],[62,113]],[[93,66],[100,87],[100,110],[108,113]]],
+       gear:[[[85,107],[77,94],[77,86]],[[85,107],[93,94],[93,86]],[[59,116],[72,116]],[[98,116],[111,116]]],
+       thighPads:[[[79,80],[77,88]],[[91,80],[93,88]]],rollers:[[77,87],[93,87]]}
+    ]
+  },
+  pushup:{
+    labels:['脚尖撑地，身体成直线','屈肘下放，再推起'],
+    description:'侧面示意。双手略宽于肩，脚尖撑地，收紧腹部和臀部。屈肘让胸部靠近地面，再将身体整体推起，保持腰背平直。',
+    equipment:[[[15,119],[153,119]]],
+    arrow:[[134,42],[134,69]],
+    poses:[
+      {head:[128,65],face:'down',trunk:[[112,69],[74,84]],
+       arms:[[[111,72],[109,94],[108,116],[118,116]]],
+       legs:[[[74,84],[47,95],[21,105],[27,116],[32,116]]]},
+      {head:[139,88],face:'down',trunk:[[123,89],[81,96]],
+       arms:[[[122,90],[102,101],[108,116],[118,116]]],
+       legs:[[[81,96],[51,101],[23,105],[27,116],[32,116]]]}
     ]
   },
   squat:{
@@ -1386,6 +1482,7 @@ function drawGymDemo(canvas,demo){
     demo.pads?.forEach(path=>stroke(path,padColor,7.5));
     pose.gear?.forEach(path=>stroke(path,equipmentColor,1.8));
     pose.rollers?.forEach(([x,y])=>circle(x,y,4.5,padColor));
+    pose.thighPads?.forEach(path=>stroke(path,rollerColor,7));
 
     stroke(pose.trunk,bodyColor,pose.front?22:14);
     pose.legs.forEach(path=>stroke(path,bodyColor,6));
@@ -1395,6 +1492,7 @@ function drawGymDemo(canvas,demo){
     stroke([[x,y],neck],bodyColor,5.5);
     circle(x,y,8.5,bodyColor);
     if(pose.face==='up')circle(x+2,y-7,2.5,bodyColor);
+    else if(pose.face==='down')circle(x+2,y+7,2.5,bodyColor);
     else if(!pose.front)circle(x+7,y+1,2.5,bodyColor);
     pose.grips?.forEach(path=>stroke(path,equipmentColor,3));
     pose.arms.forEach(path=>circle(...path.at(-1),2.8,bodyColor));
@@ -1410,8 +1508,7 @@ function drawGymDemo(canvas,demo){
       circle(x+10,y-4,1.6,equipmentColor);
     }
 
-    if(index===1){
-      const [from,to]=demo.arrow;
+    if(index===1)for(const [from,to] of [demo.arrow,demo.secondArrow].filter(Boolean)){
       const angle=Math.atan2(to[1]-from[1],to[0]-from[0]);
       const arrowWing=offset=>[to[0]-7*Math.cos(angle+offset),to[1]-7*Math.sin(angle+offset)];
       stroke([from,to],accentColor,2.8);
@@ -1428,7 +1525,17 @@ function mountGymDemos(box){
   });
 }
 
-const CORE_MUSCLES={anal:['glutes'],bridge:['glutes'],deadbug:['abs'],plank:['abs']};
+const CORE_MUSCLES={
+  anal:{muscles:['pelvicFloor']},
+  bridge:{muscles:['glutes'],assist:['hamstrings']},
+  deadbug:{muscles:['abs','obliques'],assist:['hipflexors']},
+  plank:{muscles:['abs','obliques'],assist:['serratus','glutes']}
+};
+function exerciseMuscles(type,eid){
+  const catalog=type==='core'?CORE_MUSCLES:EX;
+  const entry=Object.hasOwn(catalog,eid)?catalog[eid]:null;
+  return {main:entry?.muscles||[],assist:entry?.assist||[]};
+}
 /* 睡前核心：内联 SVG + SMIL 循环动作示意（纯线稿，点图可暂停/播放） */
 function coreBed(){
   let ticks='';
@@ -1511,8 +1618,8 @@ function sessionSets(s){
   const out={};
   Object.keys(s.ex).forEach(key=>{
     const n=s.ex[key].filter(x=>x).length;if(!n)return;
-    const ms=s.type==='core'?CORE_MUSCLES[key]:EX[key]?.muscles;
-    if(Array.isArray(ms))ms.forEach(m=>{out[m]=(out[m]||0)+n;});
+    const {main,assist}=exerciseMuscles(s.type,key);
+    for(const m of new Set([...main,...assist]))out[m]=(out[m]||0)+n;
   });
   return out;
 }
@@ -1559,51 +1666,73 @@ function nextType(){
 /* ============================================================
    5. 人体肌肉 SVG
    ============================================================ */
-const BODY_MAP_SCALE=[
-  {min:0,color:'#D8D3C4',label:'无记录'},
-  {min:1,color:'#BCD2B6',label:'1–4 组'},
-  {min:5,color:'#6D9878',label:'5–9 组'},
-  {min:10,color:'#235741',label:'10 组以上'}
-];
-const BODY_SILHOUETTE='M120 12 C141 12 150 26 149 43 L152 46 Q154 53 146 56 Q143 69 135 74 L136 83 Q143 88 155 93 Q182 92 190 112 Q198 130 190 159 Q188 167 191 175 Q202 186 203 206 L205 216 Q212 225 211 234 L208 244 Q207 247 203 245 L199 247 Q196 248 193 245 L188 234 L185 219 Q183 208 176 188 Q171 178 174 165 L171 146 Q163 152 157 167 Q150 186 156 204 Q163 218 164 238 Q170 257 165 277 Q163 295 154 319 Q151 332 155 344 Q160 367 149 394 L144 413 Q150 419 149 426 Q140 430 125 428 Q119 427 121 419 L126 407 Q130 392 129 365 Q127 341 130 322 Q126 297 120 270 Q114 297 110 322 Q113 341 111 365 Q110 392 114 407 L119 419 Q121 427 115 428 Q100 430 91 426 Q90 419 96 413 L91 394 Q80 367 85 344 Q89 332 86 319 Q77 295 75 277 Q70 257 76 238 Q77 218 84 204 Q90 186 83 167 Q77 152 69 146 L66 165 Q69 178 64 188 Q57 208 55 219 L52 234 L47 245 Q44 248 41 247 L37 245 Q33 247 32 244 L29 234 Q28 225 35 216 L37 206 Q38 186 49 175 Q52 167 50 159 Q42 130 50 112 Q58 92 85 93 Q97 88 104 83 L105 74 Q97 69 94 56 Q86 53 88 46 L91 43 C90 26 99 12 120 12 Z';
-function bodySVGBase(side){
-  const baseId='figure-base-'+side;
-  return `
-    <defs><linearGradient id="${baseId}" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#e7e2d4"/><stop offset="1" stop-color="#cac6b8"/>
-    </linearGradient></defs>
-    <ellipse class="body-base" cx="120" cy="429" rx="48" ry="6" fill="#a8a594" opacity=".21"/>
-    <path class="body-base" fill="url(#${baseId})" stroke="#a39e8e" stroke-width="1.3" d="${BODY_SILHOUETTE}"/>`;
+// Training volume is encoded continuously. Indirect work affects only the colour, never the recorded set count.
+const MAP_COLORS=[[0,[211,216,202]],[0.5,[185,217,184]],[2,[141,203,160]],[4,[83,178,143]],[7,[33,139,116]],[11,[16,100,88]],[16,[11,72,68]]];
+function trainingShade(value){
+  const index=MAP_COLORS.findIndex(([n])=>n>=value);
+  let channels;
+  if(index===0)channels=MAP_COLORS[0][1];
+  else if(index<0)channels=MAP_COLORS.at(-1)[1].map((n,i)=>n-([7,36,34][i])*(1-Math.exp(-(value-16)/14)));
+  else{
+    const [low,a]=MAP_COLORS[index-1],[high,b]=MAP_COLORS[index];
+    channels=a.map((x,i)=>x+(b[i]-x)*(value-low)/(high-low));
+  }
+  return '#'+channels.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('');
 }
-const BODY_FIXED_CONTOURS='M37 226 Q40 237 45 241 M47 223 Q49 229 48 234 M203 226 Q200 237 195 241 M193 223 Q191 229 192 234 M93 331 Q107 340 111 326 M147 331 Q133 340 129 326 M93 348 Q100 360 98 389 M147 348 Q140 360 142 389 M96 412 Q103 419 113 416 M144 412 Q137 419 127 416';
+const BODY_HALF='M120 9 C103 9 97 19 98 36 Q94 34 96 44 Q97 49 101 50 L104 58 L104 69 Q101 75 85 80 L72 84 C56 85 48 97 48 117 Q43 131 44 146 L41 167 C36 178 30 187 29 202 L22 231 L14 245 Q10 253 13 261 L16 272 Q19 278 23 274 L29 265 L32 254 Q36 259 38 255 L37 241 L36 233 L48 211 Q57 198 58 183 Q62 176 65 164 L71 144 Q78 158 82 175 L84 194 L79 216 C72 233 67 255 69 280 Q68 298 77 326 L80 344 C80 351 79 360 81 369 C72 397 83 410 85 435 L85 456 L80 470 Q72 479 74 485 Q78 491 101 487 Q108 485 105 475 L100 457 Q100 433 106 414 Q115 387 108 368 L109 345 Q118 310 117 285 L120 269';
+const BODY_EDGE={
+  front:'M101 45 Q103 61 114 65 Q118 68 120 68 M106 65 Q111 79 118 86 M80 93 Q94 87 115 95 M24 237 L29 243 L27 256 M17 255 L18 266 M22 258 L22 269 M35 249 L32 244 M85 350 Q93 345 103 351 Q104 360 95 365 Q86 365 85 350 M85 461 Q92 466 100 461 M80 476 L84 483 M86 474 L90 483 M94 474 L97 482',
+  back:'M109 56 Q110 66 114 69 M27 240 L23 253 M17 256 L18 268 M21 258 L22 268 M34 248 L30 243 M86 346 Q93 354 100 356 L105 362 M104 346 Q101 355 88 361 M94 420 L93 452 M85 456 Q91 467 101 455 M81 474 Q92 468 104 474'
+};
+const mirrorBody='translate(240 0) scale(-1 1)';
+function bodySVGBase(side){
+  const id='shape-'+side;
+  return `<defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#b6c0af"/><stop offset=".50" stop-color="#d4dacd"/><stop offset=".96" stop-color="#e0e4d9"/></linearGradient>
+    <linearGradient id="sheen-${side}" x1=".05" y1=".15" x2=".95" y2=".55"><stop stop-color="#11352b" stop-opacity=".17"/><stop offset=".39" stop-color="#ffffff" stop-opacity=".11"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#103429" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <ellipse class="body-base" cx="120" cy="485" rx="70" ry="7" fill="#516c50" opacity=".12"/>
+  ${['',mirrorBody].map(transform=>`<g class="body-base" transform="${transform}">
+    <path d="${BODY_HALF}" fill="url(#${id})" stroke="#98aa98" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="${BODY_EDGE[side]}" fill="none" stroke="#869889" opacity=".6" stroke-linecap="round" stroke-width="1.4"/>
+    ${side==='front'?'<path fill="#f1f2e9" opacity=".38" d="M84 370 Q78 390 89 420 L93 450 Q90 413 95 372 Z"/>':''}
+  </g>`).join('')}`;
+}
+const MAP_FOREARM='M42 171 Q38 185 51 183 Q51 198 41 214 L34 231 L24 228 Q30 212 31 198 Q33 181 42 171Z M54 178 Q59 180 55 193 L38 225 Q42 213 48 202 Q53 189 54 178Z';
 const MUSCLE_PATHS={
   front:{
     pairs:{
-      delts:'M78 96 Q64 94 55 108 Q48 119 50 132 Q60 130 71 139 Q75 123 85 113 Q86 100 78 96 Z',
-      chest:'M118 107 Q103 102 90 107 Q83 114 76 133 Q87 151 105 154 Q115 153 118 146 Z',
-      biceps:'M52 137 Q62 134 71 143 Q65 155 65 169 Q64 180 59 186 Q49 181 48 172 Q52 164 50 156 Z M51 182 Q44 187 40 202 L36 214 Q40 221 53 219 Q57 205 62 190 Q58 186 51 182 Z',
-      quads:'M79 228 Q85 221 94 232 Q96 244 102 252 Q109 260 112 275 L108 311 Q104 324 97 326 Q91 326 88 313 Q83 292 78 278 Q75 255 79 228 Z',
-      adductor:'M100 245 Q111 249 118 265 Q114 280 110 302 Q106 296 107 279 Q108 263 100 245 Z'
+      sidedelt:'M72 86 Q55 86 51 104 Q48 115 48 129 L57 123 Q57 97 72 86Z',
+      delts:'M75 86 Q59 95 58 123 Q66 124 72 133 Q72 111 92 97 Q86 89 75 86Z',
+      chest:'M118 102 Q105 94 90 100 C79 106 76 116 73 129 Q86 145 105 143 Q115 143 118 136Z',
+      biceps:'M54 127 Q66 125 69 140 Q65 161 57 171 Q50 176 47 161 Q44 142 54 127Z M48 129 Q43 148 45 164 L49 174 Q39 172 43 157Z',
+      forearms:MAP_FOREARM,
+      serratus:'M75 134 L98 146 L95 155 L80 148Z M80 151 L95 158 L93 167 L83 160Z M84 164 L93 170 L92 178 L85 172Z',
+      obliques:'M85 175 L100 166 Q96 195 103 212 L112 232 Q101 220 82 210 Q88 194 85 175Z M100 147 L101 162 L95 166 Z',
+      abs:'M118 142 Q110 147 102 146 L101 164 L118 162Z M118 165 L101 167 L101 182 L118 180Z M118 183 L101 185 Q101 193 103 199 L118 199Z M118 202 L103 202 Q105 220 118 239Z',
+      hipflexors:'M82 213 C91 217 106 227 112 241 L114 256 Q103 241 93 237 Q85 234 78 231Z',
+      quads:'M76 234 Q88 244 89 271 Q88 296 93 326 Q91 338 87 339 L80 318 Q64 279 76 234Z M80 235 Q89 234 95 241 C104 265 102 285 98 311 L95 332 Q92 314 91 282 Q92 249 80 235Z M101 295 Q105 309 112 308 Q112 325 105 342 Q99 349 96 335Z',
+      adductor:'M98 242 Q110 250 118 266 Q116 286 112 304 Q104 302 103 288 Q104 257 98 242Z'
     },
-    center:{
-      abs:'M118 152 Q109 156 100 154 L79 148 Q82 159 86 169 Q90 186 87 202 Q96 206 102 229 L120 251 L138 229 Q144 206 153 202 Q150 186 154 169 Q158 159 161 148 L140 154 Q131 156 122 152 Z'
-    },
-    lines:'M100 49 Q109 46 113 49 M127 49 Q131 46 140 49 M120 51 L118 58 L122 58 M115 65 Q120 67 125 65 M107 77 Q109 90 120 98 Q131 90 133 77 M86 105 Q103 95 118 105 M154 105 Q137 95 122 105 M84 132 Q101 146 111 144 M156 132 Q139 146 129 144 M120 157 L120 237 M103 169 Q111 173 119 171 M137 169 Q129 173 121 171 M103 185 Q111 189 119 187 M137 185 Q129 189 121 187 M104 201 Q112 206 119 203 M136 201 Q128 206 121 203 M86 246 Q92 265 94 299 M154 246 Q148 265 146 299'
+    lines:'M75 119 Q91 136 111 134 M100 151 L90 159 M94 191 L95 205 M106 255 Q111 272 109 288 M56 134 Q49 144 52 157 M40 186 Q39 200 30 219 M79 255 Q73 282 86 312 M98 247 Q104 261 99 289 M86 375 Q81 394 90 426 M102 372 Q108 390 100 419 L94 453',
+    face:'M101 33 Q102 21 114 21 L121 24 L129 21 Q139 22 139 34 L137 49 L130 60 L120 65 L110 60 L103 49Z'
   },
   back:{
     pairs:{
-      reardelt:'M79 96 Q65 94 55 106 Q48 118 50 132 Q62 130 71 140 Q73 125 86 115 Q90 104 79 96 Z',
-      traps:'M118 91 Q106 87 102 85 Q94 94 85 97 Q87 105 88 114 Q94 114 101 115 Q112 122 118 139 Z',
-      lats:'M87 117 Q98 116 105 123 Q111 131 118 142 Q118 168 111 178 Q108 187 107 199 Q98 192 88 185 Q88 171 81 158 L73 143 Q78 129 87 117 Z',
-      triceps:'M51 135 Q61 133 70 144 Q66 155 65 170 Q64 180 59 186 Q50 182 48 172 Q52 163 50 155 Z M50 183 Q44 188 40 202 L36 214 Q41 221 53 219 Q58 201 62 191 Q59 186 50 183 Z',
-      abductor:'M86 204 Q94 205 107 211 Q96 226 79 239 Q76 223 86 204 Z',
-      glutes:'M108 213 Q114 210 119 216 L119 259 Q108 269 98 269 Q86 268 79 255 Q77 247 79 241 Q98 226 108 213 Z',
-      hamstrings:'M80 259 Q87 271 99 272 Q110 271 118 264 Q114 279 111 296 L107 318 Q103 326 97 326 Q91 326 88 313 Q83 291 78 278 Z'
+      uppertraps:'M106 66 L118 77 L118 103 Q104 92 80 86 L97 80 Q105 78 106 66Z',
+      sidedelt:'M72 86 Q55 86 51 104 Q48 115 48 129 L56 123 Q56 98 72 86Z',
+      reardelt:'M75 86 Q58 95 57 123 Q65 124 71 134 Q74 119 92 111 Q87 97 75 86Z',
+      traps:'M83 89 Q105 95 118 106 L118 159 Q108 144 103 133 Q92 125 91 111Z M86 117 L100 132 L79 140 L73 133Z',
+      lats:'M74 138 L101 134 Q112 154 115 161 Q107 175 103 199 L87 189 Q86 167 74 138Z M87 193 Q94 198 102 201 L99 212 L85 205Z',
+      lowerback:'M118 163 Q110 176 105 203 L101 215 L117 228Z',
+      triceps:'M54 126 Q63 125 70 140 C63 150 65 160 58 173 L53 162 Q48 147 54 126Z M51 127 Q45 145 53 168 L49 175 Q41 173 44 157Z',
+      forearms:MAP_FOREARM,
+      abductor:'M84 208 Q96 208 109 222 Q89 226 73 248 Q76 223 84 208Z',
+      glutes:'M109 224 Q117 225 118 237 L118 264 Q101 279 82 268 Q68 264 74 250 Q87 232 109 224Z',
+      hamstrings:'M71 264 Q81 273 93 275 C88 297 88 308 93 335 L88 344 C72 313 68 291 71 264Z M96 275 Q106 275 116 268 C117 292 113 313 104 340 Q97 326 94 305Z',
+      calves:'M84 368 Q92 369 94 382 Q93 397 88 415 Q76 399 84 368Z M98 367 Q107 367 109 383 Q111 396 104 407 L96 424 Q94 395 98 367Z'
     },
-    center:{
-      lowerback:'M120 171 Q115 187 110 196 L97 197 Q101 204 109 211 Q115 208 120 215 Q125 208 131 211 Q139 204 143 197 L130 196 Q125 187 120 171 Z'
-    },
-    lines:'M106 75 Q120 81 134 75 M120 95 L120 167 M90 128 Q94 139 102 145 M150 128 Q146 139 138 145 M89 153 Q98 169 109 173 M151 153 Q142 169 131 173 M120 174 L120 207 M86 245 Q94 251 110 248 M154 245 Q146 251 130 248 M92 277 Q101 290 99 308 M148 277 Q139 290 141 308 M92 342 Q101 339 108 349 Q110 367 102 389 M148 342 Q139 339 132 349 Q130 367 138 389'
+    lines:'M67 110 L75 99 M54 132 Q58 140 54 152 M40 184 Q39 204 29 224 M88 140 Q99 158 108 164 M84 151 L101 179 M111 191 L111 211 M81 250 Q89 261 110 257 M79 278 Q78 299 86 318 M107 283 Q110 299 103 315 M87 380 Q82 389 87 400 M92 422 L93 454 M103 377 Q108 384 102 398'
   }
 };
 /* ============================================================
@@ -1619,7 +1748,7 @@ function selectedGymExtras(type,changes,choices){
   return [...new Set(choices.filter(eid=>GYM_EXTRA_IDS.includes(eid)&&!occupied.has(eid)))];
 }
 function gymRows(type,extras){
-  return [...PLAN[type],...extras.map(eid=>({eid,sets:GYM_EXTRA_GOAL,optional:true,extra:true}))];
+  return [...PLAN[type],...extras.map(eid=>({eid,sets:EX[eid].extraSets??GYM_EXTRA_GOAL,optional:true,extra:true}))];
 }
 function makeGymExercise(row,original,eid){
   const legacyCount=original?.cnt??(original?.done?row.sets:0);
@@ -1986,7 +2115,7 @@ function gymExtraAdvice(type,changes,extras,sessions,today){
     for(const swap of swaps){
       if(swap?.to&&planExercises.has(swap.from)&&validSwap(swap.from,swap))planExercises.add(swap.to);
     }
-    return GYM_EXTRA_IDS.some(eid=>!planExercises.has(eid)&&savedSetCount(ex[eid])>0);
+    return savedSetCount(ex.hipabdadd)>0||GYM_EXTRA_IDS.some(eid=>!planExercises.has(eid)&&savedSetCount(ex[eid])>0);
   });
 
   const counts={horizontal:0,vertical:0};
@@ -2018,7 +2147,8 @@ function gymExtraAdvice(type,changes,extras,sessions,today){
       const movement=GYM_PULL_DIRECTION[eid]==='horizontal'?'横拉':'下拉';
       return {eid,recommended:!used,reason:'补'+movement+' · 1 组 × 8–12 次',rank:0};
     }
-    if(eid==='hipabdadd')return {eid,recommended:!used,reason:'臀侧 · 髋外展轻档 1 组 × 12–15 次',rank:1};
+    if(eid==='hipabduction')return {eid,recommended:!used&&!extras.includes('hipadduction')&&!savedSetCount(todayWorkout.hipadduction),reason:'向外推开 · 臀侧 · 轻档 1 组',rank:1};
+    if(eid==='hipadduction')return {eid,recommended:false,reason:'向内夹拢 · 大腿内侧 · 轻档 1 组',rank:1.5};
     const direction=GYM_PULL_DIRECTION[eid];
     if(direction){
       if(plannedDirections.has(direction))return {eid,recommended:false,reason:'今天已有同方向拉练',rank:4};
@@ -2057,7 +2187,7 @@ function renderGymExtraPicker(){
     const position=advice.options.findIndex(option=>option.eid===eid);
     if(position<0||!checkTrainingDay())return;
     draft.extras.push(eid);
-    draft.ex[eid]=makeGymExercise({sets:GYM_EXTRA_GOAL},null,eid);
+    draft.ex[eid]=makeGymExercise({sets:EX[eid].extraSets??GYM_EXTRA_GOAL},null,eid);
     saveDraft();renderGymCards();
     const remaining=options.querySelectorAll('[data-gym-extra-add]');
     const next=remaining[Math.min(position,remaining.length-1)]||document.getElementById('gym-extra-picker-title');
@@ -2084,7 +2214,8 @@ function renderGymCards(){
       <span>下次可加重</span></label>`;
     const weight=meta.bodyweight?'':`<label class="set-field"><input type="number" min="0" step="any" inputmode="decimal"
       aria-label="${meta.name}本组重量（公斤）" data-workout-weight value="${st.weight}" placeholder="本组重量"><span>kg</span></label>`;
-    const target=row.extra?'按实际组数打卡':`${st.sets.length} 组 × ${row.lo}–${row.hi} 次`;
+    const [lo,hi]=meta.range??[row.lo,row.hi];
+    const target=row.extra?(meta.extraSets?'轻档起步 · 1 组 × 12–15 次':'按实际组数打卡'):`${st.sets.length} 组 × ${lo}–${hi} 次`;
     return `<article class="${cardClass}" data-exercise="${planned}" data-active-exercise="${eid}">
       <div class="ex-head gym-card-title"><span class="ex-name">${meta.name}</span><span class="gym-card-actions">${reminder}${increase}${remove}</span></div>
       <div class="ex-line"><span class="ex-target">${target}${meta.bodyweight?' · 自重':''}</span>${tag}</div>
@@ -2382,28 +2513,14 @@ function renderDormRoutineCompletion(){
 /* ============================================================
    7. 进步页人体图的数据与互动
    ============================================================ */
-const TRAINING_BODY_REGIONS=[
-  {id:'frontLeg',name:'大腿前侧',muscles:['quads']},
-  {id:'backLeg',name:'大腿后侧',muscles:['hamstrings']},
-  {id:'hips',name:'臀髋',muscles:['glutes','abductor','adductor']},
-  {id:'chest',name:'胸部',muscles:['chest']},
-  {id:'back',name:'背部',muscles:['traps','lats','lowerback']},
-  {id:'shoulders',name:'肩部',muscles:['delts','reardelt']},
-  {id:'arms',name:'手臂',muscles:['biceps','triceps']},
-  {id:'core',name:'核心',muscles:['abs','pelvicFloor']}
-];
-const BODY_REGION_BY_MUSCLE=new Map(TRAINING_BODY_REGIONS.flatMap(region=>
-  region.muscles.map(muscle=>[muscle,region.id])
-));
-const BODY_REGION_NAMES=Object.fromEntries(TRAINING_BODY_REGIONS.map(({id,name})=>[id,name]));
-let selectedBodyRegion=null;
-let bodyRegionTrigger=null;
-
+const MUSCLE_IDS=Object.keys(MUSCLES);
+let selectedBodyRegion=null,bodyRegionTrigger=null,bodyMode='all';
 function bodyTrainingSummary(sessions,today){
   const from=new Date(today+'T12:00:00');
   from.setDate(from.getDate()-6);
   const since=dstr(from.getFullYear(),from.getMonth()+1,from.getDate());
-  const regions=Object.fromEntries(TRAINING_BODY_REGIONS.map(({id})=>[id,{recentSets:0,dates:new Map()}]));
+  const regions=Object.fromEntries(MUSCLE_IDS.map(id=>[id,{main:0,assist:0,dates:new Map()}]));
+  let unclassified=0;
   for(const session of sessions){
     const key=session.date;
     if(session.seed||key<since||key>today)continue;
@@ -2412,51 +2529,56 @@ function bodyTrainingSummary(sessions,today){
     for(const [exercise,sets] of Object.entries(session.ex||{})){
       const count=savedSetCount(sets);
       if(!count)continue;
-      const muscles=exercise==='anal'&&session.type==='core'?['pelvicFloor']
-        :(session.type==='core'?CORE_MUSCLES[exercise]:EX[exercise]?.muscles);
-      if(!Array.isArray(muscles))continue;
-      const linked=new Set(muscles.map(muscle=>BODY_REGION_BY_MUSCLE.get(muscle)).filter(Boolean));
-      for(const id of linked){
+      if(exercise==='hipabdadd'){unclassified+=count;continue;}
+      const {main,assist}=exerciseMuscles(session.type,exercise);
+      for(const id of new Set([...main,...assist])){
         const region=regions[id];
-        region.recentSets+=count;
+        if(!region)continue;
+        const role=main.includes(id)?'main':'assist';
+        region[role]+=count;
         if(!region.dates.has(key))region.dates.set(key,new Map());
         const exercises=region.dates.get(key);
-        exercises.set(exercise,(exercises.get(exercise)||0)+count);
+        exercises.set(exercise,{role,count:(exercises.get(exercise)?.count||0)+count});
       }
     }
   }
-  return regions;
+  return {regions,unclassified};
 }
 function bodyFigureMarkup(side){
   const figure=MUSCLE_PATHS[side];
-  const regions=new Map();
-  const add=(muscle,path,mirror=false)=>{
-    const region=BODY_REGION_BY_MUSCLE.get(muscle);
-    const item=`<path class="muscle-path" data-m="${muscle}" d="${path}"`;
-    const shapes=item+'/>'+(mirror?item+' transform="translate(240,0) scale(-1,1)"/>':'');
-    regions.set(region,(regions.get(region)||'')+shapes);
-  };
-  for(const [muscle,path] of Object.entries(figure.center))add(muscle,path);
-  for(const [muscle,path] of Object.entries(figure.pairs))add(muscle,path,true);
-  const groups=[...regions].map(([region,shapes])=>`<g class="body-region" role="button" tabindex="0"
-    data-body-region="${region}" aria-label="${BODY_REGION_NAMES[region]}" aria-pressed="false" aria-controls="training-body-detail">
-    ${shapes}
-  </g>`).join('');
-  return bodySVGBase(side)+groups+`<g class="body-decoration" aria-hidden="true" fill="none"
-    stroke-linecap="round" stroke-linejoin="round">
-    <path d="${BODY_FIXED_CONTOURS}" stroke="#8b8778" opacity=".44"/>
-    <path d="${figure.lines}" stroke="#f8f4e9" stroke-width="1.3" opacity=".53"/>
+  const groups=Object.entries(figure.pairs).map(([muscle,d])=>{
+    const shapes=['',mirrorBody].map(transform=>`<g transform="${transform}">
+      <path class="muscle-path" data-m="${muscle}" d="${d}"/>
+      <path class="body-decoration" fill="url(#sheen-${side})" pointer-events="none" d="${d}"/>
+    </g>`).join('');
+    return `<g class="body-region" role="button" tabindex="0" data-body-region="${muscle}" aria-label="${MUSCLES[muscle].name}" aria-pressed="false" aria-controls="training-body-detail">${shapes}</g>`;
+  }).join('');
+  const front=side==='front';
+  const head=front?`<path fill="#d9ded1" d="${figure.face}"/>
+    <path fill="#a4af9f" d="M99 35 Q96 8 120 10 Q145 10 141 35 L135 26 Q120 23 106 26 Z"/>
+    <path fill="none" stroke="#9aa999" stroke-width="1.5" d="M104 38 L114 40 M126 40 L136 38 M120 41 L118 49 L122 49 M115 56 L125 56"/>`:
+    '<path fill="#aab5a6" d="M99 39 Q95 10 120 10 Q145 10 141 39 L135 53 Q120 47 105 53Z"/>';
+  return bodySVGBase(side)+groups+`<g class="body-decoration" pointer-events="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    ${head}
+    ${['',mirrorBody].map(t=>`<path fill="none" transform="${t}" d="${figure.lines}" stroke="#f8f8ed" stroke-width="1.5" opacity=".54"/>`).join('')}
   </g>`;
+}
+function selectMuscle(id,trigger){
+  selectedBodyRegion=id||null;
+  bodyRegionTrigger=trigger;
+  renderTrainingBodyMap();
+  const panel=document.getElementById('training-body-detail');
+  if(selectedBodyRegion&&panel.getBoundingClientRect().top>window.innerHeight-190){
+    panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
 }
 function initTrainingFigure(svg,side){
   svg.innerHTML=bodyFigureMarkup(side);
   const select=event=>{
-    const region=event.target.closest('[data-body-region]');
-    if(!region)return;
-    const id=region.dataset.bodyRegion;
-    selectedBodyRegion=selectedBodyRegion===id?null:id;
-    bodyRegionTrigger=region;
-    renderTrainingBodyMap();
+    const group=event.target.closest('[data-body-region]');
+    if(!group)return;
+    const id=group.dataset.bodyRegion;
+    selectMuscle(selectedBodyRegion===id?null:id,group);
   };
   svg.addEventListener('click',select);
   svg.addEventListener('keydown',event=>{
@@ -2465,43 +2587,70 @@ function initTrainingFigure(svg,side){
     if(!event.repeat)select(event);
   });
 }
-function renderTrainingBodyMap(){
-  const regions=bodyTrainingSummary(db.sessions,TODAY);
-  const legend=document.getElementById('training-body-legend');
-  if(!legend.childElementCount){
-    legend.innerHTML=BODY_MAP_SCALE.map(({color,label})=>
-      `<li><i style="background:${color}" aria-hidden="true"></i>${label}</li>`
-    ).join('');
+function setupMapControls(legend,locate){
+  const ramp=[0.5,1,2,3,4,5,6,7,8,10,12,15,18,23].map(trainingShade);
+  legend.innerHTML=`<i class="map-empty-chip" style="background:${trainingShade(0)}"></i>无记录<span>少</span><i class="map-ramp" style="background:linear-gradient(90deg,${ramp.join(',')})"></i><span>多</span>`;
+  const zones=[...new Set(Object.values(MUSCLES).map(m=>m.zone))];
+  locate.innerHTML='<option value="">选择肌群</option>'+zones.map(zone=>
+    `<optgroup label="${zone}">${MUSCLE_IDS.filter(id=>MUSCLES[id].zone===zone).map(id=>`<option value="${id}">${MUSCLES[id].name}</option>`).join('')}</optgroup>`
+  ).join('');
+  locate.onchange=()=>selectMuscle(locate.value,locate);
+  for(const button of document.querySelectorAll('[data-map-mode]')){
+    button.onclick=()=>{
+      bodyMode=button.dataset.mapMode;
+      renderTrainingBodyMap();
+    };
   }
+}
+function renderTrainingBodyMap(){
+  const {regions,unclassified}=bodyTrainingSummary(db.sessions,TODAY);
+  const legend=document.getElementById('training-body-legend');
+  const locate=document.getElementById('map-locate-select');
+  if(!legend.childElementCount)setupMapControls(legend,locate);
+  const all=bodyMode==='all';
+  const shadeFor=state=>trainingShade(state.main+(all?state.assist*.5:0));
+  const summary=state=>'主练 '+state.main+' 组，辅助 '+state.assist+' 组';
+  locate.value=selectedBodyRegion||'';
+  for(const option of locate.options){
+    if(!option.value)continue;
+    const m=regions[option.value];
+    option.textContent=MUSCLES[option.value].name+(m.main+m.assist?' · '+(all?m.main+m.assist:m.main)+' 组':'');
+  }
+  for(const button of document.querySelectorAll('[data-map-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mapMode===bodyMode));
+  document.getElementById('map-note').textContent=all?'主练按 1 组、辅助按半组着色。详情保留实际组数。':'只按主练组数着色，颜色越深，近 7 天主练组数越多。';
+  const legacy=document.getElementById('map-legacy');
+  legacy.hidden=!unclassified;
+  legacy.textContent=unclassified?'另有 '+unclassified+' 组旧髋部记录未分方向，暂不着色。可在训练记录中补选方向。':'';
   for(const side of ['front','back']){
     const svg=document.getElementById('today-svg-'+side);
     if(!svg.firstElementChild)initTrainingFigure(svg,side);
     svg.querySelectorAll('[data-body-region]').forEach(region=>{
-      const id=region.dataset.bodyRegion,count=regions[id].recentSets;
-      region.setAttribute('fill',BODY_MAP_SCALE.findLast(band=>count>=band.min).color);
+      const id=region.dataset.bodyRegion,state=regions[id];
+      region.setAttribute('fill',shadeFor(state));
       region.setAttribute('aria-pressed',String(selectedBodyRegion===id));
-      region.setAttribute('aria-label',BODY_REGION_NAMES[id]+'，近 7 天记录 '+count+' 组');
+      region.setAttribute('aria-label',MUSCLES[id].name+'，近 7 天'+summary(state));
     });
   }
   const panel=document.getElementById('training-body-detail');
   panel.hidden=!selectedBodyRegion;
-  if(!selectedBodyRegion){
-    panel.replaceChildren();
-    return;
-  }
+  if(!selectedBodyRegion){panel.replaceChildren();return;}
   const state=regions[selectedBodyRegion];
   const dates=[...state.dates].sort((a,b)=>b[0].localeCompare(a[0]));
   const rows=dates.map(([date,exercises])=>{
-    const items=[...exercises].map(([id,count])=>exDisplayName(id)+' '+count+' 组').join('、');
-    return `<li><time datetime="${date}">${date}</time><span>${items}</span></li>`;
+    const items=[...exercises].map(([id,detail])=>historyEscape(exDisplayName(id))+
+      ' <em>'+ (detail.role==='main'?'主练':'辅助')+' '+detail.count+' 组</em>').join('<br>');
+    return `<li><time datetime="${date}">${date.slice(5).replace('-','/')}</time><span>${items}</span></li>`;
   }).join('');
-  panel.innerHTML=`
-    <div class="training-body-detail-head">
-      <h3>${BODY_REGION_NAMES[selectedBodyRegion]}</h3>
+  const name=MUSCLES[selectedBodyRegion].name;
+  const suggestions=Object.entries({...EX,...CORE_MUSCLES}).filter(([id,exercise])=>exercise.muscles.includes(selectedBodyRegion)&&id!=='legpress').map(([id])=>exDisplayName(id)).slice(0,2);
+  const helper=selectedBodyRegion==='pelvicFloor'?'深层肌群，图上未标出。':selectedBodyRegion==='hipflexors'?'图中标注的是髋前方的大致位置。':'';
+  panel.innerHTML=`<div class="training-body-detail-head">
+      <h3>${name}</h3>
       <button class="training-body-detail-close" type="button">收起</button>
     </div>
-    <p class="body-summary">近 7 天已保存 ${state.recentSets} 组</p>
-    ${rows?'<ul class="body-records" aria-label="近 7 天记录">'+rows+'</ul>':'<p class="body-empty">近 7 天没有这个部位的训练记录。</p>'}`;
+    <div class="map-summary"><span>主练 <b>${state.main}</b> 组</span><span>辅助 <b>${state.assist}</b> 组</span></div>
+    ${helper?'<p class="body-summary">'+helper+'</p>':''}
+    ${rows?'<ul class="body-records" aria-label="近 7 天参与记录">'+rows+'</ul>':'<p class="body-empty">近 7 天没有记录。'+(suggestions.length?'相关动作有'+suggestions.join('、')+'。':'')+'</p>'}`;
   panel.querySelector('button').onclick=()=>{
     selectedBodyRegion=null;
     renderTrainingBodyMap();
@@ -2644,7 +2793,7 @@ function buildAchievements(){
   const gym=db.sessions.filter(s=>s.type!=='core');
   const coreN=db.sessions.filter(s=>s.type==='core').length;
   const main5=['legcurl','chestpress','latpulldown','row','shoulderpress'];
-  const tracks=['legpress','chestpress','latpulldown','row','shoulderpress','legcurl','chestfly','abmachine','bicep','kneeraise','lowback'];
+  const tracks=GYM_EXTRA_IDS.filter(eid=>!EX[eid].bodyweight);
   const series={};tracks.forEach(e=>series[e]=weightSeries(e));
   let prN=0,gain10N=0,gain25N=0,mainAll=0,maxLegcurl=0,maxRow=0;
   main5.forEach(e=>{const s=series[e];if(s.length&&s[s.length-1].w>=s[0].w)mainAll++;});
@@ -2661,8 +2810,8 @@ function buildAchievements(){
   const legSets=all.quads.sets+all.hamstrings.sets;
   const posterior=all.lowerback.sets+all.glutes.sets+all.hamstrings.sets;
   const week=muscleStats(7);
-  const frontHit=['delts','chest','abs','biceps','quads'].some(m=>week[m].sets>=2)?1:0;
-  const backHit=['traps','lats','triceps','glutes','hamstrings','lowerback'].some(m=>week[m].sets>=2)?1:0;
+  const hitSide=side=>Object.keys(MUSCLES).some(id=>MUSCLES[id].side===side&&week[id].sets>=2)?1:0;
+  const frontHit=hitSide('front'),backHit=hitSide('back');
   let comeback=0;
   const gd=gym.map(s=>s.date).sort();
   if(gd.some((day,i)=>i>0&&daysBetween(gd[i-1],day)>=30))comeback=1;
@@ -2682,7 +2831,7 @@ function buildAchievements(){
     {cat:'负重记录',icon:'dumbbell',name:'划船历史记录',rule:'曾记录过至少 18 kg 的坐姿划船',cur:Math.min(maxRow,18),target:18,unit:'kg'},
     {cat:'负重记录',icon:'body',name:'五项器械记录',rule:'曲腿、推胸、高拉背、划船和肩推的最新重量达到各自起始记录',cur:mainAll,target:5},
 
-    {cat:'动作覆盖',icon:'body',name:'肌群覆盖',rule:'训练地图上的 14 个部位都有记录',cur:activated,target:14,unit:'个'},
+    {cat:'动作覆盖',icon:'body',name:'肌群覆盖',rule:'累计有 14 个肌群参与训练',cur:Math.min(activated,14),target:14,unit:'个'},
     {cat:'动作覆盖',icon:'target',name:'单部位累计十组',rule:'任一部位累计记录 10 组',cur:Math.min(maxMuscleSets,10),target:10,unit:'组'},
     {cat:'动作覆盖',icon:'body',name:'背部记录',rule:'背阔肌累计记录 15 组',cur:Math.min(latsSets,15),target:15,unit:'组'},
     {cat:'动作覆盖',icon:'body',name:'胸部记录',rule:'胸部累计记录 12 组',cur:Math.min(chestSets,12),target:12,unit:'组'},
@@ -2779,6 +2928,7 @@ function saveGymDay(removedExtra){
   const index=dailyTrainingIndex('gym');
   const previous=db.sessions[index];
   const ex={...previous?.ex},rir={...previous?.rir},changes=[],increaseNext=[];
+  if(ex.hipabdadd?.length&&Array.isArray(previous?.increaseNext)&&previous.increaseNext.includes('hipabdadd'))increaseNext.push('hipabdadd');
   if(removedExtra){delete ex[removedExtra];delete rir[removedExtra];}
   for(const row of gymRows(draft.type,draft.extras)){
     const planned=row.eid,eid=activeExercise(planned),state=draft.ex[planned];
@@ -2920,13 +3070,19 @@ function renderHistoryDetails(item,panel){
       const repetitions=(actual||isCore)&&isWeight(set.r)?`<span class="ha-measurement">${set.r} ${unit}</span>`:'';
       return `<div class="ha-set"><span class="ha-set-number">第 ${setIndex+1} 组</span>${weight}${repetitions}</div>`;
     }).join('');
-    return `<fieldset class="ha-exercise" data-exercise="${exerciseIndex}"><legend>${name}</legend>${exerciseRows}</fieldset>`;
+    const direction=eid==='hipabdadd'?`<label class="ha-hip-label">这项当时练的是
+      <select data-hip-direction aria-label="补选这条旧记录的髋部方向">
+        <option value="">暂不确定</option>
+        <option value="hipabduction">髋外展 · 向外推</option>
+        <option value="hipadduction">髋内收 · 向内夹</option>
+      </select></label>`:'';
+    return `<fieldset class="ha-exercise" data-exercise="${exerciseIndex}"><legend>${name}</legend>${direction}${exerciseRows}</fieldset>`;
   }).join('');
   const legacy=actual?'':`<p class="ha-legacy">${isCore?'旧版宿舍记录使用单个次数或时长，可能来自默认值。':'旧版会自动填入目标次数，历史详情保留原重量与组数。'}</p>`;
   const editable=Object.keys(s.ex).some(eid=>historyUsesWeight(s,eid)&&s.ex[eid].length);
   panel.innerHTML=`${renderHistoryChanges(s.changes)}${legacy}${rows||'<p class="ha-empty">空记录</p>'}
     <div class="ha-actions">
-      ${editable?'<button type="button" class="ha-save" data-save>保存重量</button>':''}
+      ${editable?'<button type="button" class="ha-save" data-save>'+(s.ex.hipabdadd?'保存修改':'保存重量')+'</button>':''}
       <button type="button" class="ha-del" data-del>删除这条</button>
     </div>`;
   panel.querySelector('[data-save]')?.addEventListener('click',()=>saveHistoryEntry(item,panel,s));
@@ -2952,6 +3108,13 @@ function saveHistoryEntry(item,panel,s){
   }
   for(const input of inputs){
     if(input.value!=='')recorded(input).w=input.valueAsNumber;
+  }
+  const direction=panel.querySelector('[data-hip-direction]')?.value;
+  if(s.ex.hipabdadd&&['hipabduction','hipadduction'].includes(direction)){
+    s.ex[direction]=[...s.ex.hipabdadd,...(s.ex[direction]||[])];
+    delete s.ex.hipabdadd;
+    if(Array.isArray(s.increaseNext))s.increaseNext=[...new Set(s.increaseNext.map(id=>id==='hipabdadd'?direction:id))];
+    if(s.rir&&Object.hasOwn(s.rir,'hipabdadd')){s.rir[direction]??=s.rir.hipabdadd;delete s.rir.hipabdadd;}
   }
   saveDB();rerenderAll();
   const refreshed=document.querySelector('.ha-item[data-idx="'+item.dataset.idx+'"]');
