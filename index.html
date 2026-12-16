@@ -507,25 +507,39 @@ details.note .note-body ul{margin:0;padding-left:16px;}
 .gym-extra-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 6px;}
 .gym-extra-heading h2{color:var(--pine);font-size:15px;}
 .gym-extra-heading output{color:var(--ink-soft);font-size:12px;}
-.gym-trial-advice{margin:0 0 8px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:12px;color:var(--ink-soft);}
-.gym-trial-title{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;color:var(--pine);}
-.gym-trial-title strong{font-size:13px;}
-.gym-trial-advice p{margin:3px 0 0;}
-.gym-trial-advice .recommendation-logic{margin-top:5px;}
-.recommendation-logic summary{width:fit-content;color:var(--pine);cursor:pointer;}
+.gym-trial-advice{margin:0 0 8px;padding:10px 11px 7px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:12px;color:var(--ink-soft);}
+.gym-trial-title{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;}
+.gym-trial-title strong{display:flex;align-items:center;gap:6px;color:var(--pine);font-size:14px;}
+.gym-trial-title strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pine-2);}
+#gym-trial-period{font-size:11px;}
+.gym-trial-advice p{margin:4px 0 0;}
+#gym-trial-plan{color:var(--ink);font-size:13px;}
+.extra-history{display:flex;justify-content:space-between;gap:3px;align-items:center;flex-wrap:wrap;margin:7px 0 5px;padding:6px 8px;font-size:11px;border-radius:7px;background:var(--moss-xl);color:var(--pine);font-variant-numeric:tabular-nums;}
+.extra-history span{white-space:nowrap;}
+.extra-history b{font-size:13px;margin:0 2px;}
+.gym-trial-advice .recommendation-logic{margin-top:1px;}
+.recommendation-logic summary{width:fit-content;color:var(--pine);cursor:pointer;padding:5px 0 2px;font-weight:650;}
 .recommendation-logic a{color:var(--pine);}
 .gym-squat-add{min-height:36px;padding:3px 0;color:var(--pine);font-size:12px;font-weight:700;}
 .gym-extra-picker{border:1px solid var(--line);border-radius:10px;background:var(--card);}
-.gym-extra-picker h3{padding:7px 10px 4px;color:var(--pine);font-size:13px;font-weight:700;}
+.extra-picker-heading{display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 11px;min-height:32px;}
+.gym-extra-picker h3{color:var(--pine);font-size:13px;font-weight:700;}
+#extra-alternative{color:var(--pine);min-height:36px;padding:4px 5px 4px 12px;font-size:13px;font-weight:650;}
+#extra-alternative:focus-visible,.extra-card-jump:focus-visible{outline:2px solid var(--pine);outline-offset:1px;border-radius:6px;}
 .gym-extra-options{display:grid;gap:4px;max-height:min(43vh,360px);overflow:auto;padding:3px 6px 6px;}
 .gym-extra-options p{margin:0;padding:6px;color:var(--ink-soft);font-size:12px;}
 .gym-extra-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;
   padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);
   text-align:left;font-size:13px;font-weight:650;}
-.gym-extra-option small{display:block;color:var(--pine);font-size:11px;}
+.gym-extra-option small{display:block;color:var(--ink-soft);font-size:11.5px;font-weight:500;margin-top:1px;line-height:1.4;}
 .gym-extra-option[data-recommended]{border-color:var(--moss);background:var(--moss-xl);}
+.gym-extra-option[data-recommended] small{color:var(--pine);font-weight:650;}
 .gym-extra-option .pick-labels{display:flex;align-items:center;gap:5px;flex:none;}
-.gym-extra-option .recommendation-label{border-radius:5px;background:var(--card);color:var(--pine);padding:2px 5px;font-size:11px;}
+.pick-tags{display:grid;gap:3px;justify-items:end;}
+.gym-extra-option .recommendation-label{border-radius:5px;background:var(--pine);color:var(--card);padding:2px 6px;font-size:11px;}
+.gym-extra-option[data-gym-extra-add="legpress"] small{color:#944020;}
+#gym-extra-cards .ex-card{scroll-margin-top:12px;}
+.extra-card-jump{margin-left:auto;color:var(--pine);font-size:12px;font-weight:650;padding:5px 0 5px 8px;}
 .gym-extra-option .pick-plus{flex:none;color:var(--pine);font-size:19px;line-height:1;}
 @media(hover:hover){.gym-extra-option:hover,.gym-extra-remove:hover{background:var(--moss-xl);}}
 #gym-extra-cards:not(:empty){margin-top:8px;}
@@ -699,18 +713,28 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
             <output id="gym-extra-count"></output>
           </div>
           <div class="gym-trial-advice" id="gym-trial-advice">
-            <div class="gym-trial-title"><strong>两周加练</strong><span id="gym-trial-period"></span></div>
+            <div class="gym-trial-title"><strong id="gym-extra-decision">加练建议</strong><span id="gym-trial-period"></span></div>
             <p id="gym-trial-plan" aria-live="polite"></p>
-            <p id="gym-knee-advice">浅蹲时和次日早晨膝盖连续两三次都舒服，再给 A 课加 1 组，或做 B 课的可选浅蹲。</p>
+            <div class="extra-history" aria-label="近七天实际完成组数">
+              <span>近 7 天</span><span>划船 <b id="extra-rows">0</b>组</span><span>下拉 <b id="extra-pulls">0</b>组</span><span>加练 <b id="extra-sets">0</b>组</span>
+            </div>
+            <p id="gym-knee-advice"></p>
             <details class="recommendation-logic">
-              <summary>推荐依据</summary>
-              <p>参考本周拉练组数和今天的课表，优先补较少练的方向。髋外展练臀侧，髋内收练大腿内侧。两项分开记重量，先选一种试练。腿蹬引起膝痛时先跳过。</p>
+              <summary>为什么这样推荐</summary>
+              <p id="gym-extra-basis"></p>
+              <p>先看划船和下拉。近 7 天有一个方向没练，或少练至少 2 组且不足 4 组，优先补这个方向。今天已安排同方向动作就跳过，再看肩后侧和臀侧。</p>
+              <p>加练包括课表外动作和 A 课多做的浅蹲。器械被占时换动作不算加练。一天最多推荐 1 项、1 组。昨天练过健身房、过去 6 天已练 3 天、近 7 天加练满 3 组或今天有不适时，暂停推荐。</p>
+              <p>这些数字是保守的提醒设置，不限制打卡。动作让你不舒服就停，不必凑组数。</p>
+              <p id="gym-extra-trial-note" hidden>试练期间每周只选一种加量，B 课可选浅蹲也算一次。两周分别为 12/10–16、12/17–23。</p>
               <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/" target="_blank" rel="noopener noreferrer">ACSM 力量训练指南</a> ·
               <a href="https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/exercises-for-knee-problems" target="_blank" rel="noopener noreferrer">NHS 膝部运动指导</a></p>
             </details>
           </div>
           <div class="gym-extra-picker" id="gym-extra-picker" role="group" aria-labelledby="gym-extra-picker-title">
-            <h3 id="gym-extra-picker-title" tabindex="-1">选择器械</h3>
+            <div class="extra-picker-heading">
+              <h3 id="gym-extra-picker-title" tabindex="-1">选择器械</h3>
+              <button type="button" id="extra-alternative" aria-label="换一个推荐动作" hidden>换一项 ↻</button>
+            </div>
             <div class="gym-extra-options" id="gym-extra-options"></div>
           </div>
           <div id="gym-extra-cards"></div>
@@ -892,7 +916,7 @@ const EX={
 };
 const GYM_EXTRA_IDS=['chestpress','chestfly','rearfly','latpulldown','seatedpulldown','row','shoulderpress',
   'bicep','legcurl','hipabduction','hipadduction','legpress','abmachine','kneeraise','lowback'];
-const GYM_EXTRA_GOAL=2;
+const GYM_EXTRA_GOAL=1;
 const SWAP_BUSY={
   chestpress:['pushup','wallpushup'],
   row:['latpulldown'],
@@ -1050,7 +1074,7 @@ const NOTES={
   floorcrunch:['在地垫仰卧，把双脚放到舒服的位置。','呼气时让肩胛骨稍微离地，再缓慢放下。'],
   bicep:['大臂贴紧身体固定不动，2 秒弯起、2 秒放下，不耸肩、不挺腰甩动借力'],
   chestfly:['肘微屈并保持固定角度，想象用胸把手柄夹到中间，顶峰停 1 秒','回放时控制展开、不追求最大拉伸，重量宁轻；肩前侧不适就减小幅度'],
-  rearfly:['人反过来坐、胸口贴住靠背，双手握住手柄，肘微屈并保持角度固定','先沉肩，用肩后侧把手臂向两侧打开，顶峰停 1 秒再 2 秒回放','重量宁轻勿借背甩动；肩后有挤压感即对，脖子放松不耸肩'],
+  rearfly:['先确认器械有反向飞鸟档，按机身图示调整手柄。胸口贴靠垫，肘微屈。','用肩后侧把手臂向两侧打开，停 1 秒，再用 2 秒慢慢回放。','轻档起步，不借力甩动，肩部不舒服就停。'],
   lowback:['轻重量辅助动作，臀腿和后链一起发力，抬到上半身与地面平行即可，不过度后仰','慢上慢下；腰部出现不适或麻木立刻停止，改做臀桥'],
   kneeraise:['前臂撑稳、沉肩、背贴垫；先微卷骨盆，用下腹把膝盖抬向腹部','不借惯性甩腿、慢放不晃，下腹发力感优先于抬得高'],
   hipabduction:['外展练臀侧。把挡垫调到大腿外侧，脚踩稳、背贴靠垫。','双腿向外推开，骨盆保持不动，再慢慢合回。髋膝不舒服就停。'],
@@ -1823,6 +1847,11 @@ function restoreTrainingDraft(source={}){
   restored.date=TODAY;
   restored.gymRecorded=!!gym;
   restored.dormRecorded=!!core;
+  // Keep unlogged choices on this device, but drop a logged extra deleted on another device.
+  if(current.gymRecorded||gym){
+    restored.extras=restored.extras.filter(id=>current.type===type&&
+      (savedSetCount(gym?.ex[id])||!restored.ex[id].sets.some(set=>set.done)));
+  }
   if(gym){
     const changes=Array.isArray(gym.changes)?gym.changes:[];
     const increaseNext=Array.isArray(gym.increaseNext)?new Set(gym.increaseNext):new Set();
@@ -1841,7 +1870,7 @@ function restoreTrainingDraft(source={}){
       const saved=eid?(gym.ex[eid]||[]):[];
       const state=restored.ex[row.eid]??makeGymExercise(row,null,eid);
       restored.ex[row.eid]=state;
-      const pendingSquatSet=type==='A'&&eid==='squat'&&current.type===type&&oldId===eid&&saved.length===1&&state.sets.length===2;
+      const pendingSquatSet=type==='A'&&eid==='squat'&&current.type===type&&oldId===eid&&saved.length===1&&state.sets.length===2&&!state.sets[1].done;
       state.sets=restoreSets(saved,pendingSquatSet?2:row.sets);
       if(current.type!==type||oldId!==eid||!state.weightEdited){
         state.weightEdited=false;
@@ -2081,117 +2110,228 @@ function updateTrainingJump(kind,card){
   button.onclick=()=>{if(checkTrainingDay())jumpToSection(card);};
 }
 const GYM_EXTRA_TRIAL_START='2026-12-10';
+const EXTRA_WINDOW_LIMIT=3;
 const GYM_PULL_DIRECTION={row:'horizontal',latpulldown:'vertical',seatedpulldown:'vertical'};
-const GYM_EXTRA_OPTIONAL={
-  shoulderpress:'想多练肩时选做',
-  rearfly:'想多练后肩时选做',
-  lowback:'想多练下背时选做',
-  chestfly:'今天已有胸推，按兴趣选做',
-  bicep:'拉练已带到二头肌，按兴趣选做',
-  abmachine:'宿舍课已安排核心，按兴趣选做',
-  kneeraise:'宿舍课已安排核心，按兴趣选做'
-};
+const EXTRA_REPS={row:'8–12',seatedpulldown:'8–12',latpulldown:'8–12',rearfly:'12–15',hipabduction:'12–15',hipadduction:'12–15'};
 
-function gymExtraAdvice(type,changes,extras,sessions,today){
+// Only real sets count. Keep the daily autosave when an import also contains a copy.
+function recentExtraHistory(sessions,today){
+  const byDay=new Map();
+  const priority=s=>s.autoDay===true?3:s.actualReps===true?2:1;
+  for(const s of sessions){
+    if(!s||s.seed||!s.ex||s.date>today)continue;
+    const age=daysBetween(s.date,today);
+    if(!(age>=0&&age<7)||!Object.values(s.ex).some(savedSetCount))continue;
+    const key=s.date+(isPlanType(s.type)?'gym':s.type);
+    if(!byDay.has(key)||priority(s)>=priority(byDay.get(key)))byDay.set(key,s);
+  }
+  return [...byDay.values()];
+}
+function extraSessionSets(s){
+  const plan=isPlanType(s.type)?PLAN[s.type]:[];
+  const planned=new Set(plan.map(row=>row.eid));
+  for(const swap of Array.isArray(s.changes)?s.changes:[]){
+    if(swap?.to&&plan.some(row=>row.eid===swap.from)&&validSwap(swap.from,swap))planned.add(swap.to);
+  }
+  let n=0;
+  for(const [id,sets] of Object.entries(s.ex)){
+    if(!planned.has(id))n+=savedSetCount(sets);
+    else if(id==='squat'&&s.type==='A')n+=Math.max(0,savedSetCount(sets)-1);
+  }
+  return n;
+}
+function gymExtraAdvice(type,changes,extras,sessions,today,states={},preferred=null){
   const elapsed=daysBetween(GYM_EXTRA_TRIAL_START,today);
   const week=elapsed>=0&&elapsed<14?Math.floor(elapsed/7)+1:null;
-  const monday=weeklyTrainingDays([],today)[0].date;
-  const recordedByDate=new Map();
-  const recordPriority=s=>s.autoDay===true?3:s.actualReps===true?2:isPlanType(s.type)?1:0;
-  for(const session of sessions){
-    if(session.seed||session.type==='core'||session.date>today)continue;
-    const day=daysBetween(GYM_EXTRA_TRIAL_START,session.date);
-    if(week?Math.floor(day/7)+1!==week:session.date<monday)continue;
-    const previous=recordedByDate.get(session.date);
-    if(!previous||recordPriority(session)>=recordPriority(previous))recordedByDate.set(session.date,session);
-  }
-  const recorded=[...recordedByDate.values()];
-  const used=week!==null&&recorded.some(session=>{
-    const ex=session.ex;
-    if(isPlanType(session.type)&&savedSetCount(ex.squat)>(session.type==='A'?1:0))return true;
-    const swaps=Array.isArray(session.changes)?session.changes:[];
-    const planned=PLAN[session.type]||[];
-    const planExercises=new Set(planned.map(row=>row.eid));
-    for(const swap of swaps){
-      if(swap?.to&&planExercises.has(swap.from)&&validSwap(swap.from,swap))planExercises.add(swap.to);
+  const recent=recentExtraHistory(sessions,today);
+  const gym=recent.filter(s=>s.type!=='core');
+  const current=gym.find(s=>s.date===today&&s.type===type);
+  const logged=id=>savedSetCount(current?.ex[id]);
+  const counts=Object.create(null);
+  const discomfort=new Set();
+  let used=false,extraSets=0,todayExtras=0,yesterday=false,stop=false;
+  const pastDays=new Set();
+  for(const s of gym){
+    const age=daysBetween(s.date,today);
+    const added=extraSessionSets(s);
+    extraSets+=added;
+    if(age===0)todayExtras+=added;
+    else pastDays.add(s.date);
+    if(age===1)yesterday=true;
+    if(week&&age<=elapsed%7&&(added||(s.type==='B'&&savedSetCount(s.ex.squat))))used=true;
+    for(const [id,sets] of Object.entries(s.ex))counts[id]=(counts[id]||0)+savedSetCount(sets);
+    for(const c of Array.isArray(s.changes)?s.changes:[]){
+      if(c?.reason!=='discomfort')continue;
+      if(age===0)stop=true;
+      if(typeof c.from==='string')discomfort.add(c.from);
     }
-    return savedSetCount(ex.hipabdadd)>0||GYM_EXTRA_IDS.some(eid=>!planExercises.has(eid)&&savedSetCount(ex[eid])>0);
-  });
-
-  const counts={horizontal:0,vertical:0};
-  const plannedDirections=new Set();
-  const todayWorkout=recordedByDate.get(today)?.ex||{};
-  for(const [eid,direction] of Object.entries(GYM_PULL_DIRECTION)){
-    counts[direction]+=recorded.reduce((total,session)=>total+savedSetCount(session.ex[eid]),0);
-    if(savedSetCount(todayWorkout[eid])||extras.includes(eid))plannedDirections.add(direction);
   }
+  const muscle=bodyTrainingSummary(recent,today).regions;
+  const rows=counts.row||0, pulls=(counts.latpulldown||0)+(counts.seatedpulldown||0);
+  const pullsToday=new Set(),available=selectedGymExtras(type,changes,GYM_EXTRA_IDS).filter(id=>!extras.includes(id));
+  let remaining=0,skipped=false;
   for(const row of PLAN[type]){
     const swap=changes[row.eid];
-    const eid=validSwap(row.eid,swap)?swap.to:row.eid;
-    const direction=GYM_PULL_DIRECTION[eid];
-    if(!direction)continue;
-    plannedDirections.add(direction);
-    counts[direction]+=Math.max(0,row.sets-savedSetCount(todayWorkout[eid]));
+    const id=validSwap(row.eid,swap)?swap.to:row.eid;
+    if(swap?.reason==='discomfort'||states[row.eid]?.stopped)stop=true;
+    if(!id){if(!row.optional)skipped=true;continue;}
+    if(GYM_PULL_DIRECTION[id])pullsToday.add(GYM_PULL_DIRECTION[id]);
+    if(!row.optional)remaining+=Math.max(0,row.sets-logged(id));
   }
-
-  const available=selectedGymExtras(type,changes,GYM_EXTRA_IDS).filter(eid=>!extras.includes(eid));
-  const preferred=type==='A'?['seatedpulldown','row']:['row','seatedpulldown'];
-  const backupPull=preferred.find(eid=>{
-    const direction=GYM_PULL_DIRECTION[eid];
-    const other=direction==='horizontal'?'vertical':'horizontal';
-    return available.includes(eid)&&!plannedDirections.has(direction)&&counts[direction]<=counts[other];
-  });
-  const options=available.map(eid=>{
-    if(eid==='legpress')return {eid,recommended:false,reason:'膝盖不适时先跳过',rank:99};
-    if(eid===backupPull){
-      const movement=GYM_PULL_DIRECTION[eid]==='horizontal'?'横拉':'下拉';
-      return {eid,recommended:!used,reason:'补'+movement+' · 1 组 × 8–12 次',rank:0};
-    }
-    if(eid==='hipabduction')return {eid,recommended:!used&&!extras.includes('hipadduction')&&!savedSetCount(todayWorkout.hipadduction),reason:'向外推开 · 臀侧 · 轻档 1 组',rank:1};
-    if(eid==='hipadduction')return {eid,recommended:false,reason:'向内夹拢 · 大腿内侧 · 轻档 1 组',rank:1.5};
+  for(const [id,direction] of Object.entries(GYM_PULL_DIRECTION)){
+    if(logged(id)||extras.includes(id))pullsToday.add(direction);
+  }
+  const pendingSquat=type==='A'&&states.squat?.sets?.length>1&&logged('squat')===1;
+  const hipChosen=['hipabduction','hipadduction','hipabdadd'].some(id=>extras.includes(id)||logged(id));
+  const sensitive=(...ids)=>ids.some(id=>discomfort.has(id));
+  const pullCaution=sensitive('row','latpulldown','seatedpulldown','bicep','rearfly','shoulderpress');
+  const hipCaution=sensitive('squat','legpress','legcurl','hipabduction','hipadduction','hipabdadd','kneeraise');
+  // Rank a single complementary movement. Actual sets stay separate from today's planned work.
+  const sortOption=eid=>{
+    const option=(rank,reason,candidate=false)=>({eid,rank,reason,candidate});
+    const caution=()=>({...option(90,'近期相关动作有不适，先跳过'),caution:true});
+    if(eid==='legpress')return {...option(99,'仅供手动记录 · 膝盖不适时跳过'),caution:true};
     const direction=GYM_PULL_DIRECTION[eid];
     if(direction){
-      if(plannedDirections.has(direction))return {eid,recommended:false,reason:'今天已有同方向拉练',rank:4};
-      if(eid==='latpulldown'&&backupPull==='seatedpulldown'){
-        return {eid,recommended:false,reason:'坐姿下拉的备选，同方向选一台',rank:2};
-      }
-      return {eid,recommended:false,reason:'按本阶段拉练组数酌情选做',rank:3};
+      const horizontal=direction==='horizontal',label=horizontal?'划船':'下拉';
+      const [own,other]=horizontal?[rows,pulls]:[pulls,rows];
+      if(pullCaution)return caution();
+      if(pullsToday.has(direction))return option(70,'今天已有同方向动作，避免重复');
+      if(eid==='latpulldown'&&available.includes('seatedpulldown'))return option(45,'与坐姿下拉同方向，选一台即可');
+      if(own===0||(own<4&&other-own>=2))return option(0,own<other?'补'+(horizontal?'水平拉':'垂直拉')+' · 比'+(horizontal?'下拉':'划船')+'少 '+(other-own)+' 组':'与今天的拉练方向互补',true);
+      return option(30+Math.min(own,8),'近 7 天'+label+' '+own+' 组，暂不优先');
     }
-    return {eid,recommended:false,reason:GYM_EXTRA_OPTIONAL[eid]||'按需选做',rank:3};
-  });
-  return {week,used,options:options.sort((a,b)=>a.rank-b.rank).map(({eid,recommended,reason})=>({eid,recommended,reason}))};
+    if(eid==='rearfly'){
+      if(pullCaution||sensitive('chestpress','pushup','wallpushup','chestfly'))return caution();
+      const n=muscle.reardelt.main;
+      if(n)return option(23+Math.min(n,6),'近 7 天肩后侧主练 '+n+' 组');
+      return option(10+Math.min(8,muscle.reardelt.assist),'补肩后侧 · 需有反向档',true);
+    }
+    if(eid==='hipabduction'||eid==='hipadduction'){
+      if(hipCaution)return caution();
+      const outer=eid==='hipabduction',name=outer?'向外推 · 臀侧':'向内夹 · 大腿内侧';
+      if(hipChosen)return option(71,'今天已有髋部动作，先选一种');
+      const n=counts[eid]||0;
+      if(counts.hipabdadd)return option(40,name+' · 近期有未分方向的记录');
+      if(outer&&!n)return option(13,name+' · 近 7 天未单练',true);
+      return option((outer?24:25)+Math.min(n,5),name+' · 近 7 天 '+n+' 组');
+    }
+    if(eid==='chestfly'){
+      if(sensitive('chestpress','pushup','wallpushup','chestfly','shoulderpress'))return caution();
+      return option(66,'近 7 天胸部主练 '+muscle.chest.main+' 组');
+    }
+    if(eid==='bicep')return pullCaution?caution():option(42+Math.min(9,muscle.biceps.assist),'近 7 天随拉练参与 '+muscle.biceps.assist+' 组');
+    if(eid==='shoulderpress'){
+      if(pullCaution||sensitive('chestpress','pushup','wallpushup'))return caution();
+      return option(34+Math.min(8,muscle.delts.main),'近 7 天肩推 '+(counts.shoulderpress||0)+' 组 · 按需选做');
+    }
+    if(eid==='abmachine'||eid==='kneeraise'){
+      if(sensitive('abmachine','kneeraise','floorcrunch')||(eid==='kneeraise'&&hipCaution))return caution();
+      const n=muscle.abs.main;
+      return option((type==='A'&&!changes.abmachine?61:39)+Math.min(8,n)+(eid==='kneeraise'?1:0),'腹部主练 '+n+' 组 · 含近 7 天宿舍训练');
+    }
+    return sensitive(eid)?caution():option(52,'下背伸展 · 近 7 天 '+(counts[eid]||0)+' 组');
+  };
+  const options=available.map(sortOption).sort((a,b)=>a.rank-b.rank);
+  const candidates=options.filter(o=>o.candidate);
+  const first=candidates.find(o=>o.eid===preferred)||candidates[0];
+  let status,title,message;
+  const decide=(key,heading,why)=>{status=key;title=heading;message=why;};
+  if(stop)decide('discomfort','今天先不加练','今天有动作因不适暂停。先休息，别用其他动作补组数。');
+  else if(todayExtras)decide('done','今天的加练已完成','今天已加练 '+todayExtras+' 组，先到这里。还可以补记实际做过的组。');
+  else if(yesterday)decide('rest','今天先不加练','昨天已有健身房记录，今天优先恢复。');
+  else if(used)decide('trial','本周已加量','这周已做过加练或增加了浅蹲，接下来按原课表练。');
+  else if(extraSets>=EXTRA_WINDOW_LIMIT){
+    let left=extraSets,until;
+    for(const s of gym.slice().sort((a,b)=>a.date.localeCompare(b.date))){
+      left-=extraSessionSets(s);
+      if(left<EXTRA_WINDOW_LIMIT){
+        until=new Date(s.date+'T12:00:00');
+        until.setDate(until.getDate()+7);
+        break;
+      }
+    }
+    decide('limit','今天不必加练','近 7 天已加练 '+extraSets+' 组。按现有记录，'+(until.getMonth()+1)+' 月 '+until.getDate()+' 日再看是否适合加练。');
+  }
+  else if(pastDays.size>=3)decide('frequency','今天不必加练','过去 6 天已练过 '+pastDays.size+' 次健身房，优先留出恢复时间。');
+  else if(pendingSquat)decide('squat','已选浅蹲加组','今天只增加这一组，膝盖不舒服就停。');
+  else if(skipped)decide('skip','先处理常规动作','有常规动作跳过了。可以稍后回来或选替代动作。');
+  else if(extras.length)decide('picked','已选加练动作','挑一项就好。做完常规组后，有余力再练 1 组。');
+  else if(remaining)decide('plan','先练完常规组','还剩 '+remaining+' 组，完成后自动更新建议。');
+  else if(!first)decide('balanced','今天不必加练','课表已经足够，暂时没有合适的补充动作。');
+  else{
+    first.recommended=true;
+    options.splice(options.indexOf(first),1);
+    options.unshift(first);
+    const label=first.eid==='rearfly'?'反向飞鸟':EX[first.eid].name;
+    decide('ready','有余力再加 1 组',label+' · '+EXTRA_REPS[first.eid]+' 次，留 2–3 次余力。');
+  }
+  const basis='近 7 天肩后侧主练 '+muscle.reardelt.main+' 组，辅助 '+muscle.reardelt.assist+' 组。髋外展 '+muscle.abductor.main+' 组，髋内收 '+muscle.adductor.main+' 组。'+
+    (counts.hipabdadd?'另有 '+counts.hipabdadd+' 组髋部记录未分方向，先不推荐髋部加练。':'');
+  const alternative=status==='ready'&&candidates.length>1?candidates[(candidates.indexOf(first)+1)%candidates.length].eid:null;
+  return {week,used,rows,pulls,extraSets,todayExtras,title,message,status,basis,alternative,hipCaution,
+    options:options.map(({eid,reason,recommended,caution})=>({eid,reason,recommended:!!recommended,caution:!!caution}))};
 }
 
+let preferredExtra=null;
 function renderGymExtraPicker(){
   const options=document.getElementById('gym-extra-options');
-  const count=document.getElementById('gym-extra-count');
-  const advice=gymExtraAdvice(draft.type,draft.changes,draft.extras,db.sessions,TODAY);
-  const period=advice.week===1?'第 1 周 · 12/10–12/16':advice.week===2?'第 2 周 · 12/17–12/23':'12/10–12/23';
-  const trialPlan=advice.used?'这周已记一项加练。接下来的几次按原课表练。':
-    advice.week?'这周只选一种加量。额外器械先练 1 组，组末留 2–3 次余力。':
-    '试练期间每周选一种加量。额外器械先从 1 组开始。';
-  document.getElementById('gym-trial-period').textContent=period;
-  const plan=document.getElementById('gym-trial-plan');
-  if(plan.textContent!==trialPlan)plan.textContent=trialPlan;
-  count.textContent=draft.extras.length?'已添加 '+draft.extras.length+' 项':'';
+  const key=TODAY+draft.type;
+  const advice=gymExtraAdvice(draft.type,draft.changes,draft.extras,db.sessions,TODAY,draft.ex,preferredExtra?.key===key?preferredExtra.eid:null);
+  const change=document.getElementById('extra-alternative');
+  change.hidden=!advice.alternative;
+  change.onclick=()=>{
+    if(!advice.alternative||!checkTrainingDay())return;
+    preferredExtra={key,eid:advice.alternative};
+    renderGymExtraPicker();
+  };
+  const set=(id,value)=>{
+    const el=document.getElementById(id);
+    if(el.textContent!==String(value))el.textContent=value;
+  };
+  set('gym-extra-count',draft.extras.length?'已选 '+draft.extras.length+' 项':'');
+  set('gym-extra-decision',advice.title);
+  set('gym-trial-period',advice.week?'试练第 '+advice.week+' 周 · '+(advice.week===1?'12/10–16':'12/17–23'):'每日更新');
+  set('gym-trial-plan',advice.message);
+  set('extra-rows',advice.rows);
+  set('extra-pulls',advice.pulls);
+  set('extra-sets',advice.extraSets);
+  set('gym-extra-basis',advice.basis);
+  const canAdd=!advice.hipCaution&&['plan','ready','balanced'].includes(advice.status);
+  set('gym-knee-advice',canAdd?'浅蹲时和次晨膝盖连续 2–3 次都舒服，再考虑加 1 组。':
+    advice.status==='squat'?'只做舒服的幅度，不用额外加器械。':'浅蹲先保持原组数，膝盖不舒服就停。');
+  const squatAdd=document.querySelector('#gym-planned-cards [data-squat-add-set]');
+  if(squatAdd&&canAddSquatSet(draft.ex.squat))squatAdd.textContent=canAdd?'膝盖稳定后加 1 组':'补记已做的第 2 组';
+  for(const card of document.querySelectorAll('#gym-extra-cards [data-exercise]')){
+    const id=card.dataset.exercise;
+    const done=draft.ex[id].sets.filter(set=>set.done).length;
+    const target=card.querySelector('.ex-target');
+    if(done)target.textContent='已记 '+done+' 组 · 加练完成';
+    else if(id==='legpress')target.textContent='膝盖不适时跳过';
+    else if(advice.status==='picked'&&EXTRA_REPS[id])target.textContent='轻档试练 · 1 组 × '+EXTRA_REPS[id]+' 次';
+    else target.textContent='按实际组数打卡';
+  }
+  document.getElementById('gym-extra-trial-note').hidden=!advice.week;
+  document.getElementById('gym-trial-advice').dataset.status=advice.status;
   const previousScroll=options.scrollTop;
-  options.innerHTML=advice.options.map(({eid,recommended,reason})=>{
-    const reminder=previousGymWeight(eid)?.increaseNext?'<span class="increase-reminder">可试加重</span>':'';
+  const priorPick=options.querySelector('[data-recommended]')?.dataset.gymExtraAdd;
+  const top=advice.options.find(o=>o.recommended)?.eid;
+  const markup=advice.options.map(({eid,recommended,reason,caution})=>{
+    const reminder=previousGymWeight(eid)?.increaseNext&&!caution?'<span class="increase-reminder" title="上次标记了下次可加重">加重标记</span>':'';
     return `<button type="button" class="gym-extra-option" data-gym-extra-add="${eid}"${recommended?' data-recommended':''}>
-      <span>${EX[eid].name}${reason?`<small>${reason}</small>`:''}</span>
-      <span class="pick-labels">${recommended?'<span class="recommendation-label">推荐</span>':''}${reminder}<span class="pick-plus" aria-hidden="true">+</span></span></button>`;
+      <span>${EX[eid].name}<small>${reason}</small></span>
+      <span class="pick-labels"><span class="pick-tags">${recommended?'<span class="recommendation-label">推荐</span>':''}${reminder}</span><span class="pick-plus" aria-hidden="true">+</span></span></button>`;
   }).join('')||'<p>可选器械已全部添加</p>';
-  options.scrollTop=previousScroll;
+  options.innerHTML=markup;
+  options.scrollTop=top&&top!==priorPick?0:previousScroll;
   options.onclick=event=>{
     const eid=event.target.closest('[data-gym-extra-add]')?.dataset.gymExtraAdd;
-    const position=advice.options.findIndex(option=>option.eid===eid);
-    if(position<0||!checkTrainingDay())return;
+    if(!advice.options.some(o=>o.eid===eid)||!checkTrainingDay())return;
     draft.extras.push(eid);
-    draft.ex[eid]=makeGymExercise({sets:EX[eid].extraSets??GYM_EXTRA_GOAL},null,eid);
+    draft.ex[eid]=makeGymExercise({sets:GYM_EXTRA_GOAL},null,eid);
     saveDraft();renderGymCards();
-    const remaining=options.querySelectorAll('[data-gym-extra-add]');
-    const next=remaining[Math.min(position,remaining.length-1)]||document.getElementById('gym-extra-picker-title');
-    next.focus({preventScroll:true});
+    const added=document.querySelector('#gym-extra-cards [data-exercise="'+eid+'"]');
+    if(added)jumpToSection(added);
   };
 }
 function renderGymCards(){
@@ -2209,16 +2349,16 @@ function renderGymCards(){
     </article>`;
     const latest=previousGymWeight(eid);
     const hist=latest?`<p>上次最后一组 ${latest.weight} kg · ${latest.date.slice(5).replace('-','/')}</p>`:'';
-    const reminder=latest?.increaseNext?'<span class="increase-reminder" data-gym-increase-reminder title="上次标记了加重，这次可试着加重">本次可试加重</span>':'';
+    const reminder=latest?.increaseNext?'<span class="increase-reminder" data-gym-increase-reminder title="上次标记了下次可加重">'+(row.extra?'上次标记加重':'本次可试加重')+'</span>':'';
     const increase=meta.bodyweight?'':`<label class="gym-increase"><input type="checkbox" data-gym-increase ${st.increaseNext?'checked':''}>
       <span>下次可加重</span></label>`;
     const weight=meta.bodyweight?'':`<label class="set-field"><input type="number" min="0" step="any" inputmode="decimal"
       aria-label="${meta.name}本组重量（公斤）" data-workout-weight value="${st.weight}" placeholder="本组重量"><span>kg</span></label>`;
     const [lo,hi]=meta.range??[row.lo,row.hi];
-    const target=row.extra?(meta.extraSets?'轻档起步 · 1 组 × 12–15 次':'按实际组数打卡'):`${st.sets.length} 组 × ${lo}–${hi} 次`;
+    const target=row.extra?'按实际组数打卡':`${st.sets.length} 组 × ${lo}–${hi} 次`;
     return `<article class="${cardClass}" data-exercise="${planned}" data-active-exercise="${eid}">
       <div class="ex-head gym-card-title"><span class="ex-name">${meta.name}</span><span class="gym-card-actions">${reminder}${increase}${remove}</span></div>
-      <div class="ex-line"><span class="ex-target">${target}${meta.bodyweight?' · 自重':''}</span>${tag}</div>
+      <div class="ex-line"><span class="ex-target">${target}${meta.bodyweight?' · 自重':''}</span>${tag}${row.extra?'<button type="button" class="extra-card-jump" data-back-picker>返回器械列表 ↑</button>':''}</div>
       ${row.cue&&eid===planned?`<div class="mini-note">${row.cue}</div>`:''}
       <div class="gym-log-controls${meta.bodyweight?' is-bodyweight':''}">
         ${weight}
@@ -2240,6 +2380,7 @@ function renderGymCards(){
   document.getElementById('gym-extra-cards').innerHTML=cards.slice(plannedCount).join('');
   mountGymDemos(box);
   box.onclick=e=>{
+    if(e.target.closest('[data-back-picker]')){jumpToSection(document.getElementById('gym-extra-section'));return;}
     const button=e.target.closest('[data-gym-add], [data-gym-undo], [data-workout-stop], [data-gym-extra-remove], [data-squat-add-set]');
     if(!button||!checkTrainingDay())return;
     const card=button.closest('[data-exercise]');
@@ -2247,6 +2388,12 @@ function renderGymCards(){
     const st=draft.ex[exercise];
     const extra=draft.extras.includes(exercise);
     if(button.hasAttribute('data-squat-add-set')){
+      if(st.sets.length===2&&st.sets[0].done&&!st.sets[1].done&&!st.stopped){
+        st.sets.length=1;
+        saveDraft();renderGymCards();
+        box.querySelector('[data-exercise="squat"] [data-squat-add-set]')?.focus({preventScroll:true});
+        return;
+      }
       if(!canAddSquatSet(st)||
          !confirm('最近两三次浅蹲时和次日早晨，膝盖都舒服吗？确认后可记录今天的第 2 组。')||!checkTrainingDay())return;
       st.sets.push({done:false,w:'',r:''});
@@ -2274,6 +2421,13 @@ function renderGymCards(){
       const latest=st.sets.findLast(set=>set.done);
       if(!latest)return;
       Object.assign(latest,{done:false,w:'',r:''});
+      if(active==='squat'&&draft.type==='A'&&st.sets.length===2){
+        st.stopped=false;
+        st.sets.length=1;
+        saveGymDay();renderGymCards();
+        box.querySelector('[data-exercise="squat"] [data-gym-add]')?.focus({preventScroll:true});
+        return;
+      }
       if(!st.sets.some(set=>set.done)){
         st.stopped=false;
         if(active==='squat'&&draft.type==='A')st.sets.length=1;
@@ -2366,7 +2520,7 @@ function renderDraftProgress(animate=false){
         if(!row.optional)nextRegular??=card;
         else if(!row.extra||done===0||repair)nextOptional??=card;
       }
-      const action=repair?'补记重量':stopped&&!complete?'已结束':'';
+      const action=repair?'补记重量':stopped&&!complete?'已结束':row.extra&&done?'补记一组':'';
       renderGroupCounter(button,EX[actual].name,done,row.extra?null:sets.length,complete,index<0,action);
       const input=card.querySelector('[data-workout-weight]');
       if(input)input.disabled=index<0;
@@ -2381,7 +2535,11 @@ function renderDraftProgress(animate=false){
     const stop=card.querySelector('[data-workout-stop]');
     if(stop)stop.hidden=!(done>0&&done<sets.length);
     const addSquat=card.querySelector('[data-squat-add-set]');
-    if(addSquat)addSquat.hidden=!canAddSquatSet(st);
+    if(addSquat){
+      const pending=sets.length===2&&done===1&&!stopped;
+      addSquat.hidden=!canAddSquatSet(st)&&!pending;
+      addSquat.textContent=pending?'取消第 2 组':'膝盖稳定后加 1 组';
+    }
   });
   document.getElementById('today-progress-hint').textContent='已记 '+total+' 组';
   const status=document.getElementById('gym-save-status');
