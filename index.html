@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="健身手册">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231E4638'/%3E%3Cg fill='none' stroke='%23FCF9F0' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M40 78v36M62 64v64M130 64v64M152 78v36M62 96h68'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231E4638'/%3E%3Cg fill='none' stroke='%23FCF9F0' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M40 78v36M62 64v64M130 64v64M152 78v36M62 96h68'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Oswald:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss" crossorigin="anonymous"></script>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://miaoda.feishu.cn/fonts/css2?family=Oswald:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<script async id="charts-script" src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss" crossorigin="anonymous"></script>
 <style>
 /* ============================================================
    设计 token：纸质训练手册 × 松绿 × 赤橙
@@ -155,6 +155,8 @@ main{padding:16px 16px 0;}
 .data-note{font-size:11px;color:var(--ink-faint);line-height:1.65;margin-top:10px;}
 .sync-panel p{margin:0 0 9px;font-size:14px;line-height:1.6;color:var(--ink-soft);}
 .sync-panel #sync-status{color:var(--pine);font-weight:700;}
+.sync-panel #sync-detail{font-size:14px;color:var(--ink);background:var(--moss-xl);border-radius:9px;padding:8px 10px;}
+.sync-panel #sync-detail:empty{display:none;}
 .sync-panel [hidden]{display:none!important;}
 .sync-actions{display:flex;flex-wrap:wrap;gap:7px;}
 .sync-actions button{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:var(--pine);font-size:14px;font-weight:700;}
@@ -473,7 +475,8 @@ details.note .note-body ul{margin:0;padding-left:16px;}
 .view[data-route="today"],.view[data-route="dorm"]{animation:none;}
 .training-footer output{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;}
 .training-footer output small{display:block;font-weight:500;color:var(--ink-soft);margin-top:3px;}
-.autosave-state{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-soft);padding:5px 7px;background:var(--paper);border-radius:8px;}
+.autosave-state{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--ink-soft);padding:7px;background:var(--paper);border-radius:8px;min-height:36px;}
+.autosave-state[data-state="pending"]{color:#824012;background:#fff0cf;}
 .autosave-state[data-state="saved"]{color:var(--pine);background:var(--moss-xl);}
 .autosave-state[data-state="failed"]{color:#852a1d;background:var(--flame-l);}
 .quick-card{padding:10px 12px;}
@@ -743,7 +746,7 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
 
       <div class="training-footer" aria-label="健身房训练进度">
         <output id="gym-save-status" aria-live="polite"></output>
-        <span class="autosave-state" data-autosave="gym" role="status">自动保存</span>
+        <button type="button" class="autosave-state" data-autosave="gym" aria-live="polite" title="查看自动同步详情">自动保存</button>
         <button type="button" class="training-jump" id="gym-training-jump" hidden>下一项</button>
       </div>
     </section>
@@ -756,7 +759,7 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
       <div class="core-stack" id="core-box"></div>
       <div class="training-footer" aria-label="宿舍训练进度">
         <output id="dorm-save-status" aria-live="polite"></output>
-        <span class="autosave-state" data-autosave="dorm" role="status">自动保存</span>
+        <button type="button" class="autosave-state" data-autosave="dorm" aria-live="polite" title="查看自动同步详情">自动保存</button>
         <button type="button" class="training-jump" id="dorm-training-jump" hidden>下一项</button>
       </div>
     </section>
@@ -830,7 +833,8 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
           <p id="sync-status" role="status" aria-live="polite">正在读取训练记录</p>
           <button id="sync-now" type="button" disabled>立即同步</button>
         </div>
-        <p>手机和电脑打开本页即可同步。所有访客都能查看、修改和删除记录。</p>
+        <p id="sync-detail"></p>
+        <p>手机和电脑共用这本手册，所有访客都能查看、修改和删除记录。换设备前请确认显示「已同步」。</p>
         <div id="sync-conflicts" hidden></div>
       </section>
 
@@ -889,6 +893,13 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
 </div>
 
 <script>
+// Keep the log usable on older embedded mobile browsers.
+if(!Object.hasOwn)Object.defineProperty(Object,'hasOwn',{configurable:true,writable:true,value:(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key)});
+for(const [name,method] of Object.entries({
+  at(index){return this[index<0?this.length+index:index];},
+  findLastIndex(test,context){for(let i=this.length-1;i>=0;i--)if(test.call(context,this[i],i,this))return i;return -1;},
+  findLast(test,context){const i=this.findLastIndex(test,context);return i===-1?undefined:this[i];}
+}))if(!Array.prototype[name])Object.defineProperty(Array.prototype,name,{configurable:true,writable:true,value:method});
 /* ============================================================
    1. 训练方案数据（严格来自用户方案；次数固定取区间平均数）
    ============================================================ */
@@ -2861,7 +2872,7 @@ function renderLine(){
     el.textContent='离线时可在下方查看详细训练记录。';
     return;
   }
-  if(!lineChart)lineChart=echarts.init(el);
+  if(!lineChart){el.classList.remove('chart-unavailable');el.textContent='';lineChart=echarts.init(el);}
   const ser=weightSeries(currentLineEid);
   const xs=ser.map(x=>x.date.slice(5)),ys=ser.map(x=>x.w);
   lineChart.setOption({
@@ -2884,7 +2895,7 @@ function renderBar(){
     el.textContent='联网后可查看各动作的负重对比。';
     return;
   }
-  if(!barChart)barChart=echarts.init(el);
+  if(!barChart){el.classList.remove('chart-unavailable');el.textContent='';barChart=echarts.init(el);}
   const trackEids=includeRecordedGymWeights(['legcurl','row','chestfly','chestpress','latpulldown','legpress','shoulderpress']);
   const names=[],a=[],b=[];
   trackEids.forEach(eid=>{const ser=weightSeries(eid);if(ser.length){names.push(EX[eid].name.replace('训练器',''));a.push(ser[0].w);b.push(ser[ser.length-1].w);}});
@@ -3066,7 +3077,7 @@ let dailySaveFailed=false;
 function renderAutosaveStatus(kind,hasRecord){
   const badge=document.querySelector(`[data-autosave="${kind}"]`);
   const syncLabel=window.FitnessLinkSync?.badge?.()||'';
-  badge.dataset.state=dailySaveFailed||syncLabel==='待选择'?'failed':hasRecord||syncLabel==='已同步'?'saved':'ready';
+  badge.dataset.state=dailySaveFailed||syncLabel==='待选择'||syncLabel==='待保存'?'failed':syncLabel==='待同步'?'pending':syncLabel==='已同步'?'saved':'ready';
   badge.textContent=dailySaveFailed?'保存失败':syncLabel||(hasRecord?'已自动保存':'自动保存');
 }
 function writeDailyTraining(kind,index,session){
@@ -3395,6 +3406,7 @@ function refreshTodayDate(){
 window.addEventListener('DOMContentLoaded',()=>{
   refreshTodayDate();
   loadDB();loadDraft();
+  document.getElementById('charts-script')?.addEventListener('load',()=>{if(lastRoute==='progress')renderProgress();});
   let pickedTodayPlan=false;
   document.getElementById('gym-week-hours').textContent=GYM_WEEK_TEXT;
   const switchType=t=>{
@@ -3418,6 +3430,10 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-progress-jump]').forEach(button=>{
     button.addEventListener('click',()=>jumpToSection(document.getElementById(button.dataset.progressJump)));
   });
+  document.querySelectorAll('[data-autosave]').forEach(button=>button.addEventListener('click',()=>{
+    window.addEventListener('hashchange',()=>jumpToSection(document.getElementById('progress-sync')),{once:true});
+    location.hash='#/progress';
+  }));
   document.getElementById('btn-export').addEventListener('click',exportData);
   document.getElementById('btn-import').addEventListener('click',()=>document.getElementById('import-file').click());
   document.getElementById('import-file').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value='';});
@@ -3425,7 +3441,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('guide-close').addEventListener('click',()=>document.getElementById('guide-mask').classList.remove('show'));
   document.getElementById('guide-mask').addEventListener('click',e=>{if(e.target.id==='guide-mask')e.currentTarget.classList.remove('show');});
   const navigation=document.querySelector('.tabbar');
-  const ro=new ResizeObserver(()=>{
+  const ro=typeof ResizeObserver==='undefined'?{observe(){}}:new ResizeObserver(()=>{
     if(lineChart)lineChart.resize();
     if(barChart)barChart.resize();
     if(navigation.offsetHeight)document.documentElement.style.setProperty('--training-nav-height',navigation.offsetHeight+'px');
@@ -3509,7 +3525,7 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
         if (there === undefined) return here;
       }
 
-      const decision = Object.hasOwn(decisions, key) ? decisions[key] : null;
+      const decision = Object.prototype.hasOwnProperty.call(decisions, key) ? decisions[key] : null;
       const choice = typeof decision === 'string' ? decision :
         decision?.localVersion === localVersion && decision?.cloudVersion === cloudVersion ? decision.choice : null;
       if (choice === 'local') return here;
@@ -3534,13 +3550,15 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
     metadataKeys.delete('sessions');
     const metadata = [];
     for (const field of metadataKeys) {
-      const read = document => document && Object.hasOwn(document, field) ? document[field] : undefined;
+      const read = document => document && Object.prototype.hasOwnProperty.call(document, field) ? document[field] : undefined;
       const value = choose(`meta|${field}`, {category: 'metadata', field}, read(base), read(local), read(cloud));
       if (value !== undefined) metadata.push([field, value]);
     }
 
     // An unresolved bucket uses the local value only as a preview. Publish after conflicts are resolved.
-    return structuredClone({document: {...Object.fromEntries(metadata), sessions}, conflicts});
+    const result = {document: {...Object.fromEntries(metadata), sessions}, conflicts};
+    // Fitness data is JSON. iOS 15.3 and some Android WebViews lack structuredClone.
+    return typeof structuredClone==='function'?structuredClone(result):JSON.parse(JSON.stringify(result));
   }
 
   root.FitnessSyncMerge = Object.freeze({merge, fingerprint});
@@ -3556,7 +3574,8 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
   const encoder=new TextEncoder();
   const decoder=new TextDecoder();
   let workbook, fields, config, identity;
-  let timer, syncing=false, requested=false, badgeText='';
+  let timer, syncing=false, requested=false, badgeText='', baseKey, failures=0, nextRetry=0;
+  let lastCheck='',lastChange=false,localBase=null,baseStored=true,confirmed=-1;
   const choices=Object.create(null);
 
   function encode(bytes){
@@ -3568,7 +3587,8 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
   }
 
   function decode(text){
-    return Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')),letter=>letter.charCodeAt(0));
+    const b64=text.replace(/-/g,'+').replace(/_/g,'/');
+    return Uint8Array.from(atob(b64+'='.repeat((4-b64.length%4)%4)),letter=>letter.charCodeAt(0));
   }
 
   // All visitors share this public book. The payload encoding is not an access control.
@@ -3587,19 +3607,30 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
     return {ciphertext:encode(new Uint8Array(encrypted)),nonce:encode(iv)};
   }
 
+  const problem=(kind,code)=>Object.assign(new Error(kind),{kind,code});
   async function rpc(name,parameters){
+    if(navigator.onLine===false)throw problem('offline');
+    const body=JSON.stringify({channel_key:identity.channel,...parameters});
+    const headers={'Content-Type':'application/json'};
+    const route=config.publishableKey?'/rest/v1/rpc/':'/v1/';
+    if(config.publishableKey)headers.apikey=config.publishableKey;
     const controller=new AbortController();
-    const deadline=setTimeout(()=>controller.abort(),12000);
+    const deadline=setTimeout(()=>controller.abort(),18000);
     try{
-      const response=await fetch(config.url+'/v1/'+name,{
+      const response=await fetch(config.url+route+name,{
         method:'POST', cache:'no-store', credentials:'omit', redirect:'error', signal:controller.signal,
-        headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',
-        body:JSON.stringify({channel_key:identity.channel,...parameters})
+        headers,referrerPolicy:'no-referrer',body,
+        keepalive:body.length<48000&&name==='fitness_link_write'
       });
-      if(!response.ok)throw new Error('Sync service unavailable');
+      if(!response.ok)throw problem('http',response.status);
       const rows=await response.json();
-      if(!Array.isArray(rows)||rows.length>1)throw new Error('Unexpected response');
+      if(!Array.isArray(rows)||rows.length>1)throw problem('data');
       return rows[0];
+    }catch(error){
+      if(error.kind)throw error;
+      if(controller.signal.aborted||error.name==='AbortError')throw problem('timeout');
+      if(error.name==='SyntaxError')throw problem('data');
+      throw problem(navigator.onLine===false?'offline':'network');
     }finally{
       clearTimeout(deadline);
     }
@@ -3609,28 +3640,33 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
     const row=await rpc('fitness_link_read');
     if(!row)return {revision:0,document:emptyDocument()};
     if(!Number.isSafeInteger(row.revision)||row.revision<1||typeof row.ciphertext!=='string'||!/^[A-Za-z0-9_-]{16}$/.test(row.nonce)){
-      throw new Error('Unexpected cloud data');
+      throw problem('data');
     }
     const parameters={name:'AES-GCM',iv:decode(row.nonce),additionalData:identity.additionalData};
     const decrypted=await crypto.subtle.decrypt(parameters,identity.key,decode(row.ciphertext));
     const document=JSON.parse(decoder.decode(decrypted));
-    if(!workbook.valid(document))throw new Error('Unexpected workout document');
+    if(!workbook.valid(document))throw problem('data');
     return {revision:row.revision,document};
   }
 
   function readBase(){
     try{
-      const record=JSON.parse(localStorage.getItem(basePrefix+identity.channel));
-      if(Number.isSafeInteger(record?.revision)&&record.revision>=0&&workbook.valid(record.document))return record;
+      const record=JSON.parse(localStorage.getItem(baseKey));
+      if(Number.isSafeInteger(record?.revision)&&record.revision>=0&&workbook.valid(record.document)
+        &&(!localBase||record.revision>localBase.revision))localBase=record;
     }catch{}
-    return null;
+    return localBase;
   }
 
   function rememberBase(record){
     const existing=readBase();
-    if(!existing||existing.revision<record.revision){
-      localStorage.setItem(basePrefix+identity.channel,JSON.stringify(record));
-    }
+    if(existing&&(existing.revision>record.revision||existing.revision===record.revision&&baseStored))return;
+    localBase=record;
+    // The baseline is an aid for the next merge, not the user's local workout log.
+    try{
+      localStorage.setItem(baseKey,JSON.stringify(record));
+      baseStored=true;
+    }catch{baseStored=false;}
   }
 
   function status(message,badge=''){
@@ -3639,6 +3675,35 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
       badgeText=badge;
       workbook.badge?.(badge);
     }
+  }
+
+  function detail(note){
+    const info=fields.detail;
+    if(!info)return;
+    const sessions=workbook.read()?.sessions||[];
+    const sets=sessions.reduce((sum,s)=>sum+Object.values(s.ex||{}).reduce((n,x)=>n+x.length,0),0);
+    info.textContent=['本机 '+sessions.length+' 条 / '+sets+' 组',note,lastCheck&&'上次同步 '+lastCheck].filter(Boolean).join(' · ');
+  }
+  function failed(error){
+    confirmed=-1;
+    const seconds=[3,8,20,45,90][Math.min(failures++,4)];
+    const message={
+      offline:'设备离线，恢复网络后自动补传。',
+      timeout:'连接同步服务超时，请保留本机记录。',
+      network:'同步线路暂时不可用。可尝试切换 Wi-Fi 和移动网络。',
+      http:'同步服务拒绝请求（HTTP '+error.code+'）。',
+      data:'云端返回的记录无法验证，已停止覆盖。',
+      storage:'浏览器存储空间不足，请先导出备份。',
+      busy:'其他设备正在更新，稍后自动重试。',
+      stale:'云端版本早于本机上次同步，已暂停覆盖。'
+    };
+    const kind=error.kind||(['OperationError','DataError','InvalidCharacterError','SyntaxError'].includes(error.name)?'data':'client');
+    status(message[kind]||'当前浏览器无法处理同步数据，请保留本机记录。',kind==='storage'?'待保存':'待同步');
+    nextRetry=Date.now()+seconds*1000;
+    detail(kind==='offline'?'等待联网':seconds+' 秒后重试');
+    clearTimeout(timer);
+    timer=setTimeout(()=>{if(!document.hidden)sync();},seconds*1000);
+    timer?.unref?.();
   }
 
   function schedule(delay=600){
@@ -3692,38 +3757,51 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
     fields.now.disabled=true;
     try{
       for(let attempt=0;attempt<3;attempt++){
-        const cloud=await readRemote();
+        // When the phone is being locked, avoid a round trip before the keepalive write.
+        // A competing update fails the version check and forces a fresh read.
+        const cached=readBase();
+        const direct=window.document.hidden&&attempt===0&&lastChange&&cached&&confirmed===cached.revision;
+        const cloud=direct?cached:await readRemote();
         const base=readBase();
-        if(base&&base.revision>cloud.revision)continue;
+        if(base&&base.revision>cloud.revision)throw problem('stale');
         const local=workbook.read();
         const {document,conflicts}=window.FitnessSyncMerge.merge(base?.document??null,local,cloud.document,choices);
         renderConflicts(conflicts);
         if(conflicts.length){
+          confirmed=-1;
           if(badgeText!=='待选择')workbook.notify?.('两台设备的记录有差异，请到「进步 → 自动同步」选择要保留的版本。');
           status('两台设备的记录有差异，请选择要保留的版本。','待选择');
+          detail('请在下方选择');
           return;
         }
         for(const key of Object.keys(choices))delete choices[key];
         const fingerprint=window.FitnessSyncMerge.fingerprint;
         const merged=fingerprint(document);
-        if(merged!==fingerprint(local)&&workbook.apply(structuredClone(document))===false){
-          status('浏览器暂时无法保存，请保留此页，稍后再试。','待保存');
-          return;
-        }
+        if(merged!==fingerprint(local)&&workbook.apply(JSON.parse(JSON.stringify(document)))===false)throw problem('storage');
         rememberBase(cloud);
+        let revision=cloud.revision;
         if(merged!==fingerprint(cloud.document)){
           const payload=await encrypt(document);
           const written=await rpc('fitness_link_write',{expected_revision:cloud.revision,...payload});
-          if(!written)continue;
-          if(written.revision!==cloud.revision+1)throw new Error('Unexpected cloud revision');
+          if(!written){confirmed=-1;continue;}
+          if(written.revision!==cloud.revision+1)throw problem('data');
           rememberBase({revision:written.revision,document});
+          revision=written.revision;
+        }else if(direct)continue;
+        confirmed=revision;
+        failures=0;
+        nextRetry=0;
+        if(!requested){
+          lastChange=false;
+          lastCheck=new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+          status('已同步','已同步');
+          detail('云端 '+document.sessions.length+' 条'+(baseStored?'':'。浏览器未能保存同步版本，请检查可用空间。'));
         }
-        if(!requested)status('已同步','已同步');
         return;
       }
-      status('云端记录刚有更新，稍后自动重试。','待同步');
-    }catch{
-      status('同步暂时不可用，已保留本机记录。联网后会自动重试。','待同步');
+      failed(problem('busy'));
+    }catch(error){
+      failed(error);
     }finally{
       syncing=false;
       fields.now.disabled=false;
@@ -3734,7 +3812,7 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
   async function start(adapter){
     workbook=adapter;
     const byId=id=>document.getElementById(id);
-    fields={status:byId('sync-status'),now:byId('sync-now'),conflicts:byId('sync-conflicts')};
+    fields={status:byId('sync-status'),detail:byId('sync-detail'),now:byId('sync-now'),conflicts:byId('sync-conflicts')};
     config=window.FITNESS_SYNC_CONFIG;
     const stripLegacyLink=()=>{
       if(location.hash.startsWith('#/sync/'))history.replaceState(history.state,'',location.pathname+location.search+'#/today');
@@ -3746,33 +3824,40 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
       return;
     }
     if(!window.isSecureContext||!window.crypto?.subtle){
-      status('请通过网站的 HTTPS 网址打开健身手册。');
+      status('请用系统浏览器打开健身手册的 HTTPS 网址。','待同步');
       return;
     }
     status('正在读取训练记录','同步中');
     try{
       identity=await deriveIdentity(config.book);
-      if(workbook.resetBaseline)localStorage.removeItem(basePrefix+identity.channel);
+      baseKey=basePrefix+identity.channel+(config.publishableKey?':'+config.url:'');
+      if(workbook.resetBaseline){
+        try{localStorage.removeItem(baseKey);}catch{baseStored=false;}
+      }
+      detail('正在核对云端');
     }catch{
       status('暂时无法连接，请刷新页面重试。','待同步');
       return;
     }
-    fields.now.onclick=()=>schedule(0);
+    fields.now.onclick=()=>{status('正在核对云端记录','同步中');detail();schedule(0);};
     window.addEventListener('online',()=>schedule(0));
     window.addEventListener('focus',()=>schedule(0));
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden)schedule(0);
-      else if(badgeText==='待同步'){clearTimeout(timer);sync();}
+      else if(lastChange&&!syncing){clearTimeout(timer);sync();}
     });
+    window.addEventListener('pagehide',()=>{if(lastChange&&!syncing){clearTimeout(timer);sync();}});
     window.addEventListener('pageshow',event=>{if(event.persisted)schedule(0);});
-    setInterval(()=>{if(!document.hidden)schedule(0);},15000);
+    setInterval(()=>{if(!document.hidden&&!syncing&&Date.now()>=nextRetry)schedule(0);},20000);
     schedule(0);
   }
 
   function changed(){
     if(!identity)return;
+    lastChange=true;
     status('已保存到本机，正在同步','待同步');
-    schedule(100);
+    detail('等待云端确认');
+    schedule(0);
   }
   window.FitnessLinkSync=Object.freeze({start,changed,isActive:()=>!!identity,badge:()=>badgeText});
 })();
