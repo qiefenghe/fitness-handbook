@@ -894,6 +894,10 @@ main:has(#view-today:not(.hidden),#dorm-training:not(.hidden)){padding:10px 12px
 
 <script>
 // Keep the log usable on older embedded mobile browsers.
+if(!Element.prototype.replaceChildren)Object.defineProperty(Element.prototype,'replaceChildren',{configurable:true,writable:true,value:function(...nodes){
+  this.textContent='';
+  this.append(...nodes);
+}});
 if(!Object.hasOwn)Object.defineProperty(Object,'hasOwn',{configurable:true,writable:true,value:(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key)});
 for(const [name,method] of Object.entries({
   at(index){return this[index<0?this.length+index:index];},
@@ -2528,8 +2532,8 @@ function renderDraftProgress(animate=false){
     if(button){
       const {index,repair}=nextGymSet(st,weighted,row.extra);
       if(index>=0){
-        if(!row.optional)nextRegular??=card;
-        else if(!row.extra||done===0||repair)nextOptional??=card;
+        if(!row.optional)nextRegular=nextRegular??card;
+        else if(!row.extra||done===0||repair)nextOptional=nextOptional??card;
       }
       const action=repair?'补记重量':stopped&&!complete?'已结束':row.extra&&done?'补记一组':'';
       renderGroupCounter(button,EX[actual].name,done,row.extra?null:sets.length,complete,index<0,action);
@@ -3283,7 +3287,7 @@ function saveHistoryEntry(item,panel,s){
     s.ex[direction]=[...s.ex.hipabdadd,...(s.ex[direction]||[])];
     delete s.ex.hipabdadd;
     if(Array.isArray(s.increaseNext))s.increaseNext=[...new Set(s.increaseNext.map(id=>id==='hipabdadd'?direction:id))];
-    if(s.rir&&Object.hasOwn(s.rir,'hipabdadd')){s.rir[direction]??=s.rir.hipabdadd;delete s.rir.hipabdadd;}
+    if(s.rir&&Object.hasOwn(s.rir,'hipabdadd')){s.rir[direction]=s.rir[direction]??s.rir.hipabdadd;delete s.rir.hipabdadd;}
   }
   saveDB();rerenderAll();
   const refreshed=document.querySelector('.ha-item[data-idx="'+item.dataset.idx+'"]');
@@ -3342,9 +3346,8 @@ function setupPWA(){
     document.head.appendChild(l);
   }catch(e){}
   try{
-    if(navigator.serviceWorker){
-      const swCode="const C='gym-v1';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});";
-      navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode],{type:'text/javascript'}))).catch(()=>{});
+    if(navigator.serviceWorker&&location.protocol==='https:'){
+      navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
     }
   }catch(e){}
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
@@ -3609,7 +3612,8 @@ window.FITNESS_SYNC_CONFIG=Object.freeze({
 
   const problem=(kind,code)=>Object.assign(new Error(kind),{kind,code});
   async function rpc(name,parameters){
-    if(navigator.onLine===false)throw problem('offline');
+    // Mobile WebViews may keep reporting "offline" after a network handoff.
+    // Use the result of the actual request, treating onLine only as a hint on failure.
     const body=JSON.stringify({channel_key:identity.channel,...parameters});
     const headers={'Content-Type':'application/json'};
     const route=config.publishableKey?'/rest/v1/rpc/':'/v1/';
