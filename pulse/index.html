@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PULSE">
+<title>PULSE · 训练手册</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>:root{--bg:#101014;--card:#1b1b22;--tile:#24242d;--edge:#32323d;--ink:#faf9fc;--dim:#b3b1c0;--faint:#9796a6;--rose:#ff578c;--pink:#ff89ad;--soft:#3d2333;--mint:#84e4c2;--amber:#ffd29f;--r:20px;--b:env(safe-area-inset-bottom,0px);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1,h2,h3,p,ul,figure{margin:0}button,input,select{font:inherit;color:inherit;border:0;border-radius:0;min-width:0}button,a,summary,select{cursor:pointer}button{padding:0;background:none;touch-action:manipulation}button:disabled{cursor:default}button:active:not(:disabled){transform:scale(.98)}a{color:var(--pink);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+::selection{background:#833654;color:white}
+.ii{width:1.22em;height:1.22em;flex:none;vertical-align:-.22em}
+.wrap{max-width:1176px;padding:0 32px;margin:auto}
+.head,nav,.plain,.row,.group,.brand,.btn,.toggle,.rowbtn,.unit,.badge,.kicker,.kv,.stat,.segment,.dnav,.letter{display:flex;align-items:center}
+.head,.row,.kv{justify-content:space-between;gap:10px}
+.group{gap:9px;flex-wrap:wrap}
+header{background:#101014f0;border-bottom:1px solid #28282f;position:relative;z-index:10}
+.head{min-height:76px}.brand{font:italic 1000 27px/1 Arial,sans-serif;letter-spacing:-1.7px;gap:9px;color:white}.brand svg{color:var(--rose);width:34px}
+nav{gap:6px}
+.navitem{color:var(--dim);display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.03em;padding:10px 18px;border-radius:12px;font-weight:650}
+.navitem[aria-current]{background:var(--soft);color:var(--pink)}
+.navitem svg{font-size:16px}
+.plain{display:inline-flex;color:var(--dim);font-size:13px;gap:6px;min-height:36px}
+#storage .ii{color:var(--mint)}#storage.bad,.warn,#storage.bad .ii{color:var(--amber)}
+main.wrap{padding-top:26px;padding-bottom:138px}
+.split{display:grid;grid-template-columns:minmax(0, .89fr) minmax(0,1.11fr);gap:30px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.training-layout .side{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:#43414e transparent}
+.training-layout .side>*{flex-shrink:0}
+#routine{min-width:0}
+.card,.poster{border-radius:var(--r);background:var(--card);border:1px solid #2d2c36;padding:20px;min-width:0}
+.poster{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:25px 22px;min-height:243px;background:linear-gradient(110deg,#221c27,#30202f 75%,#461f34);border-color:#483040}
+.art{position:absolute;inset:0 0 0 auto;width:64%;height:100%;z-index:-2;display:flex;justify-content:flex-end;align-items:end;pointer-events:none}
+.art svg{width:100%;height:100%;display:block}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#221c27 12%,#221c27bd 38%,transparent 70%);z-index:-1}
+.kicker{font:bold 11px/1.3 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;gap:8px;color:var(--pink)}
+.kicker:before{content:'';width:20px;height:3px;transform:skew(-24deg);background:var(--rose)}
+.poster h1{font-size:clamp(26px,2.5vw,35px);line-height:1.22;letter-spacing:-1px;margin:14px 0 8px;text-shadow:0 1px 20px #1107108c;font-weight:850}
+.sub{color:var(--dim);font-size:13px;line-height:1.65}
+.poster .sub{color:#e1dbe4}.poster .btn{margin-top:22px;min-width:127px}.poster .ii{font-size:15px}
+.btn,.rowbtn,.toggle,.segment button{font-weight:700;min-height:42px;justify-content:center;gap:7px;border-radius:12px;background:var(--tile);padding:9px 14px;font-size:14px}
+.btn{display:inline-flex}.primary{color:#200915;background:var(--rose)}.btn.line{background:none;color:var(--pink);border:1px solid #6c364e}.mini{font-size:12px;min-height:35px;padding:6px 11px;border-radius:10px}
+h2{font-size:19px;line-height:1.36;letter-spacing:-.3px}h3{font-size:16px;line-height:1.43}
+strong,.digits{font-variant-numeric:tabular-nums}.accent{color:var(--pink)}.success{color:var(--mint)}
+.tiny{color:var(--dim);font-size:12px;font-weight:500}.mute{color:var(--faint)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:13px 0 9px}
+.day{background:#24242c;border:1px solid transparent;border-radius:12px;display:grid;justify-items:center;gap:4px;padding:7px 2px;color:var(--dim);line-height:1.3}
+.day b{font:700 16px/1.4 Arial,sans-serif;color:white}
+.day small{font-size:12px}
+.day.current{background:#452237;border-color:var(--rose);color:var(--pink)}.day.done{background:#1b3833}.day.done b{color:var(--mint)}.dots{display:flex;gap:3px;height:5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#474751}.dots i.g{background:var(--rose)}.dots i.d{background:var(--mint)}
+.legend{display:flex;align-items:center;gap:13px;font-size:12px;color:var(--dim)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--rose)}.legend span+span i{background:var(--mint)}
+.push{margin-left:auto}
+.segment{padding:4px;gap:3px;border:1px solid var(--edge);background:#16161c;border-radius:14px}
+.segment button{flex:1;background:transparent;color:#b5b3c1;min-height:35px;padding:6px 14px;font-size:13px;white-space:nowrap;border-radius:10px}
+.segment button.on,.toggle.on{background:#442538;color:#ff98b9}
+.segment .on.done{color:var(--mint);background:#1b4138}
+.safety .group{margin:12px 0 10px;gap:7px}
+.toggle{font-size:13px;padding:7px 12px;font-weight:600;min-height:37px;border-radius:10px;color:#dedde6;border:1px solid #393943}.toggle.on{border-color:#ad4a72}
+.caution{border-left:3px solid #e0a766;padding:10px 13px;background:#30261f;color:#ffdbb1;font-size:13px;border-radius:5px 10px 10px 5px;margin-top:12px}
+details>summary{color:var(--pink);font-size:13px;font-weight:600;padding:8px 0}
+details p,dialog p{margin:7px 0 12px;line-height:1.72;color:#cecbd6;font-size:14px}
+.routehead{margin:4px 0 17px}
+.routehead .kicker{margin-bottom:6px}
+.routehead h2{font-size:24px}
+.phase{display:flex;justify-content:space-between;gap:7px;padding:13px 14px;background:#1e1e26;border:1px solid var(--edge);border-radius:14px;color:var(--dim);font-size:13px;align-items:center}
+.phase span{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.phase em{color:var(--pink);font:italic 800 20px/1 Arial}
+.phase i{width:3px;height:3px;border-radius:50%;background:#656170}
+.exercise{padding:17px 18px 13px;scroll-margin-top:16px;position:relative;overflow:hidden}
+.exercise.complete{border-color:#386856;background:linear-gradient(130deg,#182d29,#1a2024 48%)}
+.letter{flex:none;width:32px;height:35px;border-radius:10px;background:#452436;color:var(--pink);justify-content:center;font:bold italic 16px Arial}
+.complete .letter{background:#2b4c40;color:var(--mint)}
+.exname{font-weight:750;letter-spacing:-.3px;line-height:1.38;font-size:17px}
+.namebox{flex:1;min-width:0}
+.exercise .row{flex-wrap:wrap}
+.exhead{align-items:flex-start;display:flex;gap:11px}
+.hint{line-height:1.55;margin:3px 0;color:#bcb9c8;font-size:13px}
+.grow{display:flex;align-items:center;gap:10px;margin-top:13px}
+.unit{border:1px solid #42424e;border-radius:13px;background:#121218;width:33%;padding:0 12px;gap:5px;min-height:48px;font-size:12px;color:var(--dim)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+.unit input{width:100%;padding:0;background:transparent;color:#fff;font:bold 18px Arial;outline:0;min-height:44px}
+.unit input::placeholder{color:#9391a0;font-size:14px;font-weight:500}
+.unit:focus-within{border-color:var(--rose)}
+.log{display:flex;flex:1;justify-content:center;align-items:center;gap:8px;border-radius:13px;min-height:49px;background:var(--rose);color:#240d1a;font-size:15px;font-weight:750}
+.log.mid{background:#ea3970;color:#170810}.log.done{background:#2d5a4a;color:#acffdb}
+.log strong{font:bold 18px Arial}
+.fine{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--dim);font-size:12px;flex-wrap:wrap}
+.fine button,.link{font-size:13px;color:var(--pink);padding:7px 0;font-weight:600}
+.up{color:var(--dim);font-size:12px;flex:none;padding:7px 6px;background:#2a2932;border-radius:8px}
+.up.on{background:#4e253a;color:#ff95b4}
+.move{margin:4px 0 9px;border-radius:14px;overflow:hidden;background:#22212a}
+.move canvas{width:100%;height:auto;display:block;max-height:182px;object-fit:contain}
+.cues{display:grid;grid-template-columns:1fr;gap:4px;padding:3px 0 3px;list-style:none;color:#d2cfda;font-size:13px;line-height:1.65}
+.cues li{position:relative;padding-left:14px}.cues li:before{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--rose);top:.64em;left:1px}
+.exercise.paused{padding:14px 17px;color:#c5c3cf}
+.list{margin-top:12px;display:grid;gap:6px}
+.rowbtn{display:flex;justify-content:space-between;gap:10px;text-align:left;font-size:14px;padding:11px 13px;width:100%}
+.rowbtn small{display:block;font-size:12px;color:var(--dim);font-weight:400;margin-top:2px}
+.rowbtn.suggest{background:#3a2030;border:1px solid #9e4166}
+.tall{max-height:278px;overflow:auto;scrollbar-color:#574754 transparent;scrollbar-width:thin}
+.badge{display:inline-flex;line-height:1.3;font-size:12px;font-weight:650;border-radius:7px;padding:5px 7px;color:var(--pink);background:#412436}
+.rule{height:1px;background:var(--edge);margin:15px 0}
+.card>.sub,.card>h3+.sub{margin-top:7px}
+.title{font-size:26px;line-height:1.26}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.stat{display:block;padding:12px;background:var(--tile);border-radius:13px}
+.stat strong{font-size:22px;margin-right:3px}.stat small{display:block;color:var(--dim);font-size:12px}
+select{border:1px solid #43414e;border-radius:10px;background:var(--tile);padding:8px 9px;font-size:13px;max-width:100%}
+form{display:grid;gap:14px;margin-top:15px}form .unit{width:50%}
+.kv{padding:9px 0;font-size:14px}.kv+.kv{border-top:1px solid var(--edge)}
+.scale{display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;color:var(--dim);margin:8px 0}
+.scale div{width:120px;height:7px;border-radius:7px;background:linear-gradient(90deg,#554f66,#b74977,#ff5387,#ffb9d0)}
+.insight{padding:14px;margin-top:11px;border-radius:13px;background:#28242e}
+#map{max-width:400px;margin:12px auto}
+#chart{display:block;width:100%;height:auto}
+#dock{position:fixed;z-index:18;bottom:18px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),600px);box-shadow:0 10px 46px #05050885;border-radius:18px;background:#292932f5;backdrop-filter:blur(14px);border:1px solid #46434f;padding:11px 15px}
+.bar{background:#474552;height:5px;border-radius:5px;min-width:80px;overflow:hidden;margin-top:6px}.bar i{display:block;background:var(--rose);height:100%;border-radius:5px}
+#toast{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);padding:11px 19px;border-radius:14px;background:#f4ecf1;color:#1a171b;font-size:14px;max-width:88vw;width:max-content;box-shadow:0 5px 25px #0005;z-index:24}
+dialog{color:var(--ink);background:#1b1b22;width:min(92vw,468px);border:1px solid #3e3e4a;border-radius:22px;padding:22px;max-height:86dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#030308ab;backdrop-filter:blur(6px)}
+dialog h3{margin:15px 0 7px}.close{display:grid;place-items:center;width:38px;height:38px;background:#30303a;border-radius:50%}
+dialog .btn{min-height:43px}
+.screen-head{padding:4px 0 2px}.screen-head h1{margin-top:6px}
+.burst{position:absolute;width:7px;height:7px;left:65%;top:30%;pointer-events:none;z-index:3}
+.burst i{position:absolute;width:5px;height:10px;border-radius:2px;background:var(--rose);animation:spark .82s ease-out forwards}
+@keyframes spark{0%{transform:rotate(var(--a));opacity:1}100%{transform:rotate(var(--a)) translateY(var(--d)) rotate(245deg);opacity:0}}
+@media(hover:hover){.navitem:hover,.toggle:hover,.rowbtn:hover,.btn:hover,.log:hover,.up:hover{filter:brightness(1.15)}.link:hover,.plain:hover{color:#fff}}
+@media(min-width:921px){.side{position:sticky;top:18px}.side.long{position:static}.side .card{padding:17px 19px}}
+@media(max-width:920px){.split{grid-template-columns:minmax(0,1fr);gap:18px}.wrap{max-width:650px;padding:0 22px}.head{min-height:64px}.brand{font-size:23px}.brand svg{width:31px}.navitem{padding:8px 9px;font-size:13px;gap:5px}main.wrap{padding-top:17px}.poster{min-height:220px}.poster h1{font-size:31px}}
+@media(max-width:650px){
+header{border:0;background:none}.head{min-height:60px}.wrap{padding:0 14px}
+main.wrap{padding-top:1px;padding-bottom:calc(172px + var(--b))}
+.brand{font-size:23px;gap:6px}.brand svg{width:28px}
+nav{position:fixed;bottom:0;left:0;width:100%;padding:8px 8px calc(7px + var(--b));background:#15151cf7;border-top:1px solid #363540;gap:0;backdrop-filter:blur(14px)}
+.navitem{flex:1;flex-direction:column;padding:3px 2px;font-size:11px;gap:4px}
+.navitem[aria-current]{background:none;color:var(--rose)}.navitem .ii{font-size:18px}
+#dock{bottom:calc(76px + var(--b));padding:9px 13px;border-radius:16px;width:calc(100% - 22px)}
+#toast{bottom:calc(155px + var(--b))}
+.stack{gap:12px}.card{padding:15px;border-radius:17px}.poster{padding:19px 16px;min-height:198px}.poster h1{font-size:clamp(23px,7.1vw,31px);margin:12px 0 6px}.poster .btn{margin-top:18px;min-height:39px;font-size:13px}
+.poster .sub{font-size:12px}.kicker{font-size:10px}.routehead{margin-bottom:14px}.routehead h2{font-size:21px}h2{font-size:17px}
+.week{gap:4px;margin-top:10px}.day{border-radius:10px;padding:6px 1px;gap:3px}.day b{font-size:15px}
+.safety .group{gap:6px;margin:8px 0}.toggle{font-size:12px;padding:6px 10px;min-height:35px}
+.segment button{padding:6px 13px}.exercise{padding:14px 13px 12px}.exname{font-size:16px}.exhead{gap:8px}.hint{font-size:12px}.exercise .letter{width:27px;height:32px}.stat{padding:10px}.formlabel{font-size:13px}
+}
+@media(max-width:365px){.wrap{padding-left:10px;padding-right:10px}.phase{gap:3px;font-size:12px;padding:12px 8px}.phase span{gap:3px}.phase em{font-size:17px}.safety .group{gap:5px}.toggle{padding:6px 8px}.card{padding:13px}.poster{min-height:177px}.art{width:62%}.poster h1{font-size:22px}.exname{font-size:15px}.exercise .letter{display:none}.stat strong{font-size:18px}.stat{padding:9px 7px}.segment button{padding:6px 9px}.unit{padding:0 8px}}
+@media(max-width:920px){
+ .training-layout .side{display:contents}
+ .training-layout .training-info{order:3}
+ .training-layout{gap:12px}
+}
+@media(min-width:921px){
+ #dock{width:min(calc((100vw - 110px) * .55),598px);left:calc(50% + min(22vw,249px))}
+ #toast{left:calc(50% + min(22vw,249px))}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header><div class="head wrap">
+  <a class="brand" href="#gym" aria-label="PULSE 训练手册首页"><svg viewBox="0 0 42 38" width="40" height="37" aria-hidden="true"><path fill="currentColor" d="M1 34 14 4h8L9 34zm13 0L27 4h8L22 34zM27 34l7-16h8l-7 16z"/></svg>PULSE</a>
+  <nav aria-label="页面导航"></nav>
+  <button id="storage" data-action="backup" class="plain" aria-label="保存状态与备份"></button>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="dock" hidden></div><div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<dialog id="sheet"><div id="sheet-inner"></div></dialog>
+<input id="restore" type="file" accept=".json,application/json" hidden>
+<noscript>需要在浏览器中启用 JavaScript 才能打卡。</noscript>
+<template id="poster"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="novaartDisc" x1="0" y1="0" x2=".35" y2="1">
+   <stop stop-color="#ff8a99"/><stop offset=".45" stop-color="#ff407b"/><stop offset="1" stop-color="#bd175d"/>
+  </linearGradient>
+  <linearGradient id="novaartFade">
+   <stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white"/>
+  </linearGradient>
+  <linearGradient id="novaartSkin" x1=".17" y1=".23" x2=".9" y2=".56">
+   <stop stop-color="#ffbf9e"/><stop offset=".45" stop-color="#f48b81"/><stop offset="1" stop-color="#ce5272"/>
+  </linearGradient>
+  <linearGradient id="novaartArm" x1="0" y1="0" x2=".72" y2=".95">
+   <stop stop-color="#ffad96"/><stop offset=".55" stop-color="#d65b70"/><stop offset="1" stop-color="#823059"/>
+  </linearGradient>
+  <linearGradient id="novaartShade" x1="0" y1="0" x2=".9" y2=".7">
+   <stop stop-color="#ba405f"/><stop offset=".65" stop-color="#803057"/><stop offset="1" stop-color="#391d3e"/>
+  </linearGradient>
+  <linearGradient id="novaartKit" x1=".1" y1=".05" x2=".74" y2=".9">
+   <stop stop-color="#ffadc0"/><stop offset=".32" stop-color="#ff6798"/><stop offset=".7" stop-color="#f62976"/><stop offset="1" stop-color="#ab104f"/>
+  </linearGradient>
+  <linearGradient id="novaartHair" x1=".1" y1="0" x2=".7" y2="1">
+   <stop stop-color="#48233f"/><stop offset=".4" stop-color="#21152e"/><stop offset="1" stop-color="#120f20"/>
+  </linearGradient>
+  <pattern id="novaartDots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><circle r="1" cx="3" cy="3" fill="#491029"/></pattern>
+  <mask id="novaartWash" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="300">
+   <path d="M0 0H146V300H0Z" fill="url(#novaartFade)"/><path d="M146 0H340V300H146Z" fill="white"/>
+  </mask>
+ </defs>
+ <g mask="url(#novaartWash)">
+  <circle cx="219" cy="158" r="132" fill="url(#novaartDisc)"/>
+  <path d="M90 132A132 132 0 00199 289L256 175Z" fill="url(#novaartDots)" opacity=".55"/>
+  <path d="M305 58A132 132 0 01346 196L279 135Z" fill="url(#novaartDots)" opacity=".44"/>
+  <g fill="none">
+   <path d="M92 222A143 143 0 01290 34M105 74Q85 97 78 126" stroke="#ff6198" stroke-width="1.1" opacity=".6"/>
+   <path d="M107 213A125 125 0 01124 77" stroke="#ffe1de" stroke-width="1.7" opacity=".8"/>
+   <path d="M20 239L155 156M24 289L170 200M270 217L355 164" stroke="#ff4c88" stroke-width="1.5"/>
+   <path d="M-12 265L107 193M112 190L127 180M301 257L352 226" stroke="#fb6697" stroke-width="3"/>
+   <path d="M72 175L124 143M244 174L354 106" stroke="#ffc1c7"/>
+  </g>
+  <path d="M10 309L194 172 119 256 68 300ZM229 249L342 163V201L285 245Z" fill="#fc367f" opacity=".75"/>
+  <path d="M28 246L136 174 89 214ZM268 225L350 168 348 178Z" fill="#fff1e8"/>
+  <path d="M73 282L150 223 138 238ZM294 305L356 261 356 290Z" fill="#fa4786"/>
+ </g>
+ <!-- High tail and ribbon -->
+ <path fill="#ef366e" d="M213 49Q235-4 274 9C294 15 312 45 339 47Q298 46 267 21L226 59Z"/>
+ <path fill="url(#novaartHair)" d="M210 53C218 18 242 4 266 12C290 19 307 49 335 50Q324 51 310 47Q326 58 353 60V113C308 113 290 85 281 73Q284 97 319 111C280 104 263 82 256 61Q246 39 226 69Z"/>
+ <path fill="#160e23" d="M216 53C237 19 263 21 283 42S319 78 348 78L350 99C302 101 280 66 265 53Q282 96 302 103C265 94 255 62 244 55Q237 50 225 63Z"/>
+ <path fill="#5b244a" d="M228 29Q253 0 285 31Q262 17 251 21Q264 20 273 26Q254 20 228 29M265 25C295 31 307 65 345 64C305 73 298 42 265 25M278 48Q304 82 340 85Q307 86 278 48"/>
+ <path fill="#ff6190" d="M266 53Q279 94 307 106Q278 99 266 53M283 35Q315 64 347 59Q315 68 283 35"/>
+ <g fill="none" stroke-linecap="round">
+  <path d="M220 42Q245-21 307 28M252 49C273 73 281 123 349 117" stroke="#302039" stroke-width="1.6"/>
+  <path d="M225 39Q250 11 272 24M292 43Q321 70 345 69M234 29Q252 1 278 15" stroke="#b4507d" stroke-width="1"/>
+  <path d="M218 40Q231 38 236 54" stroke="#fc4e87" stroke-width="9"/>
+  <path d="M219 37Q233 39 237 51" stroke="#ffa596" stroke-width="2.6"/>
+ </g>
+ <!-- Far shoulder -->
+ <path fill="url(#novaartShade)" d="M171 166Q131 174 112 210L59 307H150L175 197Z"/>
+ <path fill="#ed677b" d="M157 172Q141 174 117 204C105 220 80 268 62 300L74 300L111 233L103 257Q120 212 160 185Z"/>
+ <path fill="#3e1939" d="M81 300L142 202L137 301Z"/>
+ <path fill="#ffad98" d="M135 184Q120 194 104 224L73 287L112 218Q125 194 135 184"/>
+ <!-- Neck and collar -->
+ <path fill="url(#novaartSkin)" d="M175 129L213 92C220 124 226 137 253 152L232 217L157 227L148 179Q175 163 177 151Z"/>
+ <path fill="url(#novaartShade)" d="M169 135L183 166L184 153Q209 133 205 113C208 122 209 144 225 149Q212 130 215 91Z"/>
+ <path fill="#43203b" d="M174 140L180 155Q198 148 204 117L197 109Z"/>
+ <path fill="#ffbd9d" d="M180 156L179 178L176 159Q172 169 164 173L191 173L211 149L183 167Z"/>
+ <path fill="#ad365b" d="M212 153Q205 165 178 181C196 179 202 175 212 153Z"/>
+ <path fill="#ff9392" d="M224 134L243 148L225 159Z"/>
+ <!-- Training top -->
+ <path fill="url(#novaartKit)" d="M143 177L164 165L152 197Q194 155 232 142L261 158Q210 172 213 225L249 305H118C116 285 106 272 109 249Q112 225 143 177Z"/>
+ <path fill="#ffd1cd" d="M143 177L164 165L155 187L160 171L145 181L119 217L131 193ZM151 201Q189 153 232 142L236 145Q206 149 151 201"/>
+ <path fill="#f82668" d="M143 180L160 171L151 201L132 219Z"/>
+ <path fill="#af154f" d="M212 162Q174 196 164 215L164 210L150 229Q159 204 212 162M108 263Q120 284 152 280L116 296Z"/>
+ <path fill="#40142f" d="M170 307L185 277L152 298Q182 255 180 226Q201 165 239 156L226 194L252 307Z"/>
+ <path fill="#ef3672" d="M154 307Q178 293 187 278L183 304Z"/>
+ <path fill="#181125" d="M249 149Q188 160 188 235Q186 274 220 304H254L218 179L260 158Z"/>
+ <path d="M177 298Q187 285 190 269M184 227Q185 182 220 160" fill="none" stroke="#ff97b4" stroke-width="2"/>
+ <path fill="#ffb1c9" d="M125 229L118 249L132 232L123 251L140 227L131 232L138 221Z"/>
+ <!-- Near arm -->
+ <path fill="url(#novaartArm)" d="M205 185Q213 154 241 152C276 151 284 183 287 205Q294 246 330 306H229Q203 257 199 228Q196 209 205 185Z"/>
+ <path fill="url(#novaartShade)" d="M204 188C198 220 213 235 227 256L218 229Q246 278 288 304H229Q186 231 204 188M258 157Q286 171 290 226Q292 247 322 292L291 278Q272 229 247 203Q265 218 270 235C267 213 252 175 258 157"/>
+ <path fill="#ff8c85" d="M206 191Q214 155 241 155Q265 153 271 181Q242 155 215 191L219 181Z"/>
+ <path fill="#ffbc9f" d="M214 183Q225 153 251 158Q229 161 214 183"/>
+ <path fill="#fd5484" d="M265 161Q278 165 287 205Q296 245 330 306H313Q291 261 278 206C274 185 273 173 265 161"/>
+ <path fill="#411f39" d="M277 204C278 228 294 273 313 303L266 304Q250 279 241 256L261 280Q242 251 237 226Q257 259 266 260L257 240L277 265Q283 262 277 204"/>
+ <path fill="#ff967a" d="M273 170Q284 179 289 208L306 259Q287 226 285 206Q282 186 273 170"/>
+ <!-- Face -->
+ <path fill="url(#novaartSkin)" d="M145 59Q133 70 131 85Q131 91 135 101C136 104 131 112 125 120Q124 124 129 124L135 125L135 131L139 133L138 136L142 140Q146 149 153 151Q170 151 188 135Q200 124 206 100L197 71Z"/>
+ <path fill="#ffcca9" d="M142 69Q129 77 132 91L135 98L137 94L150 90ZM137 102L125 121Q127 124 133 122L135 120L132 119ZM146 111L143 116L163 111L173 103L153 109ZM144 138L148 147L155 147L152 143Z"/>
+ <path d="M139 136Q143 137 144 141L150 148Q153 150 156 150" fill="none" stroke="#ffb396" stroke-width="1.5" stroke-linecap="round"/>
+ <path fill="#bf4b69" d="M134 98L141 95Q150 87 165 89L157 92L150 92L160 95L141 103L140 108L154 102L164 102L171 94L168 78L158 72L152 84L147 77L138 77L134 80L134 86L131 87L133 77L142 59L184 65L192 113L176 138L163 147L181 123L177 107L164 110L172 103L162 107L159 103L141 109L142 100Z"/>
+ <path fill="#943051" d="M126 123Q133 124 136 121L141 122L137 124L135 129L134 125Q125 125 126 123M139 137L144 140L151 135ZM153 151Q169 151 189 136L198 114L183 130Q171 145 153 151"/>
+ <path fill="#3d182d" d="M133 122Q140 118 140 122L137 121Z"/>
+ <path fill="#dc315d" d="M134 131Q136 128 139 129L146 129L151 127L148 131Q141 139 138 136V134L135 133Z"/>
+ <path fill="#4e1836" d="M134 131L147 129L151 127L147 131L141 131L136 133Z"/>
+ <path fill="#ffc1aa" d="M139 134L145 132L141 135Z"/>
+ <!-- Eye and brow -->
+ <path fill="#211327" d="M138 96Q155 78 167 90Q157 84 142 97Z"/>
+ <path fill="#fff1db" d="M142 105L155 100L150 105Z"/>
+ <path fill="#44203a" d="M143 105Q144 101 148 101Q151 105 147 106Z"/>
+ <path fill="#180f1e" d="M140 104L136 100L142 102Q151 96 159 97L165 94L160 99L158 99L160 101Q155 99 149 101L141 105Z"/>
+ <path fill="#823250" d="M143 100Q149 93 158 95L154 95Z"/>
+ <circle fill="#ffd6c5" cx="146.7" cy="102.4" r=".92"/>
+ <!-- Swept hair -->
+ <path fill="url(#novaartHair)" d="M132 91Q125 79 131 61C143 27 179 19 208 31Q224 37 231 55Q245 79 229 107L222 122L224 129Q213 118 203 117L198 91L186 107L178 90Q160 87 155 70L153 79Q135 68 132 91Z"/>
+ <path fill="#100f21" d="M228 51Q238 95 204 94L200 106L187 109L177 90L164 84L153 64Q184 75 218 53L184 78Q216 72 224 61Q218 73 204 84Q224 75 228 51"/>
+ <path fill="#602a51" d="M134 62Q162 17 205 32Q182 31 156 53L169 39ZM154 61Q172 44 211 36Q188 46 171 58L177 51ZM191 58L223 43Q213 54 191 58M212 82Q230 70 228 52Q236 72 212 82"/>
+ <path fill="#a74465" d="M141 46Q174 12 213 34Q177 18 141 46"/>
+ <path fill="#ffd1bc" d="M128 73Q130 47 163 31Q133 49 128 73"/>
+ <path fill="none" stroke="#a04568" stroke-linecap="round" stroke-width="1.1" d="M143 63Q164 38 193 33M175 53L199 42M183 62L212 47M230 74Q226 87 213 91"/>
+ <path fill="none" stroke="#211327" stroke-width="1.8" stroke-linecap="round" d="M141 74Q118 69 116 98M211 108Q218 124 238 135M202 65Q159 70 165 93M155 72Q148 86 158 95"/>
+ <!-- Ear and wireless earbud -->
+ <path fill="#f18382" d="M186 105Q189 94 199 94C210 94 206 106 199 116C195 122 187 119 187 115Z"/>
+ <path fill="#903257" d="M189 106Q194 94 201 99Q204 103 199 108L195 109L195 113L190 114L193 106L198 101Z"/>
+ <circle fill="#ffcec0" cx="193" cy="117" r="1.6"/>
+ <path fill="#fdf3ef" d="M187 104Q192 101 196 105L186 121Q181 122 182 117Z"/>
+ <circle fill="#d0abd2" cx="191" cy="107" r="4.4"/>
+ <circle fill="#fff8ee" cx="191.7" cy="105.9" r="3.4"/>
+ <path d="M193 105L191 107" stroke="#5d3f62" stroke-width="1.55" stroke-linecap="round"/>
+ <path d="M280 290L350 247M299 291L350 259" fill="none" stroke="#ff6495" stroke-width=".9"/>
+</svg>
+</template>
+<script>/* Side-by-side exercise diagrams. Coordinates are local, in the handbook's 170-unit view. */
+(function(){
+  'use strict';
+  const poses={
+    kickback:{
+      labels:['扶稳，双脚站立','直腿小幅后伸'],
+      equipment:[[[124,39],[124,118]],[[113,118],[136,118]],[[124,52],[140,52]]],
+      arrows:[[[58,83],[40,77]]],
+      poses:[
+        {head:[90,20],trunk:[[87,35],[81,70]],arms:[[[87,37],[104,51],[123,45]]],legs:[[[84,70],[87,93],[86,115],[96,116]],[[78,70],[77,93],[75,115],[84,116]]]},
+        {head:[90,20],trunk:[[87,35],[81,70]],arms:[[[87,37],[104,51],[123,45]]],legs:[[[84,70],[87,93],[86,115],[96,116]],[[78,70],[66,89],[54,107],[63,111]]]}
+      ]
+    },
+    row:{
+      labels:["坐稳伸臂","肘贴身向后拉"],
+      equipment:[[[49,92],[89,92]],[[69,94],[69,116]],[[146,116],[146,45]],[[91,113],[113,113]],[[90,89],[86,76]]],
+      pads:[[[54,92],[83,92]],[[86,66],[86,77]]],
+      poses:[
+        {"head":[74,30],"trunk":[[75,45],[69,86]],"arms":[[[76,50],[103,57],[126,58]]],"legs":[[[69,85],[99,87],[108,109],[116,111]]],"gear":[[[146,58],[127,58]],[[127,54],[127,63]]],"grips":[[[126,53],[126,62]]]},
+        {"head":[74,30],"trunk":[[75,45],[69,86]],"arms":[[[76,50],[56,66],[83,64]]],"legs":[[[69,85],[99,87],[108,109],[116,111]]],"gear":[[[146,58],[85,62]],[[85,58],[85,67]]],"grips":[[[84,59],[84,67]]]}
+      ],
+      arrows:[[[122,43],[88,43]]]
+    },
+    latpulldown:{
+      labels:["握杆坐稳","下拉至上胸"],
+      equipment:[[[58,117],[58,12],[113,12],[113,117]],[[72,96],[98,96]],[[79,97],[79,117]],[[91,97],[91,117]]],
+      pads:[[[60,98],[77,98]],[[93,98],[110,98]]],
+      poses:[
+        {"head":[85,43],"trunk":[[85,61],[85,91]],"front":true,"arms":[[[74,61],[60,43],[48,25]],[[96,61],[110,43],[122,25]]],"legs":[[[79,91],[66,103],[65,115],[59,116]],[[91,91],[104,103],[105,115],[111,116]]],"gear":[[[85,12],[85,25]]],"grips":[[[43,28],[48,25],[122,25],[127,28]]]},
+        {"head":[85,43],"trunk":[[85,61],[85,91]],"front":true,"arms":[[[74,61],[56,81],[48,64]],[[96,61],[114,81],[122,64]]],"legs":[[[79,91],[66,103],[65,115],[59,116]],[[91,91],[104,103],[105,115],[111,116]]],"gear":[[[85,12],[85,64]]],"grips":[[[43,68],[48,64],[122,64],[127,68]]]}
+      ],
+      arrows:[[[143,47],[143,74]]]
+    },
+    seatedpulldown:{
+      labels:["握稳双柄","向下带肘"],
+      equipment:[[[43,117],[126,117]],[[67,117],[67,15],[103,15],[103,117]],[[85,92],[85,116]]],
+      pads:[[[60,98],[77,98]],[[93,98],[110,98]]],
+      poses:[
+        {"head":[85,43],"trunk":[[85,61],[85,91]],"front":true,"arms":[[[74,61],[66,39],[60,18]],[[96,61],[104,39],[110,18]]],"legs":[[[79,91],[66,103],[65,115],[59,116]],[[91,91],[104,103],[105,115],[111,116]]],"gear":[[[67,15],[51,12],[60,18]],[[103,15],[119,12],[110,18]]],"grips":[[[54,18],[65,18]],[[105,18],[116,18]]]},
+        {"head":[85,43],"trunk":[[85,61],[85,91]],"front":true,"arms":[[[74,61],[63,82],[59,60]],[[96,61],[107,82],[111,60]]],"legs":[[[79,91],[66,103],[65,115],[59,116]],[[91,91],[104,103],[105,115],[111,116]]],"gear":[[[67,15],[46,31],[59,60]],[[103,15],[124,31],[111,60]]],"grips":[[[53,60],[64,60]],[[106,60],[117,60]]]}
+      ],
+      arrows:[[[143,47],[143,74]]],
+      pivots:[[67,15],[103,15]]
+    },
+    chestpress:{
+      labels:["背贴垫，握稳","向前推开"],
+      equipment:[[[20,116],[139,116]],[[29,116],[29,29],[48,29],[48,116]],[[30,42],[53,50],[55,87],[70,92]],[[67,116],[67,90],[95,90]],[[67,104],[96,104],[110,96],[110,116]],[[46,97],[81,97],[110,96]],[[33,68],[44,68]],[[33,75],[44,75]],[[33,82],[44,82]],[[33,89],[44,89]],[[33,96],[44,96]]],
+      pads:[[[56,44],[58,83]],[[60,91],[93,91]]],
+      pivots:[[110,96]],
+      poses:[
+        {"head":[69,29],"trunk":[[67,44],[69,85]],"arms":[[[68,49],[54,67],[79,54]]],"legs":[[[69,85],[99,87],[101,111],[117,115]]],"gear":[[[110,96],[94,75],[79,49]],[[110,96],[98,79],[83,53]]],"grips":[[[77,45],[79,54]],[[83,49],[83,59]]]},
+        {"head":[69,29],"trunk":[[67,44],[69,85]],"arms":[[[68,49],[93,53],[117,47]]],"legs":[[[69,85],[99,87],[101,111],[117,115]]],"gear":[[[110,96],[111,67],[112,43]],[[110,96],[116,71],[117,47]]],"grips":[[[112,39],[112,48]],[[117,43],[117,53]]]}
+      ],
+      arrows:[[[90,34],[122,30]]]
+    },
+    legcurl:{
+      labels:["膝对准转轴","脚跟向下后方"],
+      equipment:[[[47,42],[50,92],[102,92]],[[72,93],[72,116]],[[101,84],[140,84]],[[140,84],[140,117]]],
+      pads:[[[49,46],[53,82]],[[56,93],[89,93]],[[89,77],[103,77]]],
+      poses:[
+        {"head":[69,29],"trunk":[[65,44],[68,86]],"arms":[[[66,50],[67,72],[90,79]]],"legs":[[[68,85],[102,84],[132,92],[140,85]]],"gear":[[[102,84],[128,94]]],"rollers":[[128,96]]},
+        {"head":[69,29],"trunk":[[65,44],[68,86]],"arms":[[[66,50],[67,72],[90,79]]],"legs":[[[68,85],[102,84],[100,111],[111,113]]],"gear":[[[102,84],[95,107]]],"rollers":[[94,109]]}
+      ],
+      arrows:[[[125,89],[121,107]]],
+      pivots:[[102,84]]
+    },
+    hipabduction:{
+      labels:["垫在腿外侧","向两侧推开"],
+      equipment:[[[29,118],[141,118]],[[85,76],[85,117]],[[68,72],[68,32],[102,32],[102,72]],[[55,61],[55,72],[115,72],[115,61]]],
+      pads:[[[72,35],[72,65]],[[98,35],[98,65]],[[66,75],[104,75]]],
+      poses:[
+        {"head":[85,20],"trunk":[[85,36],[85,66]],"front":true,"arms":[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],"legs":[[[77,66],[70,87],[70,110],[62,113]],[[93,66],[100,87],[100,110],[108,113]]],"gear":[[[85,107],[63,91],[63,82]],[[85,107],[107,91],[107,82]],[[59,116],[72,116]],[[98,116],[111,116]]],"thighPads":[[[66,76],[63,85]],[[104,76],[107,85]]],"rollers":[[63,84],[107,84]]},
+        {"head":[85,20],"trunk":[[85,36],[85,66]],"front":true,"arms":[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],"legs":[[[77,66],[49,80],[46,108],[37,111]],[[93,66],[121,80],[124,108],[133,111]]],"gear":[[[85,107],[40,88],[45,74]],[[85,107],[130,88],[125,74]],[[34,114],[49,114]],[[121,114],[136,114]]],"thighPads":[[[52,70],[43,75]],[[118,70],[127,75]]],"rollers":[[44,74],[126,74]]}
+      ],
+      arrows:[[[74,96],[55,96]],[[96,96],[115,96]]]
+    },
+    hipadduction:{
+      labels:["垫在腿内侧","向中间夹拢"],
+      equipment:[[[29,118],[141,118]],[[85,76],[85,117]],[[68,72],[68,32],[102,32],[102,72]],[[55,61],[55,72],[115,72],[115,61]]],
+      pads:[[[72,35],[72,65]],[[98,35],[98,65]],[[66,75],[104,75]]],
+      poses:[
+        {"head":[85,20],"trunk":[[85,36],[85,66]],"front":true,"arms":[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],"legs":[[[77,66],[49,80],[46,108],[37,111]],[[93,66],[121,80],[124,108],[133,111]]],"gear":[[[85,107],[56,90],[56,85]],[[85,107],[114,90],[114,85]],[[34,114],[49,114]],[[121,114],[136,114]]],"thighPads":[[[64,81],[55,86]],[[106,81],[115,86]]],"rollers":[[56,85],[114,85]]},
+        {"head":[85,20],"trunk":[[85,36],[85,66]],"front":true,"arms":[[[74,37],[61,47],[56,61]],[[96,37],[109,47],[114,61]]],"legs":[[[77,66],[70,87],[70,110],[62,113]],[[93,66],[100,87],[100,110],[108,113]]],"gear":[[[85,107],[77,94],[77,86]],[[85,107],[93,94],[93,86]],[[59,116],[72,116]],[[98,116],[111,116]]],"thighPads":[[[79,80],[77,88]],[[91,80],[93,88]]],"rollers":[[77,87],[93,87]]}
+      ],
+      arrows:[[[43,96],[62,96]],[[127,96],[108,96]]]
+    },
+    rearfly:{
+      labels:["反坐胸贴垫","向两侧打开"],
+      equipment:[[[25,118],[145,118]],[[36,118],[36,37],[134,37],[134,118]],[[85,46],[85,118]]],
+      pads:[[[85,47],[85,84]],[[69,92],[101,92]]],
+      poses:[
+        {"head":[85,39],"trunk":[[85,54],[85,88]],"front":true,"arms":[[[74,56],[70,62],[80,57]],[[96,56],[100,62],[90,57]]],"legs":[[[79,87],[69,100],[66,114],[59,116]],[[91,87],[101,100],[104,114],[111,116]]],"gear":[[[41,37],[80,48],[80,61]],[[129,37],[90,48],[90,61]]],"grips":[[[80,49],[80,61]],[[90,49],[90,61]]]},
+        {"head":[85,39],"trunk":[[85,54],[85,88]],"front":true,"arms":[[[74,56],[54,59],[36,54]],[[96,56],[116,59],[134,54]]],"legs":[[[79,87],[69,100],[66,114],[59,116]],[[91,87],[101,100],[104,114],[111,116]]],"gear":[[[41,37],[36,48],[36,61]],[[129,37],[134,48],[134,61]]],"grips":[[[36,49],[36,61]],[[134,49],[134,61]]]}
+      ],
+      arrows:[[[72,24],[46,24]],[[98,24],[124,24]]]
+    },
+    bicep:{
+      labels:["上臂贴垫","屈肘弯举"],
+      equipment:[[[26,118],[147,118]],[[53,94],[53,117]],[[92,80],[92,117]],[[92,85],[121,85],[132,115]]],
+      pads:[[[45,94],[76,94]],[[75,53],[95,76]]],
+      pivots:[[94,78]],
+      poses:[
+        {"head":[65,31],"trunk":[[63,46],[60,88]],"arms":[[[65,49],[92,69],[109,86]]],"legs":[[[60,88],[80,87],[83,112],[96,116]]],"gear":[[[94,78],[109,86]]],"grips":[[[107,83],[111,89]]]},
+        {"head":[65,31],"trunk":[[63,46],[60,88]],"arms":[[[65,49],[92,69],[104,43]]],"legs":[[[60,88],[80,87],[83,112],[96,116]]],"gear":[[[94,78],[104,43]]],"grips":[[[101,45],[106,41]]]}
+      ],
+      arrows:[[[128,73],[121,38]]]
+    },
+    chestfly:{
+      labels:["坐稳微屈肘","向胸前合拢"],
+      equipment:[[[25,118],[145,118]],[[36,118],[36,37],[134,37],[134,118]],[[85,46],[85,118]]],
+      pads:[[[85,49],[85,84]],[[69,92],[101,92]]],
+      poses:[
+        {"head":[85,39],"trunk":[[85,54],[85,88]],"front":true,"arms":[[[74,56],[54,59],[36,54]],[[96,56],[116,59],[134,54]]],"legs":[[[79,87],[69,100],[66,114],[59,116]],[[91,87],[101,100],[104,114],[111,116]]],"gear":[[[41,37],[36,48],[36,61]],[[129,37],[134,48],[134,61]]],"grips":[[[36,49],[36,61]],[[134,49],[134,61]]]},
+        {"head":[85,39],"trunk":[[85,54],[85,88]],"front":true,"arms":[[[74,56],[70,62],[80,57]],[[96,56],[100,62],[90,57]]],"legs":[[[79,87],[69,100],[66,114],[59,116]],[[91,87],[101,100],[104,114],[111,116]]],"gear":[[[41,37],[80,48],[80,61]],[[129,37],[90,48],[90,61]]],"grips":[[[80,49],[80,61]],[[90,49],[90,61]]]}
+      ],
+      arrows:[[[48,24],[71,24]],[[122,24],[99,24]]]
+    },
+    wallpushup:{
+      labels:["双手撑墙","屈肘靠近墙面"],
+      equipment:[[[129,22],[129,117]],[[129,34],[140,26]],[[129,53],[140,45]],[[129,72],[140,64]],[[129,91],[140,83]],[[129,110],[140,102]]],
+      poses:[
+        {"head":[76,30],"trunk":[[70,44],[60,76]],"arms":[[[70,47],[96,52],[125,53]]],"legs":[[[60,75],[53,95],[48,115],[61,116]]]},
+        {"head":[107,36],"trunk":[[97,52],[75,81]],"arms":[[[95,53],[105,70],[125,53]]],"legs":[[[75,80],[61,98],[48,115],[61,116]]]}
+      ],
+      arrows:[[[74,16],[98,20]]]
+    },
+    bridge:{
+      labels:["屈膝脚踩稳","肩髋膝成直线"],
+      mat:true,
+      arrows:[[[85,51],[85,28]]],
+      poses:[
+        {"head":[36,89],"face":"up","trunk":[[52,91],[94,92]],"arms":[[[52,93],[74,96],[96,96]]],"legs":[[[94,92],[114,61],[134,95],[146,96]]]},
+        {"head":[36,89],"face":"up","trunk":[[52,91],[89,75]],"arms":[[[52,93],[74,96],[96,96]]],"legs":[[[89,75],[127,58],[134,95],[146,96]]]}
+      ]
+    },
+    deadbug:{
+      labels:["仰卧屈髋屈膝","对侧手脚伸展"],
+      mat:true,
+      arrows:[[[44,45],[24,56]],[[127,61],[145,77]]],
+      poses:[
+        {"head":[41,89],"face":"up","trunk":[[57,91],[93,91]],"arms":[[[54,88],[54,69],[54,48]],[[60,88],[60,69],[60,48]]],"legs":[[[90,91],[90,59],[118,59],[122,53]],[[96,91],[96,64],[124,64],[128,58]]]},
+        {"head":[41,89],"face":"up","trunk":[[57,91],[93,91]],"arms":[[[56,87],[39,75],[23,64]],[[60,88],[60,69],[60,48]]],"legs":[[[90,91],[90,59],[118,59],[122,53]],[[96,91],[126,88],[153,84],[159,78]]]}
+      ]
+    },
+    plank:{
+      labels:["膝撑 · 肘在肩下","脚尖撑 · 身体平直"],
+      mat:true,
+      line:[[48,48],[150,65]],
+      poses:[
+        {"head":[35,59],"face":"down","trunk":[[49,67],[85,82]],"arms":[[[49,67],[49,96],[22,96],[16,96]]],"legs":[[[85,82],[114,95],[142,94],[150,96]]]},
+        {"head":[34,63],"face":"down","trunk":[[49,67],[85,74]],"arms":[[[49,67],[49,96],[22,96],[16,96]]],"legs":[[[85,74],[116,80],[146,86],[141,96],[137,96]]]}
+      ]
+    },
+    abmachine:{
+      labels:["软垫贴胸","收腹带垫下压"],
+      equipment:[[[26,116],[139,116]],[[45,44],[45,116]],[[45,51],[54,51],[58,87]],[[45,95],[94,95]],[[70,95],[70,116]],[[102,114],[125,114]]],
+      pads:[[[54,48],[57,83]],[[58,92],[94,92]]],
+      pivots:[[45,80]],
+      poses:[
+        {"head":[70,29],"trunk":[[67,44],[68,85]],"arms":[[[65,49],[57,68],[76,79]]],"legs":[[[68,85],[101,88],[102,111],[117,114]]],"gear":[[[45,80],[56,66],[78,55]]],"chestRoller":[78,55]},
+        {"head":[89,46],"trunk":[[83,58],[68,85]],"arms":[[[80,59],[72,76],[94,84]]],"legs":[[[68,85],[101,88],[102,111],[117,114]]],"gear":[[[45,80],[61,79],[89,72]]],"chestRoller":[89,72]}
+      ],
+      arrows:[[[110,45],[115,74]]]
+    }
+  };
+  const names={row:'坐姿划船',latpulldown:'高拉背',seatedpulldown:'坐姿下拉',chestpress:'胸部推举',legcurl:'坐姿曲腿',hipabduction:'髋外展',hipadduction:'髋内收',rearfly:'反向飞鸟',bicep:'二头肌弯举',chestfly:'坐式夹胸',wallpushup:'靠墙俯卧撑',bridge:'臀桥',deadbug:'死虫式',plank:'平板支撑',abmachine:'腹肌训练器',kickback:'扶稳站姿后伸髋'};
+  function draw(canvas,id){
+    if(!canvas||!Object.hasOwn(poses,id))return false;
+    const data=poses[id];
+    canvas.width=720;canvas.height=246;
+    if(canvas.style){canvas.style.width='100%';canvas.style.height='auto';canvas.style.display='block';}
+    const desc=names[id]+'，'+data.labels.join(id==='plank'?'，或':'，再');
+    canvas.setAttribute?.('aria-label',desc);
+    canvas.setAttribute?.('role','img');
+    const c=canvas.getContext('2d');
+    if(!c)return false;
+    const bg='#22212a',steel='#68667f',pad='#928aa8',hand='#fae3e4',hair='#b89bb8',shirt='#ff5387',tight='#bcadf3',shoe='#f8f5ff',white='#fff2f9';
+    c.fillStyle=bg;c.fillRect(0,0,720,246);
+    c.lineJoin=c.lineCap='round';
+    function stroke(path,color,width){
+      c.beginPath();c.moveTo(...path[0]);
+      for(let j=1;j<path.length;j++)c.lineTo(...path[j]);
+      c.strokeStyle=color;c.lineWidth=width;c.stroke();
+    }
+    function disk(x,y,r,color){
+      c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+    }
+    function poly(path,color){
+      c.fillStyle=color;c.beginPath();c.moveTo(...path[0]);
+      for(let i=1;i<path.length;i++)c.lineTo(...path[i]);
+      c.closePath();c.fill();
+    }
+    function arrow([a,b]){
+      const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      const corner=t=>[b[0]-6*Math.cos(angle+t),b[1]-6*Math.sin(angle+t)];
+      for(const [width,color] of [[4.9,bg],[2.65,shirt]]){
+        stroke([a,b],color,width);
+        stroke([corner(.64),b,corner(-.64)],color,width);
+      }
+    }
+    function torso(p){
+      const [top,bottom]=p.trunk,angle=Math.atan2(bottom[1]-top[1],bottom[0]-top[0])-Math.PI/2;
+      const n=Math.hypot(bottom[1]-top[1],bottom[0]-top[0]);
+      const w=p.front?11:6.7,mid=p.front?7:5.2;
+      c.save();c.translate(...top);c.rotate(angle);
+      stroke([[0,0],[0,n]],hand,mid*1.9);
+      poly([[-w,-1],[w,-1],[mid,.67*n],[-mid,.67*n]],shirt);
+      stroke([[-w*.68,-.25],[w*.68,-.25]],shirt,w*.61);
+      poly([[-mid,.74*n],[mid,.74*n],[w*.95,n],[-w*.95,n]],tight);
+      stroke([[-w*.55,n],[w*.55,n]],tight,w*.86);
+      c.restore();
+    }
+    function face(p){
+      const [x,y]=p.head;
+      c.save();c.translate(x,y);
+      if(p.face==='up')c.rotate(-Math.PI/2);
+      if(p.face==='down')c.rotate(Math.PI/2);
+      if(!p.face)disk(p.front?0:-6,-7,4,hair);
+      disk(0,0,8.2,hair);
+      if(id!=='rearfly'){
+        if(p.front){
+          disk(0,1.6,6.3,hand);
+          poly([[-6,-3],[5,-5],[1,-1],[-6,.2]],hair);
+        }else{
+          disk(2,1.5,6.4,hand);disk(7.5,1.2,1.8,hand);
+          poly([[-6,-4],[4,-6],[7,-3],[1,-2],[-2,3],[-6,4]],hair);
+        }
+      }
+      c.restore();
+    }
+    function body(p){
+      stroke([p.head,p.trunk[0]],hand,5.2);
+      if(id==='deadbug')stroke(p.arms[1],'#b49bab',4.2);
+      torso(p);
+      p.legs.forEach((leg,k)=>{
+        const ink=id==='deadbug'&&k===0?'#8177a4':tight;
+        stroke(leg.slice(0,2),ink,8.2);
+        stroke(leg.slice(1,3),ink,5.9);
+        stroke(leg.slice(2),shoe,4.9);
+      });
+      face(p);
+      p.grips?.forEach(path=>stroke(path,'#ab9cc5',3.5));
+      p.arms.forEach((arm,k)=>{
+        if(id==='deadbug'&&k===1)return;
+        const near=id==='rearfly'&&p===data.poses[0]?'#e4bbc9':hand;
+        stroke(arm,bg,6.3);stroke(arm,near,5.2);
+        disk(...arm.at(-1),2.9,near);
+      });
+    }
+    stroke([[360,24],[360,222]],'#423d4f',2);
+    data.poses.forEach((p,i)=>{
+      c.save();
+      const scale=data.mat?2.0:1.54;
+      c.translate(180+360*i-85*scale,data.mat?-24:5);
+      c.scale(scale,scale);
+      if(data.mat)stroke([[10,100],[160,100]],steel,2.4);
+      else stroke([[18,120],[152,120]],'#4c475d',1.5);
+      data.equipment?.forEach(path=>stroke(path,steel,2.8));
+      data.pads?.forEach(path=>stroke(path,pad,7));
+      p.gear?.forEach(path=>stroke(path,'#9991b1',1.9));
+      p.rollers?.forEach(([x,y])=>disk(x,y,5,pad));
+      p.thighPads?.forEach(path=>stroke(path,'#ff87ad',7.4));
+      body(p);
+      data.pivots?.forEach(([x,y])=>{disk(x,y,4,steel);disk(x,y,1.8,white);});
+      if(p.chestRoller){
+        const [x,y]=p.chestRoller;
+        stroke([[x,y],[x+10,y-4]],steel,14);
+        stroke([[x,y],[x+10,y-4]],'#f480a6',11);
+        disk(x+10,y-4,5,'#ff9dbb');disk(x+10,y-4,2,steel);
+      }
+      if(i){
+        data.arrows?.forEach(arrow);
+        if(data.line){c.setLineDash([4,4]);stroke(data.line,shirt,1.8);}
+      }
+      c.restore();
+      c.textAlign='center';c.textBaseline='middle';
+      c.font='600 24px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+      c.fillStyle=i?'#ff92b6':'#d8d4e4';
+      c.fillText(data.labels[i],i*360+180,217,336);
+    });
+    return true;
+  }
+  window.NovaMoves=Object.freeze({draw});
+})();
+</script>
+<script>/* Inline anterior and posterior muscle chart. Values represent weighted sets. */
+(() => {
+  'use strict';
+  const names = Object.freeze({
+    chest:'胸大肌', delts:'三角肌前束', sidedelt:'三角肌中束', reardelt:'三角肌后束',
+    serratus:'前锯肌', uppertraps:'斜方肌上束', traps:'中下斜方肌与菱形肌',
+    lats:'背阔肌', lowerback:'竖脊肌（下背）',
+    biceps:'肱二头肌', triceps:'肱三头肌', forearms:'前臂肌群',
+    abs:'腹直肌', obliques:'腹斜肌', hipflexors:'屈髋肌群',
+    abductor:'髋外展肌群（臀侧）', glutes:'臀大肌', adductor:'髋内收肌群（大腿内侧）',
+    quads:'股四头肌', hamstrings:'腘绳肌（大腿后侧）', calves:'腓肠肌（小腿后侧）'
+  });
+  const stops=[[0,[85,79,102]],[.5,[116,71,105]],[2,[167,64,105]],
+    [5,[225,65,114]],[8,[255,83,135]],[14,[255,127,166]],[22,[255,165,188]]];
+  function shade(value) {
+    const x=Number.isFinite(value)?Math.max(0,value):0;
+    const i=stops.findIndex(([n])=>n>=x);
+    let rgb;
+    if(i<0)rgb=stops.at(-1)[1].map((c,k)=>c+[0,39,35][k]*(1-Math.exp(-(x-22)/19)));
+    else if(!i)rgb=stops[0][1];
+    else{
+      const [lo,a]=stops[i-1],[hi,b]=stops[i];
+      rgb=a.map((c,k)=>c+(b[k]-c)*(x-lo)/(hi-lo));
+    }
+    return '#'+rgb.map(c=>Math.round(c).toString(16).padStart(2,'0')).join('');
+  }
+
+  // All paths use the left half of one 220-unit artboard, mirrored at x=110.
+  const form='M110 32 Q90 29 90 45 Q86 44 88 52 L92 58 L98 64 L98 78 Q97 84 71 89 Q47 89 46 114 L43 144 Q42 157 40 171 C29 192 29 206 23 231 L19 242 L10 255 Q6 262 13 279 Q15 284 19 279 L25 265 L27 256 Q28 263 32 261 Q34 260 30 244 L34 233 C43 211 51 210 55 183 L61 169 L67 145 Q82 179 73 198 C66 218 54 235 55 266 Q56 300 72 343 L74 359 Q70 378 72 390 L79 426 L82 453 L80 464 L73 475 Q66 484 71 488 Q75 490 92 488 Q100 487 98 476 L95 456 Q96 435 102 410 Q108 387 102 371 L102 345 Q108 322 109 284 L110 269';
+  const edge={
+    front:'M99 75 Q102 88 108 94 M75 96 Q90 93 105 99 M21 244 L24 250 L22 262 M12 262 L15 273 M17 262 L19 269 M75 354 Q85 348 98 352 L96 361 Q92 372 85 368 Q79 367 75 354 M82 451 Q89 430 82 394 Q79 384 84 374 M79 467 L93 469 M74 481 L77 486 M81 480 L83 486 M88 478 L90 486',
+    back:'M98 67 L104 80 M25 244 L25 252 M13 262 L14 271 M17 263 L18 274 M78 349 Q83 360 97 366 M98 348 Q93 361 82 366 M91 425 L89 453 M81 463 Q87 471 95 465 M77 480 Q88 474 96 479'
+  };
+  const forearms='M41 175 Q43 183 51 182 Q51 194 44 204 Q34 219 30 236 L24 235 Q32 189 41 175Z M54 180 C54 203 44 209 36 221 Q44 203 49 195Z';
+  const sidedelt='M70 90 Q50 91 48 111 L46 130 L52 123 Q52 101 70 90Z';
+  const paths={
+    front:{
+      sidedelt,
+      delts:'M73 90 Q53 101 53 124 Q61 123 66 134 Q66 118 83 100Z',
+      chest:'M109 105 Q98 99 84 101 Q71 112 67 132 C74 143 94 151 104 143 Q109 138 109 130Z',
+      biceps:'M51 126 Q63 125 65 140 C64 151 58 167 52 174 Q42 166 46 143Z M45 136 Q41 154 45 168 L49 177 L42 172Z',
+      forearms,
+      serratus:'M67 135 L87 145 L86 155 L72 148Z M72 151 L86 158 L86 166 L75 159Z M76 163 L86 169 L85 177 L77 172Z',
+      abs:'M109 143 Q100 150 89 146 L88 165 L109 163Z M109 166 L88 168 L88 184 L109 182Z M109 185 L88 187 Q89 200 92 203 L109 202Z M109 205 L92 206 Q96 223 109 239Z',
+      obliques:'M78 175 L86 180 Q86 200 98 222 Q88 215 71 209 Q78 194 78 175Z',
+      hipflexors:'M70 212 C84 218 100 225 107 245 L108 260 Q90 236 63 229Z',
+      quads:'M62 232 Q70 236 75 261 Q73 296 83 337 Q83 344 79 348 L72 337 C51 283 55 253 62 232Z M66 232 Q76 235 83 240 Q94 263 88 304 L86 333 Q79 311 78 276 Q78 247 66 232Z M91 297 Q96 312 102 311 L100 340 Q98 351 91 347 Q85 341 91 297Z',
+      adductor:'M86 242 Q99 249 108 267 Q108 289 103 308 Q92 302 93 280 Q94 262 86 242Z'
+    },
+    back:{
+      uppertraps:'M100 76 L109 86 L109 105 Q96 97 77 89 Q98 86 100 76Z',
+      reardelt:'M73 90 Q55 100 53 124 Q61 123 66 134 Q69 118 86 112 Q82 99 73 90Z',
+      sidedelt,
+      traps:'M78 92 Q97 99 109 108 L109 160 Q95 144 91 129 L87 111Z M69 133 Q73 120 86 115 L90 130 L78 139Z',
+      lats:'M68 136 L78 141 L91 133 Q96 148 106 162 Q96 177 92 199 L76 192 Q82 169 68 136Z M76 195 L92 202 L89 214 L71 208Z',
+      lowerback:'M109 162 Q99 177 94 201 L91 214 L109 230Z',
+      triceps:'M52 126 Q62 125 66 140 Q62 162 54 177 Q51 160 47 150Z M47 129 Q44 145 47 157 L51 181 L42 174Z',
+      forearms,
+      abductor:'M71 211 Q88 215 98 225 Q77 226 58 251 Q60 232 71 211Z',
+      glutes:'M100 227 Q109 228 109 242 L109 261 C102 280 66 277 57 260 Q68 233 100 227Z',
+      hamstrings:'M57 264 Q66 274 79 275 Q72 305 85 340 L80 346 C71 337 58 291 57 264Z M82 276 Q100 277 108 267 Q110 295 97 340 L95 346 Q74 307 82 276Z',
+      calves:'M75 372 Q83 368 86 386 L87 413 Q82 420 77 406 Q70 389 75 372Z M89 373 Q97 363 101 382 Q106 397 95 423 Q89 418 90 408Z'
+    }
+  };
+  const cuts={
+    front:'M70 126 Q86 140 101 137 M54 132 Q47 147 51 160 M39 190 L28 228 M93 174 L100 174 M93 192 L100 192 M96 211 L101 220 M95 256 Q103 273 101 288 M62 252 Q60 279 72 316 M82 250 Q89 267 83 302 M75 381 Q75 397 83 417 M99 379 Q104 389 95 422',
+    back:'M60 110 Q62 103 73 97 M54 131 L59 141 M38 191 L28 229 M90 108 L103 127 M75 145 Q81 161 94 172 M86 144 L97 158 M104 182 Q101 199 102 211 M67 250 Q80 263 98 257 M66 278 Q74 322 80 332 M88 287 Q86 305 95 322 M78 380 Q75 393 80 401 M97 379 Q102 392 96 404'
+  };
+  const frontHead=`
+    <path fill="#585366" stroke="#888298" stroke-width="1.2" d="M90 43 Q89 21 110 22 Q131 21 130 43 L129 54 Q128 65 114 72 Q110 74 106 72 Q93 65 91 54Z"/>
+    <path fill="#302c40" stroke="#706782" stroke-width="1.5" d="M89 49 C83 24 96 17 107 18 C120 14 137 23 131 50 L126 38 Q113 37 104 27 Q103 35 94 38Z"/>
+    <path d="M94 32 Q97 25 102 24 M108 23 Q116 30 126 33 M113 21 Q124 22 129 31" stroke="#605b74" fill="none" stroke-width="1.3"/>
+    <path fill="none" stroke="#b4a8c8" opacity=".65" stroke-width="1.3" d="M95 46 L99 45 L104 47 M115 47 L121 45 L125 46 M109 51 L108 57 L111 58 M106 64 Q110 65 114 64"/>
+    <path fill="none" stroke="#322d42" stroke-width="1.6" d="M96 49 Q100 52 104 50 M116 50 Q120 52 124 49"/>`;
+  const backHead=`
+    <path fill="#353043" stroke="#716885" stroke-width="1.6" d="M90 51 C82 30 96 17 109 18 C127 16 139 29 130 51 L125 61 L121 71 L110 66 L100 71 L96 61Z"/>
+    <path d="M100 22 Q88 44 99 56 M105 22 Q95 45 105 62 M109 21 Q104 46 110 56 M114 21 Q120 43 113 60 M119 22 Q129 39 119 63 M125 27 Q132 42 126 50" fill="none" stroke="#59516e" stroke-width="1.7"/>`;
+  const topknot=`
+    <path d="M98 23 C91 14 95 4 105 5 C110 1 121 4 124 10 Q128 16 122 23Z" fill="#393247" stroke="#736986" stroke-width="1.5"/>
+    <path d="M99 13 C108 2 117 6 121 13 M105 15 Q111 10 115 14" stroke="#5f5575" stroke-width="1.4" fill="none"/>
+    <path d="M99 19 Q110 13 121 19" stroke="#ff5387" stroke-width="2.5" fill="none"/>`;
+  const pair=fn=>['','translate(220 0) scale(-1 1)'].map(t=>`<g transform="${t}">${fn}</g>`).join('');
+  function figure(side,token) {
+    const label=side==='front'?'正面':'背面';
+    const regions=Object.entries(paths[side]);
+    return `<div style="min-width:0;text-align:center">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-label="${label}肌群" viewBox="0 0 220 498" role="group" style="display:block;width:100%;height:auto;max-height:410px;margin:auto;overflow:visible">
+      <defs>
+        <linearGradient id="${token}shade" x1="0" x2="1" y1="0" y2=".15">
+          <stop stop-color="#140f24" stop-opacity=".23"/><stop offset=".35" stop-color="#fff0ff" stop-opacity=".13"/>
+          <stop offset=".64" stop-color="#eddcff" stop-opacity=".04"/><stop offset="1" stop-color="#23172c" stop-opacity=".14"/>
+        </linearGradient>
+        <linearGradient id="${token}base" x1="0" x2="1" y1="0" y2=".15">
+          <stop stop-color="#514a5c"/><stop offset=".35" stop-color="#393444"/><stop offset=".7" stop-color="#443e52"/><stop offset="1" stop-color="#282434"/>
+        </linearGradient>
+      </defs>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <g pointer-events="none" aria-hidden="true">
+        <ellipse cx="110" cy="487" rx="62" ry="7" fill="#b9acd8" opacity=".06"/>
+        ${pair(`<path d="${form}" fill="url(#${token}base)" stroke="#83788f" stroke-width="1.35"/>
+        <path d="${edge[side]}" fill="none" stroke="#8b829e" opacity=".67" stroke-width="1.15"/>`)}
+        ${topknot}${side==='front'?frontHead:backHead}
+        </g>
+        <g aria-hidden="true" fill="none" stroke="transparent" stroke-width="10" style="cursor:pointer">
+          ${regions.map(([id,d])=>pair(`<path data-map-hit="${id}" d="${d}"/>`)).join('')}
+        </g>
+        ${regions.map(([id,d])=>`<g role="button" tabindex="0" data-body-region="${id}" style="cursor:pointer;touch-action:manipulation">
+          ${pair(`<path d="${d}"/><path d="${d}" fill="url(#${token}shade)" stroke="none" pointer-events="none"/>`)}
+        </g>`).join('')}
+        <g pointer-events="none" aria-hidden="true" opacity=".28" stroke="#f6e6ff" stroke-width="1.2" fill="none">
+          ${pair(`<path d="${cuts[side]}"/>`)}
+        </g>
+      </g>
+      </svg>
+      <div style="color:#beb8cd;font-size:12px;letter-spacing:3px;font-weight:600;padding:4px 0 0 3px">${label}</div>
+    </div>`;
+  }
+  let next=0;
+  const views=new WeakMap();
+  function render(container,scores={},selectedId=null,onSelect=()=>{}){
+    let view=views.get(container);
+    if(!view||view.el.parentNode!==container){
+      const el=document.createElement('div');
+      el.className='nova-body-chart';
+      el.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:end;width:100%';
+      el.innerHTML=`<style>
+        .nova-body-chart [data-body-region]{outline:none}
+        .nova-body-chart [data-body-region]:focus-visible{stroke:#fff!important;stroke-width:3.8!important}
+        @media(hover:hover){.nova-body-chart [data-body-region]:hover{stroke:#ffadc9!important;stroke-width:2.4!important}}
+        @media(prefers-reduced-motion:no-preference){.nova-body-chart [data-body-region]{transition:fill .32s ease,stroke .15s ease}}
+      </style>`+['front','back'].map(side=>figure(side,'nmap'+(++next)+'-')).join('');
+      view={el,groups:[...el.querySelectorAll('[data-body-region]')]};
+      views.set(container,view);
+      const activate=e=>{
+        if(e.type==='keydown'){
+          if(!['Enter',' '].includes(e.key))return;
+          e.preventDefault();
+          if(e.repeat)return;
+        }
+        const node=e.target.closest('[data-body-region],[data-map-hit]');
+        if(node)view.onSelect(node.dataset.bodyRegion||node.dataset.mapHit);
+      };
+      el.addEventListener('click',activate);
+      el.addEventListener('keydown',activate);
+      container.replaceChildren(el);
+    }
+    view.onSelect=onSelect;
+    for(const g of view.groups){
+      const id=g.dataset.bodyRegion, selected=id===selectedId;
+      g.setAttribute('aria-label',names[id]);
+      g.setAttribute('aria-pressed',String(selected));
+      g.setAttribute('fill',shade(scores[id]));
+      g.setAttribute('stroke',selected?'#fff0f7':'#242031');
+      g.setAttribute('stroke-width',selected?'2.5':'1.6');
+    }
+  }
+  window.NovaMap=Object.freeze({names,shade,render});
+})();
+</script>
+<script>'use strict';
+const moves={
+ row:['坐姿划船','中背 · 背阔肌','8–12 次','双脚踩稳，胸口轻贴靠垫。视线平直，让肩膀远离耳朵。','肘向身后拉，缓慢伸臂回去。不要后仰借力。',['traps','lats'],['biceps','reardelt','forearms']],
+ chestpress:['坐姿胸推','胸部 · 手臂','8–12 次','把座椅调到手柄与胸部中段齐平，上背贴靠垫。','呼气推开，肘不猛锁，缓慢回放。颈部放松。',['chest'],['triceps','delts']],
+ hipabduction:['坐姿髋外展','臀侧','12–15 次','挡垫贴在大腿外侧，坐稳靠好，选择轻档。','双腿向外推开，慢慢合回。骨盆保持稳定，不强行撑开。',['abductor'],[]],
+ hipadduction:['坐姿髋内收','大腿内侧','12–15 次','挡垫贴在大腿内侧，从舒服的小开度开始。','双腿向中间夹拢，控制回程。髋或膝不适就停。',['adductor'],[]],
+ kickback:['扶稳后伸髋','臀大肌','每侧 8–12 次','双手扶固定栏杆，站立腿微屈，腹部轻收。','脚跟缓慢向后送一小段，腰不反弓。左右各练完算一组。',['glutes'],['hamstrings']],
+ latpulldown:['高位下拉','背阔肌 · 手臂','8–12 次','调整压腿垫，双手略宽于肩。保持下巴自然微收。','肘向下拉，横杆到上胸附近再慢慢送回。别拉到颈后。',['lats'],['biceps','traps','forearms']],
+ seatedpulldown:['坐姿下拉','背阔肌 · 手臂','8–12 次','双脚踩稳，握住两侧把手，胸口自然抬起。','肘向下靠近身体两侧。回程有控制，不含胸或耸肩。',['lats'],['biceps','traps','forearms']],
+ rearfly:['反向飞鸟','肩后侧 · 上背','12–15 次','确认夹胸机有反向档。胸贴靠垫，手柄接近肩高。','肘微屈，双臂向两侧打开，停一下再回放。用轻档，不耸肩。',['reardelt'],['traps']],
+ wallpushup:['靠墙俯卧撑','胸部 · 手臂','8–12 次','双手扶稳固的墙面，身体成直线，脚跟站稳。','屈肘让胸部靠近墙，再推回。离墙越近越轻松。',['chest'],['triceps','delts','serratus']],
+ chestfly:['坐姿夹胸','胸大肌','10–12 次','背部贴稳，肘微屈，手柄与胸部同高。','缓慢向胸前合拢，再打开到肩部舒服的范围。',['chest'],['delts']],
+ legcurl:['坐姿曲腿','大腿后侧','10–12 次','仅在膝盖舒服时试轻档。膝关节对准转轴，滚垫靠近脚踝上方。','背和臀贴稳，小腿缓慢向下向后弯，再控制还原。出现膝痛就停。',['hamstrings'],['calves']],
+ bicep:['器械弯举','上臂前侧','10–12 次','上臂贴垫，肘部与转轴对齐，手腕自然伸直。','前臂弯向上臂，控制放下。肩膀不往前送。',['biceps'],['forearms']],
+ abmachine:['坐姿卷腹','腹直肌','10–12 次','坐稳，胸前轻抵圆柱，不低头挤压颈部。','呼气让胸廓靠近骨盆，缓缓回正。脖子不舒服就停。',['abs'],[]],
+ bridge:['地面臀桥','臀大肌','10–12 次','仰卧屈膝，双脚平踩，肩背放松，头部不发力。','呼气抬髋到舒服的高度，顶端停一秒，慢慢落下。腰不要反弓。',['glutes'],['hamstrings']],
+ deadbug:['死虫式','腰腹稳定','每侧 6–8 次','仰卧，头贴垫，手臂向上，髋膝屈曲。','呼气伸对侧手脚，腰部保持稳定，换边。腰拱起就缩小幅度。',['abs','obliques'],['hipflexors']],
+ plank:['前臂平板支撑','核心稳定','20–30 秒','肘在肩正下方，肩远离耳朵。膝盖舒服可选屈膝版。','肩髋保持在一条线上，持续呼吸。姿势走样即停，不追求最长时间。',['abs','obliques'],['serratus','glutes']]
+};
+const bodyweight=['kickback','wallpushup','deadbug','plank','bridge'];
+const plans={
+ A:{name:'背部与臀侧',label:'划船日',ids:['row','chestpress','hipabduction','kickback']},
+ B:{name:'肩背与臀部',label:'下拉日',ids:['latpulldown','chestpress','kickback','rearfly']},
+ C:{name:'臀部与核心',label:'臀桥日',ids:['bridge','deadbug']},
+ D:{name:'核心稳定',label:'轻练日',ids:['deadbug','plank']}
+};
+const choices={row:['seatedpulldown','latpulldown'],latpulldown:['seatedpulldown','row'],chestpress:['wallpushup','chestfly'],hipabduction:['bridge'],kickback:['bridge','hipabduction'],rearfly:['row','seatedpulldown'],plank:['bridge'],bridge:['plank']};
+const extras=['rearfly','bicep','hipabduction','row','latpulldown','seatedpulldown','chestfly','hipadduction','legcurl','abmachine','wallpushup'];
+const groups={knee:['legcurl','kickback','hipabduction','hipadduction','bridge','plank','wallpushup'],neck:['rearfly','row','latpulldown','seatedpulldown','chestpress','bicep','chestfly','abmachine','plank','wallpushup']};
+const modes=['平地走','卧式单车','椭圆机'];
+const hours=['13:00–19:30','12:00–13:00 / 16:30–21:00','12:00–21:00','12:00–13:00 / 16:30–21:00','12:00–13:00 / 16:30–21:00','12:00–19:30','13:00–16:30'];
+const icons={
+ gym:'M3 6v12M7 4v16m10-16v16m4-14v12M1 12h2m4 0h10m4 0h2',
+ home:'m3 10 9-7 9 7v11h-6v-7H9v7H3z',
+ progress:'M4 4v16h17M7 15l5-6 3 3 6-7m-5 0h5v5',
+ life:'M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-5 5 2 11 8 16 6-5 13-11 8-16zM5 12h4l2-3 2 6 2-3h4',
+ check:'M4 12l5 5L20 6', arrow:'M4 12h16m-6-6 6 6-6 6',
+ plus:'M12 5v14M5 12h14', close:'M5 5l14 14M5 19 19 5',
+ save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-7h8v7',
+ time:'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M12 6v6l4 2',
+ info:'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M12 7v.4m0 4v5',
+ swap:'M3 7h17l-4-4m5 14H4l4 4'
+};
+const icon=id=>'<svg class="ii" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[id]+'"/></svg>';
+const dayName='日一二三四五六';
+const q=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+const at=key=>new Date(key+'T12:00:00');
+function offset(key,n){const d=at(key);d.setDate(d.getDate()+n);return dateKey(d)}
+const short=k=>k.slice(5).replace('-','/');
+const label=k=>short(k)+' 周'+dayName[at(k).getDay()];
+const now=()=>dateKey(new Date());
+const routes={gym:'健身房',home:'宿舍',progress:'进步',life:'日常'};
+const kinds={gym:['A','B'],home:['C','D']};
+const total=s=>s?.items.reduce((a,x)=>a+x.sets.length,0)||0;
+const had=s=>!!(total(s)||s?.minutes);
+const makeItem=(id,extra=false)=>({base:id,id,extra,skip:false,up:false,sets:[]});
+const fresh=plan=>({plan,items:plans[plan].ids.map(id=>makeItem(id)),warm:false,cool:false,mode:modes[0],minutes:0});
+const storageKey='pulse-rose-v1:'+location.pathname.replace(/index\.html$/,'');
+const validDate=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&dateKey(at(k))===k;
+const limits={weight:[20,350],waist:[30,230],steps:[0,150000]};
+const validNumber=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
+const within=(name,v)=>Object.hasOwn(limits,name)&&validNumber(v,...limits[name])&&(name!=='steps'||Number.isInteger(v));
+function validDB(db){
+  if(db?.app!=='pulse-rose-v1'||!db.days||typeof db.days!=='object'||Array.isArray(db.days))return false;
+  return Object.entries(db.days).every(([key,d])=>{
+    if(!validDate(key)||!d||Object.keys(d).some(k=>!['gym','home','flags','stats'].includes(k))||typeof d.stats!=='object'||Array.isArray(d.stats))return false;
+    if(!Array.isArray(d.flags)||d.flags.some(k=>!['neck','knee','head'].includes(k))||!d.stats||!Object.entries(d.stats).every(([k,n])=>within(k,n)))return false;
+    return Object.entries(kinds).every(([k,allowed])=>{
+      const s=d[k];if(s===undefined)return true;
+      if(!s||!allowed.includes(s.plan)||!Array.isArray(s.items)||!modes.includes(s.mode)||![0,5,8,10,15].includes(s.minutes)||typeof s.warm!=='boolean'||typeof s.cool!=='boolean')return false;
+      const base=plans[s.plan].ids,ids=new Set();
+      if(s.items.length<base.length||s.items.length>base.length+extras.length)return false;
+      return s.items.every((it,i)=>{
+        if(!it||typeof it.id!=='string'||!Object.hasOwn(moves,it.id)||ids.has(it.id)||typeof it.skip!=='boolean'||typeof it.up!=='boolean'||!Array.isArray(it.sets)||it.sets.length>40)return false;
+        ids.add(it.id);
+        if(i<base.length){
+          if(it.extra!==false||it.base!==base[i]||!(it.id===it.base||choices[it.base]?.includes(it.id))||it.sets.length>2)return false;
+        }else if(k!=='gym'||it.extra!==true||it.id!==it.base||!extras.includes(it.id))return false;
+        return it.sets.every(w=>bodyweight.includes(it.id)?w===0:validNumber(w,.01,600));
+      });
+    });
+  });
+}
+let db={app:'pulse-rose-v1',days:{}},canStore=true,corrupt=false;
+try{
+  const raw=localStorage.getItem(storageKey);
+  if(raw){corrupt=true;const parsed=JSON.parse(raw);if(validDB(parsed)){db=parsed;corrupt=false}}
+}catch{canStore=false}
+let today=now(),route='gym',sel=null,onlyMain=false,trend='weight',lineId='row',rotation=0,timer=null,notice=null;
+const dates=()=>Object.keys(db.days).filter(k=>k<=today).sort().reverse();
+const recent=(n=7)=>dates().filter(k=>k>=offset(today,1-n));
+const blank=()=>({flags:[],stats:{}});
+const day=()=>db.days[today]??(db.days[today]=blank());
+const limitsFor=k=>k==='gym'?3:2;
+function session(k){
+  if(!day()[k]){
+    const last=dates().find(date=>date<today&&total(db.days[date][k]));
+    const [a,b]=kinds[k];
+    day()[k]=fresh(last&&db.days[last][k].plan===a?b:a);
+  }
+  return day()[k];
+}
+function toast(msg){
+  clearTimeout(notice);q('#toast').textContent=msg;q('#toast').hidden=false;
+  notice=setTimeout(()=>q('#toast').hidden=true,2900);
+}
+function storageBadge(){
+  const ok=canStore&&!corrupt;
+  q('#storage').innerHTML=icon('save')+(ok?'本机自动保存':'未保存 · 请备份');
+  q('#storage').classList.toggle('bad',!ok);
+}
+function save(){
+  try{
+    if(corrupt||!validDB(db))throw Error('invalid');
+    localStorage.setItem(storageKey,JSON.stringify(db));canStore=true;
+  }catch{canStore=false;toast('本机保存失败，请在离开前导出备份')}
+  storageBadge();
+}
+const previous=id=>{
+  for(const key of dates())if(key<today){
+    const it=db.days[key].gym?.items.find(x=>x.id===id&&x.sets.length);
+    if(it)return {w:it.sets.at(-1),up:it.up,key};
+  }
+};
+const blocked=id=>day().flags.some(f=>f==='head'||groups[f]?.includes(id));
+const locked=()=>day().flags.includes('head');
+const mainItems=s=>s.items.filter(i=>!i.extra);
+const complete=s=>!!s&&mainItems(s).every(i=>i.sets.length>=2);
+const sum=(s,filter=()=>true)=>s?s.items.filter(filter).reduce((a,it)=>a+it.sets.length,0):0;
+const weekKeys=()=>Array.from({length:7},(_,i)=>offset(today,i-(at(today).getDay()+6)%7));
+const historyFor=id=>dates().flatMap(key=>['gym','home'].flatMap(k=>(db.days[key][k]?.items||[]).filter(it=>it.id===id&&it.sets.length).map(it=>({key,it}))));
+function adjustDay(){
+  if(today===now())return false;
+  today=now();timer=null;rotation=0;q('#sheet').close();render();toast('已切换日期，请再点一次');return true;
+}
+
+const btn=(action,text,css='btn',attrs='')=>`<button type="button" class="${css}" data-action="${action}" ${attrs}>${text}</button>`;
+const pan=(s,title)=>`<div class="row screen-head"><div><div class="kicker">${s}</div><h1 class="title">${title}</h1></div></div>`;
+const tip=(s,cls='sub')=>`<p class="${cls}">${s}</p>`;
+const details=(name,content)=>`<details><summary>${name}</summary>${content}</details>`;
+const mark=on=>`aria-pressed="${!!on}"`;
+const sheetTitle=(name)=>`<div class="row"><h2>${name}</h2>${btn('close',icon('close'),'close','aria-label="关闭"')}</div>`;
+function sheet(name,content){
+  q('#sheet-inner').innerHTML=sheetTitle(name)+content;
+  if(!q('#sheet').open)q('#sheet').showModal();
+  q('#sheet').scrollTop=0;
+}
+function weekCard(k){
+  const keys=weekKeys(),count=keys.filter(d=>d<=today&&total(db.days[d]?.[k])).length;
+  return `<section class="card">
+  <div class="row"><h2>本周训练</h2><strong class="tiny">${routes[k]} <span class="accent">${count} / ${limitsFor(k)}</span> 天</strong></div>
+  <div class="week">${keys.map(key=>{
+    const d=db.days[key],g=total(d?.gym),h=total(d?.home),done=complete(d?.[k]);
+    return btn('day',`<small>${dayName[at(key).getDay()]}</small><b>${Number(key.slice(8))}</b><span class="dots">${g?'<i class="g"></i>':''}${h?'<i class="d"></i>':''}${g||h?'':'<i></i>'}</span>`,'day'+(key===today?' current':'')+(done?' done':''),`data-key="${key}" aria-label="${label(key)} 健身房 ${g} 组 宿舍 ${h} 组"`);
+  }).join('')}</div>
+  <div class="legend"><span><i></i>健身房</span><span><i></i>宿舍</span><span class="push">${short(keys[0])} – ${short(keys.at(-1))}</span></div>
+  </section>`;
+}
+function poster(s,gym){
+  const n=total(s);
+  return `<article class="poster"><div class="art" aria-hidden="true">${q('#poster').innerHTML}</div>
+    <div><div class="kicker">${gym?'GYM':'HOME'} / ${s.plan} &nbsp; · &nbsp; ${short(today)}</div>
+    <h1>${plans[s.plan].name}</h1>
+    <div class="sub">${icon('time')} ${gym?'约 40 分钟 · 4 个动作':'约 8 分钟 · 2 个动作'}</div>
+    ${btn(locked()?'safety':complete(s)?'view':'jump',(locked()?'查看提醒':complete(s)?'查看进步':n?'继续训练':'开始训练')+icon('arrow'),'btn primary')}</div>
+  </article>`;
+}
+function safety(){
+  const flags=day().flags,head=locked(),text=head?'今天先暂停训练。若头痛由运动诱发或加重，请尽快就医。突发剧烈头痛、无力或言语异常请立即急诊。':
+    flags.length?'已暂停可能加重不适的动作。其余动作也只在舒服时做，疼痛就停。':'头痛时暂停训练。若反复出现，先安排就医评估。';
+  return `<section class="card safety">
+   <div class="row"><h2>今天状态</h2>${btn('safety',icon('info')+' 安全提示','plain')}</div>
+   <div class="group">${[['knee','膝盖不适'],['neck','肩颈不适'],['head','有头痛']].map(([id,name])=>btn('flag',name,'toggle'+(flags.includes(id)?' on':''),`data-id="${id}" ${mark(flags.includes(id))}`)).join('')}</div>
+   ${tip(text,flags.length?'caution':'tiny')}
+   </section>`;
+}
+const safetyInfo=`<h3>头痛先停下来</h3><p>反复头痛请预约医生评估。不要自行认定是学习姿势造成的。若运动、咳嗽或弯腰时诱发或加重，请停止训练，尽快就医，当天先不恢复训练。</p>
+<p class="warn">头痛突然出现且极其剧烈，或伴肢体麻木无力、说话困难、意识异常或视力丧失，立即呼叫急救或去急诊。</p>
+<h3>膝盖和肩颈</h3><p>动作出现新疼痛或让症状加重就停。若次晨膝盖比平时更疼，先减少活动量。反复不适找医生或康复专业人员评估。明显肿胀、无法负重或关节卡住时尽快就医。</p>
+<p>上肢动作时颈部保持自然，呼气发力，不要憋气。状态选项可多选，再点一次取消，只影响今天的建议。</p>
+<p><a href="https://www.nhs.uk/symptoms/headaches/" target="_blank" rel="noreferrer">头痛就医提示</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noreferrer">膝痛就医提示</a></p>`;
+function exercise(it,i){
+  const id=it.id,[name,area,rep,p1,p2]=moves[id],n=it.sets.length,goal=it.extra?1:2;
+  const weight=!bodyweight.includes(id),prev=weight&&previous(id);
+  const done=n>=goal,paused=blocked(id)||it.skip,limit=n>=(it.extra?40:2);
+  const val=it.sets.at(-1)??prev?.w??'';
+  const history=prev?`上次 ${prev.w} kg${prev.up?' · 曾标记可加重':''}`:weight?'轻档起步':'自重练习';
+  return `<article class="card exercise${done?' complete':''}${paused?' paused':''}" id="ex-${i}" data-i="${i}" data-move="${id}">
+    <div class="exhead"><span class="letter">${done?icon('check'):it.extra?'+':pad(i+1)}</span>
+      <div class="namebox"><div class="exname">${name}</div>
+      <div class="hint">${area} · ${goal} 组 × ${rep}</div></div>
+      ${it.extra?btn('remove',icon('close'),'close','aria-label="移除加练"'):n&&weight&&!paused?btn('up',(it.up?'✓ ':'')+'下次可加重','up'+(it.up?' on':''),mark(it.up)):''}
+    </div>
+    ${paused?tip(blocked(id)?'按今天的状态暂停这项'+(n?'，保留已练的 '+n+' 组。':'。'):'已跳过'+(n?' · 已练 '+n+' 组':'')):
+    `<div class="grow">
+     ${weight?`<label class="unit"><input type="number" aria-label="${name}重量，公斤" placeholder="重量" min="0.01" max="600" step="any" inputmode="decimal" value="${val}" ${limit?'disabled':''}><span>kg</span></label>`:''}
+     ${btn('log',`<strong>${it.extra?n+' 组':n+' / 2'}</strong>${done?it.extra?'补记一组':'已完成':n?'再记一组':'记一组'}`,'log '+(done?'done':n?'mid':''),limit?'disabled':'')}</div>`}
+    <div class="fine">
+    <span>${n&&weight?it.sets.join(' / ')+' kg':paused?'':history}</span>
+    ${n?btn('undo','撤销上一组','link'):''}
+    ${!it.extra&&!blocked(id)&&(!done||it.skip)?btn(it.skip?'resume':'swap',it.skip?'恢复动作':n?'提前结束':icon('swap')+' 替换或跳过','link'):''}
+    ${it.extra&&n&&weight&&!paused?btn('up',(it.up?'✓ ':'')+'下次可加重','link',mark(it.up)):''}
+    </div>
+    ${paused?'':`<figure class="move"><canvas width="720" height="246" data-demo="${id}"></canvas></figure>
+    <ul class="cues"><li>${p1}</li><li>${p2}</li></ul>`}
+  </article>`;
+}
+function recommend(s){
+  const prior=recent().filter(k=>k!==today&&total(db.days[k].gym));
+  const yesterday=prior.includes(offset(today,-1));
+  const volume=id=>recent().reduce((a,k)=>a+sum(db.days[k].gym,x=>x.id===id),0);
+  const extraCount=recent().reduce((a,k)=>a+sum(db.days[k].gym,it=>it.extra),0);
+  const rows=volume('row'),pulls=volume('latpulldown')+volume('seatedpulldown');
+  const available=extras.filter(id=>!s.items.some(x=>x.id===id||x.base===id)&&!blocked(id));
+  const anyIssue=prior.slice(0,1).some(k=>db.days[k].flags.length);
+  const reason=day().flags.length?'今天有不适，先不加练。':s.items.some(x=>x.extra)?'已选加练，按实际完成组数记录即可。':
+    yesterday?'昨天练过健身房，今天留点时间恢复。':prior.length>=3?'近几天训练较密，今天先不加量。':
+    anyIssue?'上次记录了身体不适，这次先按常规量练。':extraCount>=3?'近 7 天已有 '+extraCount+' 组加练，今天不再增加。':
+    !complete(s)?'先做常规动作，完成后再看是否需要加练。':'';
+  const scored=available.map(id=>{
+    const count=volume(id);
+    let rank=50+count,why=moves[id][1]+' · 近 7 天 '+count+' 组';
+    if(id==='row'&&pulls-rows>=2&&rows<4){rank=1;why='划船比下拉少 '+(pulls-rows)+' 组'}
+    if(id==='seatedpulldown'&&!s.items.some(it=>it.id==='latpulldown')&&rows-pulls>=2&&pulls<4){rank=1;why='下拉比划船少 '+(rows-pulls)+' 组'}
+    if(!count&&id==='rearfly'){rank=2;why='肩后侧 · 需有反向档'}
+    if(!count&&id==='hipabduction'){rank=3;why='近 7 天未单练臀侧'}
+    if(!count&&id==='bicep'&&rows+pulls<6){rank=4;why='手臂 · 本周拉练较少'}
+    if(id==='legcurl'){rank=99;why='可选 · 膝盖舒服时再试'}
+    if(id==='hipadduction'){rank=90;why='大腿内侧 · 按需选做'}
+    return {id,rank,why};
+  }).sort((a,b)=>a.rank-b.rank);
+  const pool=scored.filter(x=>x.rank<10),pick=!reason&&pool.length?pool[rotation%pool.length]:null;
+  if(pick)scored.unshift(...scored.splice(scored.indexOf(pick),1));
+  return `<section class="card" id="extras"><div class="row"><h2>可选加练</h2>${pick&&pool.length>1?btn('rotate','换一项 '+icon('swap'),'link'):''}</div>
+    ${tip(reason||(pick?'时间充裕、状态好，再选一项做 1 组即可。':'暂时没有需要补的动作，可以收操了。'))}
+    ${details('推荐依据',`<p>近 7 天划船 ${rows} 组，下拉 ${pulls} 组，加练 ${extraCount} 组。优先补少练的拉练方向，再看肩后侧、臀侧和手臂。常规动作的替换不计为加练。</p><p>每天最多推荐 1 组，近 7 天达到 3 组后暂停推荐。这是保守提醒，可随时按身体感受跳过。40 分钟到了直接收操。</p>`)}
+    <div class="list tall" style="margin-top:4px">${scored.map(x=>btn('extra',`<span>${moves[x.id][0]}<small>${x.why}</small></span><span class="group">${pick===x?'<span class="badge">推荐</span>':''}${icon('plus')}</span>`,'rowbtn'+(x===pick?' suggest':''),`data-id="${x.id}"`)).join('')||tip('今天没有可添加的动作。')}</div>
+  </section>`;
+}
+function cardio(s){
+  const paused=locked()||day().flags.includes('knee');
+  return `<article class="card" id="cardio"><div class="row"><h2>有氧与收操</h2><span class="badge">${s.minutes?'已记 '+s.minutes+' 分钟':'约 11 分钟'}</span></div>
+   ${paused?tip('今天先暂停有氧，不需要补时长。','caution'):
+    `${tip('选一种舒服的方式。轻松起步，稍微加快到仍能说话，最后用 3 分钟逐渐放慢。')}
+    <div class="segment" style="margin:12px 0">${modes.map((m,i)=>btn('mode',m,m===s.mode?'on':'',`data-i="${i}" ${mark(m===s.mode)} ${s.minutes?'disabled':''}`)).join('')}</div>
+    <div class="group">${[5,8,10,15].map(m=>btn('minutes',m+' 分钟','toggle'+(s.minutes===m?' on':''),`data-min="${m}" ${mark(s.minutes===m)}`)).join('')}</div>
+    ${tip('选择实际完成时间，再点一次可撤销。','tiny')}`}
+    ${paused&&s.minutes?btn('minutes','撤销有氧记录','link','data-min="0"'):''}
+    <div class="rule"></div>${btn('cool',(s.cool?'✓ 已收操':'完成放松收操'),'btn'+(s.cool?' success':''),mark(s.cool))}
+  </article>`;
+}
+function training(){
+  const s=session(route),gym=route==='gym',p=plans[s.plan],last=total(db.days[offset(today,-1)]?.[route]);
+  const routine=s.items.map(exercise);
+  const hoursText=hours[at(today).getDay()];
+  const guide=gym?`<h3>和同伴一起练</h3>${tip('同一天选同一课，A 课共用划船机，B 课共用下拉机，胸推都能轮流做。各自调座椅和重量。')}
+    <div class="rule"></div><h3>学校健身房</h3>${tip('今日参考时段　'+hoursText)}
+    ${details('查看一周时段',hours.map((h,i)=>`<div class="row tiny"><span>周${dayName[(i+1)%7]}</span>${hours[(i+1)%7]}</div>`).join('')+tip('沿用原手册时段，变动以学校通知为准。','tiny'))}`:
+    `<h3>两次短练，按恢复选</h3>${tip('每周可选 1–2 次。不追求平板时长。健身房刚练过臀部或仍然酸痛，就选轻练日或休息。每组间休息 45–60 秒。')}`;
+  return `<div class="split training-layout">
+   <aside class="stack side long">${poster(s,gym)}${weekCard(route)}${safety()}
+    <section class="card training-info">${guide}</section>
+   </aside>
+   <section id="routine" class="stack">
+    <div class="row routehead" style="margin-bottom:0">
+     <div><div class="kicker">${gym?'Strength':'Core'} / ${s.plan}</div><h2>${gym?'力量训练':'宿舍训练'}</h2></div>
+     <div class="segment">${kinds[route].map(id=>btn('plan',gym?id+' 课':plans[id].label,id===s.plan?'on':'',`data-id="${id}" ${mark(id===s.plan)}`)).join('')}</div>
+    </div>
+    ${gym?`<div class="phase"><span><em>05</em>热身</span><i></i><span><em>24</em>力量</span><i></i><span><em>08</em>有氧</span><i></i><span><em>03</em>放松</span></div>`:''}
+    ${last?tip('昨天已有训练记录，今天可以休息。按身体恢复情况调整，不用补课。','caution'):''}
+    ${!locked()?`<article class="card" id="warm"><div class="row"><h3>${gym?'热身 · 5 分钟':'先活动一下'}</h3>${btn('warm',s.warm?'✓ 已热身':'完成热身','btn mini'+(s.warm?' success':''),mark(s.warm))}</div>
+     ${tip(gym?'在无痛范围轻松活动，第一台器械先轻档试做。每组留约 2–3 次余力，组间休息 1–2 分钟。':'先轻松活动肩和髋，垫子铺在平稳防滑的地面。')}
+    </article>`:''}
+    ${routine.slice(0,p.ids.length).join('')}
+    ${gym?recommend(s)+routine.slice(p.ids.length).join('')+cardio(s):''}
+   </section>
+  </div>`;
+}
+
+function summary(key){
+  const d=db.days[key]||blank();
+  let content='';
+  for(const k of Object.keys(kinds)){
+    const s=d[k];
+    if(!had(s))continue;
+    content+=`<h3>${routes[k]} · ${plans[s.plan].name}</h3><div class="sub">${total(s)} 组${s.minutes?' · '+s.mode+' '+s.minutes+' 分钟':''}</div>`;
+    content+=s.items.filter(it=>it.sets.length).map(it=>`<div class="kv"><span>${moves[it.id][0]}${it.extra?' · 加练':''}</span><span>${bodyweight.includes(it.id)?it.sets.length+' 组':it.sets.join(' / ')+' kg'}</span></div>`).join('');
+  }
+  for(const [field,n] of Object.entries(d.stats)){
+    content+=`<div class="kv"><span>${metric[field][0]}</span>${n} ${metric[field][1]}</div>`;
+  }
+  sheet(label(key),content?content+`<div class="rule"></div>${btn('delete','删除当日记录','btn line','data-key="'+key+'"')}`:tip('这天还没有记录。'));
+}
+function muscleUpdate(){
+  const root=q('#map');
+  if(!root)return;
+  const scores={},lines={};
+  for(const key of recent())for(const kind of Object.keys(kinds)){
+    for(const it of db.days[key][kind]?.items||[]){
+      const n=it.sets.length;
+      if(!n)continue;
+      const m=moves[it.id];
+      for(const id of [...m[5],...m[6]]){
+        const main=m[5].includes(id);
+        scores[id]=(scores[id]||0)+(main?n:onlyMain?0:n*.5);
+        (lines[id]??=[]).push({key,name:m[0],main,n});
+      }
+    }
+  }
+  const names=NovaMap.names;
+  NovaMap.render(root,scores,sel,id=>{sel=sel===id?null:id;muscleUpdate()});
+  q('#zone').value=sel||'';
+  const output=q('#region');
+  if(!sel){output.innerHTML='';return}
+  const items=lines[sel]||[];
+  output.innerHTML=`<div class="insight"><div class="row"><h3>${names[sel]}</h3>${btn('clear-muscle','收起','link')}</div>
+    ${items.length?items.map(x=>`<div class="kv"><span>${short(x.key)}　${x.name}</span><span class="${x.main?'accent':'tiny'}">${x.main?'主练':'辅助'} ${x.n} 组</span></div>`).join(''):tip('近 7 天没有这部分的训练记录。')}</div>`;
+  if(output.getBoundingClientRect().bottom>innerHeight-100)output.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+const metric={weight:['体重','kg'],waist:['腰围','cm'],steps:['步数','步']};
+const dataSeries=()=>trend==='lift'?historyFor(lineId).map(({key,it})=>[key,Math.max(...it.sets)]):dates().filter(k=>db.days[k].stats[trend]!==undefined).map(k=>[k,db.days[k].stats[trend]]);
+function chart(){
+  const info=trend==='lift'?['单组最大重量','kg']:metric[trend];
+  const data=dataSeries().slice(0,14).reverse();
+  const values=data.map(x=>x[1]),n=values.length,min=Math.min(...values),max=Math.max(...values);
+  if(!n)return tip(trend==='lift'?'这台器械还没有打卡。练完一组就能看到重量趋势。':'在「日常」里记录后，这里会显示最近 14 次的变化。','insight sub');
+  const week=data.filter(x=>x[0]>=offset(today,-6)),avg=week.length?(week.reduce((a,x)=>a+x[1],0)/week.length).toFixed(trend==='steps'?0:1):null;
+  const points=values.map((v,i)=>[n===1?168:17+i*302/(n-1),max===min?58:94-(v-min)/(max-min)*73]);
+  let desc=`<div class="row" style="margin-top:15px"><strong>${values.at(-1)} ${info[1]}</strong><span class="tiny">${short(data.at(-1)[0])} · ${info[0]}</span></div>`;
+  if(n>1)desc+=`<svg viewBox="0 0 336 126" id="chart" role="img" aria-label="${info[0]}最近 ${n} 次 · ${values.join('，')}">
+    <defs><linearGradient id="sh" x2="0" y2="1"><stop stop-color="#ff578c" stop-opacity=".35"/><stop offset="1" stop-color="#ff578c" stop-opacity="0"/></linearGradient></defs>
+    <path d="M17 22H319M17 58H319M17 94H319" fill="none" stroke="#373642" stroke-dasharray="3 4"/>
+    <path d="M${points.join('L')} V105 H17Z" fill="url(#sh)"/>
+    <polyline points="${points.join(' ')}" fill="none" stroke="#ff6b99" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#ffa2bf" stroke="#1b1b22"><title>${short(data[i][0])} · ${values[i]} ${info[1]}</title></circle>`).join('')}
+    <g fill="#b3b1c0" font-size="11"><text x="8" y="120">${short(data[0][0])}</text><text x="328" y="120" text-anchor="end">${short(data.at(-1)[0])}</text></g>
+    </svg>`;
+  else desc+=tip('再记一次，就会出现趋势线。');
+  if(avg&&trend!=='lift')desc+=tip('近 7 天有 '+week.length+' 天记录，平均 '+avg+' '+info[1]+'。只统计填写过的日子。');
+  else if(trend==='lift')desc+=tip('对照同一台器械，结合动作质量判断进步。');
+  return desc;
+}
+function progress(){
+  const seen=dates().filter(k=>had(db.days[k].gym)||had(db.days[k].home)||Object.keys(db.days[k].stats).length);
+  const sumWeek=f=>recent().reduce((n,k)=>n+f(db.days[k]),0);
+  const trendPicker=`<select id="trend" aria-label="趋势类型">${Object.entries({...metric,lift:['器械重量']}).map(([key,m])=>`<option value="${key}" ${trend===key?'selected':''}>${m[0]}</option>`).join('')}</select>`;
+  return `<div class="split"><div class="stack">
+    <section class="card">
+      <div class="row"><h2>肌肉训练图</h2><span class="badge">近 7 天</span></div>
+      <div class="row" style="margin:13px 0;flex-wrap:wrap">
+       <div class="segment">${['全部参与','只看主练'].map((s,i)=>btn('mapMode',s,i===+onlyMain?'on':'',`data-main="${i}" ${mark(i===+onlyMain)}`)).join('')}</div>
+       <select id="zone" aria-label="找肌群" style="max-width:135px"><option value="">找肌群</option>${Object.entries(NovaMap.names).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select>
+      </div>
+      <div id="map"></div><div class="scale">少<div></div>多</div>
+      ${tip('点肌肉看动作。'+(onlyMain?'仅按主练组数着色。':'主练按 1 组、辅助按半组着色。')+'颜色表示训练参与量，不能测量减脂效果。','tiny')}
+      <div id="region" style="scroll-margin-bottom:118px" aria-live="polite"></div>
+    </section>
+    </div>
+    <div class="stack">
+      <section class="card"><h2>近 7 天</h2><div class="tiles">${[['健身房',sumWeek(d=>total(d.gym)?1:0),'天'],['宿舍',sumWeek(d=>total(d.home)?1:0),'天'],['有氧',sumWeek(d=>d.gym?.minutes||0),'分钟']].map(([s,v,u])=>`<div class="stat"><small>${s}</small><strong>${v}</strong> ${u}</div>`).join('')}</div>
+      ${tip('累计力量训练 '+sumWeek(d=>total(d.gym)+total(d.home))+' 组。按打卡天数统计，做一部分也算。')}</section>
+      <section class="card"><div class="row"><h2>变化趋势</h2>${trendPicker}</div>
+        ${trend==='lift'?`<select id="machine" aria-label="选择器械" style="margin-top:12px">${Object.keys(moves).filter(id=>!bodyweight.includes(id)).map(id=>`<option value="${id}" ${lineId===id?'selected':''}>${moves[id][0]}</option>`).join('')}</select>`:''}
+        ${chart()}
+      </section>
+      <section class="card"><div class="row"><h2>训练与日常记录</h2>${btn('backup',icon('save')+' 备份','link')}</div>
+        ${seen.length?`<div class="list" style="max-height:460px;overflow:auto">${seen.map(key=>{
+           const d=db.days[key];const summary=[had(d.gym)?'健身房 '+d.gym.plan:'',had(d.home)?'宿舍':'',Object.keys(d.stats).length?'日常':''].filter(Boolean);
+           return btn('day',`<span>${key}<small>${summary.join(' · ')}</small></span><span>${total(d.gym)+total(d.home)} 组　›</span>`,'rowbtn',`data-key="${key}"`);
+        }).join('')}</div>`:tip('还没有记录。完成第一组，训练会自动保存在这里。')}
+      </section>
+    </div></div>`;
+}
+function life(){
+  const d=day();
+  return `<div class="split"><div class="stack">
+    ${pan('DAILY / '+short(today),'日常节奏')}
+    <section class="card"><h2>今天的记录</h2>${tip('每项都可以留空。体重看周平均，腰围可以每隔几周在相同条件下量一次。')}
+    <form id="stats">${Object.entries(metric).map(([key,[name,unit]])=>`<label class="row formlabel">${name}<span class="unit"><input name="${key}" type="number" step="${key==='steps'?1:0.1}" min="${limits[key][0]}" max="${limits[key][1]}" placeholder="选填" inputmode="${key==='steps'?'numeric':'decimal'}" value="${d.stats[key]??''}">${unit}</span></label>`).join('')}
+    <button class="btn primary" type="submit">记下今天</button></form>
+    ${tip('只保存在此浏览器，两次填写会更新同一天的数据。','tiny')}
+    </section>
+    <section class="card"><h2>前 4 周 · 先建立节奏</h2>
+      <div class="rule"></div><h3>每周 3 次健身房</h3>
+      ${tip('例如周一、三、五，先 A / B / A，下周 B / A / B。尽量隔天练，缺一次就顺延。宿舍练习每周可选 1–2 次，仍有酸痛就休息。')}
+      <div class="rule"></div><h3>第 1–2 周 · 轻档熟悉</h3>
+      ${tip('先把动作做稳。日常通勤以外，可从一次饭后散步 5 分钟开始。学习间隙起身活动，换换坐姿，眼睛看远处。')}
+      <div class="rule"></div><h3>第 3–4 周 · 看恢复调整</h3>
+      ${tip('膝盖当天和次晨都舒服，再把一次散步延长到 10 分钟。力量训练连续两次在目标上限仍有约 2 次余力时，才试最小一档加重。每次改一件事就好。')}
+      ${tip('回顾是否更有精神、同一重量更轻松、走路没那么喘。体重只是其中一个指标。')}
+    </section>
+    </div><div class="stack">
+    <section class="card"><div class="kicker">Campus kitchen</div><h2 style="margin:8px 0 14px">食堂怎么选</h2>
+     ${[['早餐','鸡蛋＋全麦馒头或燕麦＋牛奶或豆浆，配一份水果。'],['午餐','米饭或杂粮饭＋鱼、鸡肉或豆腐＋两种蔬菜。'],['晚餐','青菜牛肉面加蛋，或米饭搭配番茄炒蛋、豆干和时蔬。'],['训练前后','饿了可以吃香蕉、酸奶或面包。正常吃正餐，按口渴程度及时喝水。']].map(([h,t])=>`<div class="rule"></div><h3>${h}</h3>${tip(t)}`).join('')}
+      ${tip('按饥饱和训练状态调整分量，保留主食、蛋白质和蔬果。睡眠规律就继续保持。','insight sub')}
+    </section>
+    <section class="card"><h2>训练与恢复</h2>
+     ${btn('safety','查看头痛与关节不适提示 '+icon('arrow'),'link')}
+     ${details('训练与饮食参考',`<p><a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noreferrer">ACSM 力量训练建议</a></p><p><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noreferrer">CDC 成人活动指南</a></p><p><a href="https://wjw.hubei.gov.cn/bmdt/jkhb/spyy/202205/t20220519_4133461.shtml" target="_blank" rel="noreferrer">中国居民膳食指南 · 食物多样</a></p>`)}
+     <div class="rule"></div><h3>记录留在这台设备上</h3>
+     ${tip('不需要账号。更换设备、网址或浏览器前记得导出备份。')}
+     ${btn('backup','导出与恢复 '+icon('arrow'),'link')}
+    </section>
+    </div></div>`;
+}
+
+const tempWeights=new Map();
+const weightKey=id=>today+'/'+route+'/'+id;
+const isTrain=()=>Object.hasOwn(kinds,route);
+const clockText=n=>Math.floor(n/60)+':'+pad(n%60);
+const nextIndex=s=>s.items.findIndex(x=>!x.skip&&!blocked(x.id)&&x.sets.length<(x.extra?1:2));
+function stopTimer(){timer=null;showDock()}
+function showDock(){
+  const el=q('#dock');
+  el.hidden=!isTrain();
+  if(el.hidden)return;
+  const s=session(route);
+  if(timer&&timer.end<=Date.now()){timer=null;toast('休息结束，按自己的状态继续')}
+  const limit=2*plans[s.plan].ids.length,n=sum(s,it=>!it.extra),i=nextIndex(s);
+  const title=locked()?'今天先休息':timer?'组间休息 · '+clockText(Math.ceil((timer.end-Date.now())/1000)):`${routes[route]}　${n} / ${limit} 组`;
+  const button=locked()?btn('safety','安全提示','btn mini line'):timer?btn('stop','结束计时','btn mini'):i<0?(route==='gym'&&!s.cool?btn('cardio','有氧与放松','btn mini primary'):btn('view','查看进步','btn mini primary')):btn('jump','下一项 '+icon('arrow'),'btn mini primary');
+  el.innerHTML=`<div class="row"><div style="flex:1"><strong style="font-size:14px">${title}</strong><div class="bar"><i style="width:${100*n/limit}%"></i></div></div>
+    ${!locked()&&!timer?btn('timer',icon('time')+(route==='gym'?' 90 秒':' 45 秒'),'plain','aria-label="开始组间休息计时"'):''}${button}</div>`;
+}
+function render(keep=false){
+  const sideScroll=q('.training-layout .side')?.scrollTop||0;
+  const anchor=keep?all('.exercise,#extras,#cardio').find(x=>x.getBoundingClientRect().bottom>0&&x.getBoundingClientRect().top<window.innerHeight-100):null;
+  const top=anchor?.getBoundingClientRect().top;
+  q('nav').innerHTML=Object.entries(routes).map(([key,title])=>`<a href="#${key}" class="navitem" ${route===key?'aria-current="page"':''}>${icon(key)}${title}</a>`).join('');
+  q('#app').innerHTML=isTrain()?training():route==='progress'?progress():life();
+  all('canvas[data-demo]').forEach(el=>NovaMoves.draw(el,el.dataset.demo));
+  for(const el of all('.exercise .unit input')){
+    const k=weightKey(el.closest('article').dataset.move);
+    if(tempWeights.has(k)&&!el.disabled)el.value=tempWeights.get(k);
+  }
+  muscleUpdate();storageBadge();showDock();
+  if(keep&&sideScroll&&q('.training-layout .side'))q('.training-layout .side').scrollTop=sideScroll;
+  if(anchor?.id){
+    const fresh=document.getElementById(anchor.id);
+    if(fresh)window.scrollBy(0,fresh.getBoundingClientRect().top-top);
+  }
+}
+function change(){
+  const key=location.hash.slice(1);
+  route=Object.hasOwn(routes,key)?key:'gym';
+  q('#sheet').close();timer=null;sel=null;render();window.scrollTo(0,0);
+}
+function jump(el){
+  if(!el)return;
+  el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function celebrate(idx){
+  const el=q('#ex-'+idx);
+  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const e=document.createElement('div');e.className='burst';e.setAttribute('aria-hidden','true');
+  e.innerHTML=Array.from({length:24},(_,i)=>`<i style="--a:${i*15}deg;--d:${40+Math.random()*90}px;background:${['#ff588e','#ffe1ef','#ffe29c','#9adace'][i%4]}"></i>`).join('');
+  el.append(e);setTimeout(()=>e.remove(),960);
+}
+function swapMenu(s,it,idx){
+  const options=[it.base,...(choices[it.base]||[])].filter(id=>!s.items.some(x=>x.id===id)&&!blocked(id));
+  const button=(id,label)=>btn('replace',label,'rowbtn',`data-i="${idx}" data-id="${id}"`);
+  sheet(moves[it.id][0],`${!it.sets.length&&options.length?`<h3>器械被占或想降低难度</h3><div class="list">${options.map(id=>button(id,`<span>${moves[id][0]}<small>${moves[id][1]} · ${moves[id][2]}${id==='bridge'?' · 需地垫':''}</small></span>${icon('swap')}`)).join('')}</div>`:''}
+    <h3>先不做这项</h3>${tip('身体不适就停，可以在今天状态里暂停相关动作。已做的组数会保留。')}
+    ${button('skip','今天跳过 '+icon('arrow'))}`);
+}
+function backup(){
+  sheet('本机记录与备份',`<p>数据保存在当前浏览器。清理网站数据、使用无痕模式、更换设备或从本地文件切换到新网址，都可能看不到原来的记录。</p>
+   <p>备份包含训练、状态和已填的身体数据。请自己保管，不要把备份上传到网站仓库。</p>
+   ${corrupt?tip('检测到旧数据无法读取，当前暂停写入。请先保留原始数据再恢复。','warn'):''}
+   <div class="group">${btn('export','导出备份','btn primary')}${btn('import','从备份恢复','btn')}${corrupt?btn('raw','下载原始数据','btn'):''}</div>`);
+}
+function download(content){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+  link.download='PULSE-'+today+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),12000);
+}
+q('#restore').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>5000000)throw Error();
+    const parsed=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    if(!validDB(parsed))throw Error();
+    const count=Object.keys(parsed.days).length;
+    if(!confirm('用这份 PULSE 备份中的 '+count+' 天数据替换当前记录？想保留现有记录时，请先导出备份。'))return;
+    db=parsed;corrupt=false;timer=null;tempWeights.clear();rotation=0;
+    q('#sheet').close();save();render();
+    if(canStore)toast('已恢复备份');
+  }catch{q('#sheet').close();toast('无法导入，请使用本网站导出的有效 JSON 备份')}
+};
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='stats')return;
+  e.preventDefault();if(adjustDay())return;
+  const stats={};
+  for(const key of Object.keys(metric)){
+    const input=e.target.elements[key];if(!input.value)continue;
+    if(!within(key,input.valueAsNumber)){input.focus();toast('请检查数值');return}
+    stats[key]=input.valueAsNumber;
+  }
+  day().stats=stats;save();if(canStore)toast('日常记录已更新');
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('.exercise input'))tempWeights.set(weightKey(e.target.closest('article').dataset.move),e.target.value);
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='zone'){sel=el.value||null;muscleUpdate()}
+  if(el.id==='trend'){trend=el.value;render()}
+  if(el.id==='machine'){lineId=el.value;render()}
+});
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-action]');if(!button||button.disabled)return;
+  const {action,id,key}=button.dataset;
+  if(action==='close'){q('#sheet').close();return}
+  if(adjustDay())return;
+  switch(action){
+    case 'safety':sheet('训练前，先看身体状态',safetyInfo);return;
+    case 'backup':backup();return;
+    case 'day':summary(key);return;
+    case 'raw':download(localStorage.getItem(storageKey));return;
+    case 'export':download(JSON.stringify(db));return;
+    case 'import':q('#restore').click();return;
+    case 'delete':
+      if(confirm('删除 '+key+' 的全部训练和日常数据？')){
+        delete db.days[key];if(key===today){tempWeights.clear();timer=null}
+        q('#sheet').close();save();render();
+      }return;
+    case 'mapMode':onlyMain=button.dataset.main==='1';render();return;
+    case 'clear-muscle':sel=null;muscleUpdate();return;
+    case 'view':location.hash='progress';return;
+  }
+  if(!isTrain())return;
+  const s=session(route),idx=Number(button.closest('[data-i]')?.dataset.i);
+  const it=s.items[idx],article=button.closest('article');
+  let burst=false,destination='',msg='';
+  switch(action){
+    case 'plan':
+      if(s.plan===id)return;
+      if(total(s)){toast('今天已记录组数，撤销后才能切换课表');return}
+      if(s.items.some(i=>i.extra||i.skip||i.base!==i.id)&&!confirm('切换会清除未打卡的动作选择，确认切换吗？'))return;
+      day()[route]={...s,...fresh(id),warm:s.warm,mode:s.mode,minutes:s.minutes,cool:s.cool};
+      rotation=0;break;
+    case 'warm':s.warm=!s.warm;break;
+    case 'cool':s.cool=!s.cool;if(s.cool)msg='收操已记录，今天辛苦了';break;
+    case 'flag':{
+      const flags=day().flags;
+      day().flags=flags.includes(id)?flags.filter(x=>x!==id):[...flags,id];
+      if(locked())timer=null;
+      rotation=0;break;
+    }
+    case 'timer':timer={end:Date.now()+(route==='gym'?90000:45000)};showDock();return;
+    case 'stop':stopTimer();return;
+    case 'cardio':jump(q('#cardio'));return;
+    case 'jump':{
+      const i=nextIndex(s);
+      if(complete(s)&&i<0){location.hash='progress';return}
+      if(i<0){jump(q('.safety'));return}
+      jump(!s.warm&&!total(s)?q('#warm'):q('#ex-'+i));return;
+    }
+    case 'mode':if(!s.minutes)s.mode=modes[idx];break;
+    case 'minutes':s.minutes=s.minutes===+button.dataset.min?0:+button.dataset.min;break;
+    case 'log':{
+      if(blocked(it.id)||it.skip||it.sets.length>=(it.extra?40:2))return;
+      const field=q('input',article);
+      if(field&&!validNumber(field.valueAsNumber,0.01,600)){field.focus();toast('请先填写这台器械的重量（kg）');return}
+      it.sets.push(field?.valueAsNumber||0);
+      timer=null;tempWeights.delete(weightKey(it.id));
+      burst=it.sets.length===(it.extra?1:2);
+      if(!it.extra&&complete(s))msg=route==='gym'?'常规组完成，量力安排有氧与放松':'练完了，放松一下';
+      break;
+    }
+    case 'undo':
+      it.sets.pop();it.skip=false;if(!it.sets.length)it.up=false;
+      tempWeights.delete(weightKey(it.id));timer=null;break;
+    case 'swap':swapMenu(s,it,idx);return;
+    case 'resume':it.skip=false;break;
+    case 'replace':
+      if(id==='skip')it.skip=true;
+      else if(!it.sets.length&&!blocked(id)&&!s.items.some(i=>i.id===id)){it.id=id;it.skip=false;it.up=false}
+      q('#sheet').close();break;
+    case 'extra':
+      if(!extras.includes(id)||s.items.some(i=>i.id===id||i.base===id)||blocked(id))return;
+      s.items.push(makeItem(id,true));destination='#ex-'+(s.items.length-1);break;
+    case 'rotate':rotation++;render(true);return;
+    case 'remove':
+      if(!it.extra||it.sets.length&&!confirm('移除这项加练及今天已记的组数？'))return;
+      s.items.splice(idx,1);destination='#extras';break;
+    case 'up':if(it.sets.length)it.up=!it.up;break;
+    default:return;
+  }
+  save();render(true);
+  if(burst)celebrate(idx);
+  if(msg&&canStore)toast(msg);
+  if(destination)jump(q(destination));
+});
+window.addEventListener('hashchange',change);
+window.addEventListener('storage',e=>{
+  if(e.key!==storageKey||!e.newValue)return;
+  try{
+    const next=JSON.parse(e.newValue);
+    if(validDB(next)){db=next;tempWeights.clear();q('#sheet').close();render(true);toast('已载入另一标签页的记录')}
+  }catch{}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){adjustDay();showDock()}});
+setInterval(()=>{if(!document.hidden&&!adjustDay()&&timer)showDock()},1000);
+change();
+if(location.protocol!=='file:'){
+  const m=document.createElement('link');m.rel='manifest';m.href='./manifest.webmanifest';document.head.append(m);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body></html>
